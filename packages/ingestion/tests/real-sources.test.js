@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { buildDecisionInput, loadFixtureFiles } from '../src/index.js';
+import { createDecisionSnapshot } from '../../domain/src/engine.js';
 
 const REAL_DIR = new URL('../../../data/fixtures/real/', import.meta.url).pathname;
 const query = {
@@ -173,4 +174,36 @@ test('bloqueio duro: 58 t trava no baseline federal de 57 t nos trechos rodoviá
     (segment) => (segment.blockers ?? []).some((blocker) => blocker.type === 'PBTC' && blocker.pbtc_kg === 57000),
   );
   assert.equal(moderateBaselineBlockers.length, 0, '10 t não pode bloquear no baseline de 57 t');
+});
+
+test('simulação PBTC 12k–25k kg: bloqueio sazonal BR-319 correto nas duas janelas', () => {
+  const fixtureFiles = loadFixtureFiles(REAL_DIR);
+  const run = (peso, data) => {
+    const query = { origem: 'MANAUS', destino: 'SAO_PAULO', data_embarque: data, carga: { tipo: 'SECA', peso_bruto_total_kg: peso, quantidade_caminhoes: 1 } };
+    const input = buildDecisionInput({ query, fixtureFiles });
+    const snap = createDecisionSnapshot({ query, catalog: input.catalog, facts: input.facts, blockers: input.blockers, relatedNews: input.relatedNews, referenceDate: data });
+    return snap.blockers.some((b) => b.segment_id === 'r1-s2-floresta-br319');
+  };
+  assert.equal(run(12000, '2026-11-30'), false, '12t passa em nov-mai');
+  assert.equal(run(14000, '2026-11-30'), false, '14t passa em nov-mai (limite 17t)');
+  assert.equal(run(14000, '2026-07-15'), false, '14t passa em jun-out (limite 23t)');
+  assert.equal(run(20000, '2026-11-30'), true, '20t bloqueia em nov-mai (>17t)');
+  assert.equal(run(20000, '2026-07-15'), false, '20t passa em jun-out (<23t)');
+  assert.equal(run(25000, '2026-07-15'), true, '25t bloqueia em jun-out (>23t)');
+});
+
+test('paridade: trecho Cuiabá→SP tem fatos idênticos nas duas rotas', () => {
+  const fixtureFiles = loadFixtureFiles(REAL_DIR);
+  const query = { origem: 'MANAUS', destino: 'SAO_PAULO', data_embarque: '2026-11-30', carga: { tipo: 'SECA', peso_bruto_total_kg: 10000, quantidade_caminhoes: 1 } };
+  const input = buildDecisionInput({ query, fixtureFiles });
+  const pairs = [
+    ['r1-s4-cuiaba-alto-taquari', 'r2-s3-cuiaba-alto-taquari'],
+    ['r1-s5-ms306-br158', 'r2-s4-ms306-br158'],
+    ['r1-s6-sp320-sp348', 'r2-s5-sp320-sp348'],
+  ];
+  for (const [a, b] of pairs) {
+    const fa = input.facts.filter((f) => f.segment_id === a).map((f) => `${f.dimension}:${f.score}:${f.confirmation_status}`).sort();
+    const fb = input.facts.filter((f) => f.segment_id === b).map((f) => `${f.dimension}:${f.score}:${f.confirmation_status}`).sort();
+    assert.deepEqual(fa, fb, `fatos divergem entre ${a} e ${b}`);
+  }
 });

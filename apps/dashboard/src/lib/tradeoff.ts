@@ -27,6 +27,7 @@ function numeric(value: unknown): value is number {
 }
 
 function estimatedEta(route: RouteAssessment) {
+  if (numeric(route.eta_hours)) return Math.round(route.eta_hours);
   let hours = 0;
   let known = false;
   for (const segment of route.segments) {
@@ -72,7 +73,7 @@ export function summarizeRoute(route: RouteAssessment): TradeoffRoute {
     criticalMissingCount,
     hardBlockerCount,
     etaHours: estimatedEta(route),
-    etaMethod: 'estimativa: distância aproximada ÷ velocidade modal-base + manuseio',
+    etaMethod: route.eta_method ?? 'estimativa: distância aproximada ÷ velocidade modal-base + manuseio',
     dimensions: dimensionRows(route),
   };
 }

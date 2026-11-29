@@ -26,6 +26,23 @@ function KpiCard({ icon, label, value, detail, alert = false, index }: { icon: R
   );
 }
 
+
+function formatEta(snapshot: DecisionSnapshot | null) {
+  const etas = (snapshot?.routes ?? []).map((route) => route.eta_hours).filter((value): value is number => typeof value === 'number');
+  if (!etas.length) return '—';
+  const best = Math.min(...etas);
+  const days = best / 24;
+  return days >= 2 ? `${days.toFixed(1).replace('.', ',')} d` : `${best.toFixed(0)} h`;
+}
+
+function etaDetail(snapshot: DecisionSnapshot | null) {
+  const routes = snapshot?.routes ?? [];
+  const parts = routes
+    .filter((route) => typeof route.eta_hours === 'number')
+    .map((route) => `${routeShortName(route)} ${route.eta_min_hours === route.eta_max_hours ? `${route.eta_hours}h` : `${route.eta_min_hours}–${route.eta_max_hours}h`}`);
+  return parts.length ? parts.join(' · ') : 'aguardando consulta';
+}
+
 export default function KpiCards({ snapshot, fontes }: { snapshot: DecisionSnapshot | null; fontes: SourceStatus[] }) {
   const br319 = snapshot?.routes.find((route) => route.route_id.includes('br-319'));
   const fluvial = snapshot?.routes.find((route) => !route.route_id.includes('br-319'));
@@ -48,8 +65,8 @@ export default function KpiCards({ snapshot, fontes }: { snapshot: DecisionSnaps
     {
       icon: <Timer aria-hidden className="h-4 w-4" />,
       label: 'Tempo médio',
-      value: '—',
-      detail: 'sem telemetria confirmada no modelo',
+      value: formatEta(snapshot),
+      detail: etaDetail(snapshot),
     },
     {
       icon: <AlertTriangle aria-hidden className="h-4 w-4" />,

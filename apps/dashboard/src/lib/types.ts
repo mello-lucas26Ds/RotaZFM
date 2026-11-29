@@ -48,6 +48,9 @@ export interface SegmentAssessment {
   base_speed_kmh?: number | null;
   handling_hours?: number;
   eta_note?: string | null;
+  eta_hours?: number | null;
+  eta_min_hours?: number | null;
+  eta_max_hours?: number | null;
   status: RouteStatus;
   iav: number | null;
   dimensions: Partial<Record<DimensionKey, DimensionAssessment>>;
@@ -63,6 +66,10 @@ export interface RouteAssessment {
   origin: string;
   destination: string;
   approx_distance_km: number;
+  eta_hours?: number | null;
+  eta_min_hours?: number | null;
+  eta_max_hours?: number | null;
+  eta_method?: string | null;
   status: RouteStatus;
   iav: number | null;
   worst_segment_id?: string;

@@ -774,6 +774,7 @@ function assessSegment({ route, segment, factsBySegment, explicitBlockers, loadP
     base_speed_kmh: segment.base_speed_kmh ?? null,
     handling_hours: segment.handling_hours ?? 0,
     eta_note: segment.eta_note ?? null,
+    ...segmentEta(segment),
     status,
     iav,
     rule_version: ruleVersion,
@@ -784,6 +785,23 @@ function assessSegment({ route, segment, factsBySegment, explicitBlockers, loadP
   };
 }
 
+
+function segmentEta(segment) {
+  const distance = Number(segment.approx_distance_km);
+  const speed = Number(segment.base_speed_kmh);
+  const handling = Number(segment.handling_hours) || 0;
+  if (!Number.isFinite(distance) || distance <= 0 || !Number.isFinite(speed) || speed <= 0) {
+    return { eta_hours: null, eta_min_hours: null, eta_max_hours: null };
+  }
+  const rainSpeed = Number(segment.rain_speed_kmh);
+  const base = distance / speed + handling;
+  const slow = Number.isFinite(rainSpeed) && rainSpeed > 0 && rainSpeed < speed
+    ? distance / rainSpeed + handling
+    : base;
+  const round = (value) => Math.round(value * 10) / 10;
+  return { eta_hours: round(base), eta_min_hours: round(base), eta_max_hours: round(slow) };
+}
+
 function newsBelongsToRoute(newsItem, route, segmentIds) {
   if (!isPlainObject(newsItem)) return false;
   if (newsItem.route_id !== undefined) return newsItem.route_id === route.id;
@@ -792,6 +810,20 @@ function newsBelongsToRoute(newsItem, route, segmentIds) {
     return newsItem.matched_segments.some((segmentId) => segmentIds.has(segmentId));
   }
   return false;
+}
+
+
+function routeEta(segments) {
+  if (!segments.length || segments.some((segment) => segment.eta_hours === null)) {
+    return { eta_hours: null, eta_min_hours: null, eta_max_hours: null, eta_method: null };
+  }
+  const sum = (key) => Math.round(segments.reduce((total, segment) => total + segment[key], 0) * 10) / 10;
+  return {
+    eta_hours: sum('eta_hours'),
+    eta_min_hours: sum('eta_min_hours'),
+    eta_max_hours: sum('eta_max_hours'),
+    eta_method: 'soma por trecho de distância aproximada ÷ velocidade modal-base + manuseio; faixa min–max reflete velocidade configurável de chuva onde aplicável; valores aproximados, não é cotação nem previsão de trânsito',
+  };
 }
 
 function assessRoute(route, context) {
@@ -840,6 +872,7 @@ function assessRoute(route, context) {
     destination: route.destination,
     approx_distance_km: route.approx_distance_km,
     distance_note: route.distance_note,
+    ...routeEta(segments),
     status,
     iav: minimumIav,
     worst_segment_id: worstSegment?.segment_id ?? null,

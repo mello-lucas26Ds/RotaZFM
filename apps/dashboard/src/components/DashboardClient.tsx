@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Flame, KeyRound, RefreshCw, Search } from 'lucide-react';
 import Sidebar from './Sidebar';
 import KpiCards from './KpiCards';
@@ -41,6 +41,9 @@ export default function DashboardClient() {
   const [loadType, setLoadType] = useState('SECA');
   const [selectedRouteId, setSelectedRouteId] = useState('rota-1-br-319');
 
+  const draftRef = useRef({ shippingDate, weight, loadType });
+  draftRef.current = { shippingDate, weight, loadType };
+
   const headers = useCallback((extra: HeadersInit = {}) => ({
     ...extra,
     ...(token ? { authorization: `Bearer ${token}` } : {}),
@@ -49,13 +52,14 @@ export default function DashboardClient() {
   const load = useCallback(async () => {
     setLoading(true);
     setError(null);
+    const draft = draftRef.current;
     const query = {
       origem: 'MANAUS',
       destino: 'SAO_PAULO',
-      data_embarque: shippingDate,
+      data_embarque: draft.shippingDate,
       carga: {
-        tipo: loadType,
-        peso_bruto_total_kg: Number(weight),
+        tipo: draft.loadType,
+        peso_bruto_total_kg: Number(draft.weight),
         quantidade_caminhoes: 1,
       },
     };
@@ -99,7 +103,7 @@ export default function DashboardClient() {
     } finally {
       setLoading(false);
     }
-  }, [headers, loadType, shippingDate, weight]);
+  }, [headers]);
 
   useEffect(() => {
     const stored = window.sessionStorage.getItem('rotazfm.dashboard.token');
