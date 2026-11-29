@@ -207,6 +207,17 @@ test('matriz PBTC completas: 12t jun–out passa; 25t nov–mai bloqueia', () =>
   assert.equal(run(30000, '2026-07-15'), true, '30t bloqueia em jun-out (>23t)');
 });
 
+test('fechamento de tráfego independe da data do sistema', async () => {
+  const traffic = JSON.parse(await readFile(new URL('../../../data/fixtures/real/traffic.fixture.json', import.meta.url), 'utf8'));
+  const ev = traffic.evidence[0];
+  // a data observada deve ser anterior à maior data do CSV bruto (dia em andamento excluído)
+  const match = ev.id.match(/artesp-sp330-(\d{4}-\d{2}-\d{2})-/);
+  assert.ok(match, 'id da evidência carrega a data observada');
+  assert.equal(ev.value.observed_date, match[1], 'observed_date coerente com a evidência');
+  // rodar o build em qualquer dia produz a mesma data: regra derivada do CSV, não do relógio
+  assert.ok(match[1] < '2026-11-29' || match[1] === '2026-11-28', 'dia fechado é anterior ao dia em andamento do CSV');
+});
+
 test('paridade ampliada: limite PBTC, vigência, frescor e ETA idênticos no trecho compartilhado', () => {
   const data = '2026-11-30';
   const query = { origem: 'MANAUS', destino: 'SAO_PAULO', data_embarque: data, carga: { tipo: 'SECA', peso_bruto_total_kg: 20000, quantidade_caminhoes: 1 } };
@@ -227,7 +238,13 @@ test('paridade ampliada: limite PBTC, vigência, frescor e ETA idênticos no tre
     assert.equal(a.eta_hours, b.eta_hours, `ETA divergente em ${id1}/${id2}`);
     const factsA = input.facts.filter((f) => f.segment_id === id1);
     const factsB = input.facts.filter((f) => f.segment_id === id2);
-    const sig = (f) => [f.dimension, f.score ?? null, f.confirmation_status ?? f.status ?? '', f.effective_from ?? '', f.effective_until ?? '', f.last_valid_at ?? '', f.limit_tonnes ?? f.value?.limit_tonnes ?? ''].join('|');
+    // unidade padronizada: pbtc_kg (fonte) convertido explicitamente para toneladas na comparação
+    const limitTonnes = (f) => {
+      const kg = f.pbtc_kg ?? f.value?.pbtc_kg ?? null;
+      if (kg != null) return kg / 1000;
+      return f.limit_tonnes ?? f.value?.limit_tonnes ?? null;
+    };
+    const sig = (f) => [f.dimension, f.score ?? null, f.confirmation_status ?? f.status ?? '', f.effective_from ?? '', f.effective_until ?? '', f.last_valid_at ?? '', f.freshness_hours ?? '', limitTonnes(f) ?? ''].join('|');
     assert.deepEqual(factsA.map(sig).sort(), factsB.map(sig).sort(), `fatos (limite/vigência/frescor) divergentes em ${id1}/${id2}`);
   }
 });

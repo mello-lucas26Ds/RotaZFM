@@ -214,10 +214,16 @@ def build_traffic() -> dict:
     by_date = defaultdict(list)
     for row in rows:
         by_date[row['DATA']].append(row)
-    # o dia em andamento é parcial: só datas estritamente anteriores a hoje contam como fechadas
-    today = datetime.now(MANAUS).date().isoformat()
-    complete_dates = [d for d, xs in by_date.items() if len(xs) >= 40 and d < today]
-    latest_complete = max(complete_dates) if complete_dates else (max([d for d in by_date if d < today]) if any(d < today for d in by_date) else None)
+    # fechamento determinístico: a maior data do CSV é o dia em andamento (parcial);
+    # o dia fechado é sempre a data anterior à máxima presente no arquivo — independente da data do sistema
+    if by_date:
+        data_maxima = max(by_date)
+        closed_dates = [d for d in by_date if d < data_maxima]
+    else:
+        data_maxima = None
+        closed_dates = []
+    complete_dates = [d for d in closed_dates if len(by_date[d]) >= 40]
+    latest_complete = max(complete_dates) if complete_dates else (max(closed_dates) if closed_dates else None)
     evidence = []
     if latest_complete:
         xs = by_date[latest_complete]
@@ -376,7 +382,7 @@ AMAZON_LOGISTICS_TERMS = re.compile(r'\b(amazonas|manaus|porto velho|rio negro|r
 HYDRO_DROUGHT_TERMS = re.compile(r'(seca|estiagem|vazante).{0,120}(amazonas|amaz[oô]nia|rio negro|rio amazonas|rios)|(?:amazonas|amaz[oô]nia|rio negro|rio amazonas|rios).{0,120}(seca|estiagem|vazante)', re.I | re.S)
 
 
-LOGISTICS_CONTEXT = re.compile(r'(rodovia|trecho|interdi[cç][aã]o|interditad|obra|acidente|caminh|balsa|porto|ponte|\bkm\s?\d|tr[âa]nsito|chuva|seca|estiagem|n[íi]vel|bloqueio|bloquead|pavimenta|asfalto|ped[áa]gio|carreta|frete|transporte|log[íi]stica|desvio|congestionamento|lentid[ãa]o|fila|alagamento|fechad|reforma|pesagem|balan[cç]a|fiscaliza|cratera|rombo|queda de|ve[íi]culo|carga)', re.I)
+LOGISTICS_CONTEXT = re.compile(r'(rodovia|trecho|interdi[cç][aã]o|interditad|\bobras?\b|acidente|caminh|balsa|\bporto\b|ponte|\bkm\s?\d|tr[âa]nsito|chuva|\bseca\b|estiagem|n[íi]vel|bloqueio|bloquead|pavimenta|asfalto|ped[áa]gio|carreta|\bfrete\b|transporte|log[íi]stica|\bdesvio|congestionamento|lentid[ãa]o|\bfila\b|alagamento|fechad|\breforma\b|pesagem|balan[cç]a|fiscaliza|cratera|\brombo\b|queda de|ve[íi]culo|\bcarga\b)', re.I)
 
 
 def matched_segments(hits: list[str], text: str) -> list[str]:

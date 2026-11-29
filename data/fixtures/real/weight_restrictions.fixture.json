@@ -2,7 +2,7 @@
   "fixture_version": "2026-11-29",
   "fixture_kind": "dimension_evidence",
   "dimension": "weight_restriction",
-  "created_at": "2026-11-29T18:37:06-04:00",
+  "created_at": "2026-11-29T18:45:34-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "PARCIAL",

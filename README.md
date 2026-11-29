@@ -1,69 +1,95 @@
-# RotaZFM
+# RotaZFM (OS BOITATÁ) — Deterministic Logistics Viability Intelligence
 
-Plataforma de apoio à decisão de escoamento do Polo Industrial de Manaus, com IAV explicável por trecho, dashboard e exposição via MCP para agentes de IA.
+Decision support for freight leaving the Manaus Industrial Pole (PIM/ZFM): for a shipping date, cargo type and weight, RotaZFM answers **whether each Manaus→São Paulo corridor can physically and legally operate** — viability, not cost — with an auditable, deterministic score per segment. No invented data: what cannot be evidenced is explicitly `NAO_AVALIAVEL`.
 
-Trilha: **Logística & Automação — Hack Brasil 2026**
+## 2. Badges
 
-> Status: Etapas 0–5 implementadas e validadas com limitações; Etapa 6 em hardening. Deploy público somente na Vercel e somente na etapa final.
+![Node](https://img.shields.io/badge/node-%3E%3D20-339933) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6) ![Next.js](https://img.shields.io/badge/Next.js-15-000000) ![Python](https://img.shields.io/badge/Python-3.10+-3776AB) ![License](https://img.shields.io/badge/license-MIT-green) ![Vercel](https://img.shields.io/badge/deploy-Vercel-000000)
 
-## Documentos principais
+## 3. Demonstration & Live App
 
-- [`Plan.md`](Plan.md) — baseline histórico de 09/11/2026; decisões vigentes estão em `docs/`.
-- [`docs/PRD.md`](docs/PRD.md) — problema, objetivo, MVP e critérios de sucesso.
-- [`docs/SPEC.md`](docs/SPEC.md) — requisitos funcionais, modelo de dados e contratos.
-- [`docs/SDD.md`](docs/SDD.md) — arquitetura, domínio, fontes, evidências, API/MCP, segurança e deploy.
-- [`docs/VALIDATION.md`](docs/VALIDATION.md) — validação substituta, premissas, critérios objetivos e caso retrospectivo.
-- [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) — matriz C01..C20 e estratégia de testes.
-- [`docs/RUNBOOK.md`](docs/RUNBOOK.md) — comandos locais, variáveis, endpoints e segurança operacional.
-- [`docs/EXECUTION_BOARD.md`](docs/EXECUTION_BOARD.md) — etapas e papéis dos subagents.
-- [`docs/SUBAGENT_PROMPTS.md`](docs/SUBAGENT_PROMPTS.md) — prompts executáveis para Samuelson, Maria e Cris.
-- [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md) — estrutura de pastas e responsabilidades.
-- [`docs/PREMORTEM.md`](docs/PREMORTEM.md) — análise de fracasso, riscos e gates de decisão.
-- [`docs/PLATFORM_DRAFT.md`](docs/PLATFORM_DRAFT.md) — rascunho da ideia para submissão na plataforma.
-- [`docs/TEAM_EXECUTION_PLAN.md`](docs/TEAM_EXECUTION_PLAN.md) — detalhe histórico de papéis; quadro vigente está em `EXECUTION_BOARD.md`.
-- [`docs/DATA_SOURCES_EVALUATION.md`](docs/DATA_SOURCES_EVALUATION.md) — avaliação de fontes, ferramentas e substituições.
-- [`docs/AIHOT_REFERENCE.md`](docs/AIHOT_REFERENCE.md) — referência estrutural oficial do AIHOT.news e limites de reuso.
-- [`docs/DECISIONS.md`](docs/DECISIONS.md) — decisões técnicas e de escopo registradas.
-- [`.specs/features/rotazfm-mvp/plan.md`](.specs/features/rotazfm-mvp/plan.md) — plano tlc-spec-lean aprovado.
+<!-- POC VIDEO -->
 
-## Princípio do MVP
+- **Live dashboard:** https://rotazfm-dashboard.vercel.app
+- Access requires the `DASHBOARD_AUTH_TOKEN` (login screen) — the same token authenticates API calls as `Authorization: Bearer`.
+- Views: command center, route comparison, operational map, news radar, sources.
 
-O RotaZFM mede **viabilidade**, não custo. O núcleo é o **IAV — Índice de Antecipação de Viabilidade** — determinístico, calculado por trecho e consolidado pelo pior trecho. Cada decisão mostra fonte, data, qualidade do dado, bloqueadores, faltantes e notícias contextuais.
+## 4. Problem & Scope
 
-Regras centrais:
+**In scope:** viability comparison of two corridors for a given date/cargo — IAV score per segment across five dimensions (river level, rain, traffic, road quality, weight restrictions), hard blockers (e.g. seasonal PBTC on BR-319), ETA estimate per leg, auditable evidence with source, date and vigência.
 
-1. Dado bruto é gravado antes da normalização.
-2. Ausência de dado nunca vira aprovação: dimensão obrigatória ausente, velha ou conflitante gera `NAO_AVALIAVEL` sem score numérico.
-3. Quando houver fallback, usa-se a última atualização válida com `freshness_hours` e `last_valid_at` visíveis.
-4. Bloqueadores confirmados prevalecem sobre qualquer score.
-5. Notícia relacionada é contextual e nunca bloqueia sem confirmação oficial.
-6. LLM não calcula IAV nem escolhe rota.
+**Out of scope:** freight pricing/costing, carrier booking, traffic prediction, and any score invented without public evidence.
 
-## Como rodar
+## 5. Architecture
+
+```mermaid
+flowchart LR
+  A[Public sources<br/>INMET · ANA · ARTESP · DNIT · CONTRAN · G1] --> B[Collectors<br/>Python scripts + Firecrawl fallback]
+  B --> C[data/raw_payloads<br/>immutable cached payloads]
+  C --> D[data/fixtures/real<br/>normalized facts with dates]
+  D --> E[Engine<br/>packages/domain — deterministic IAV]
+  E --> F[API<br/>/api/v1/viabilidade]
+  F --> G[Dashboard<br/>Next.js command center]
+  E --> H[MCP server<br/>AI agents]
+```
+
+## 6. Technology Stack
+
+| Layer | Tech |
+|---|---|
+| Engine/contracts | Node 20+, TypeScript, zero runtime deps in domain |
+| Dashboard | Next.js 15, React 19, Tailwind, MapLibre/deck.gl |
+| Ingestion | Python 3.10+, PyMuPDF, Firecrawl fallback |
+| Deploy | Vercel (dashboard + serverless API), GitHub Actions daily refresh |
+| Testing | node:test, C01–C20 scenario runner |
+
+## 7. Environment Variables
+
+See `.env.example`. All secrets are environment variables — never committed: `DASHBOARD_AUTH_TOKEN`, `IAV_MCP_API_KEYS`, `FIRECRAWL_API_KEY` (optional fallback scraping). Placeholders only in the example file.
+
+## 8. Installation & Local Execution
 
 ```bash
 npm install
-npm run lint
-npm run test
-npm run build
-npm run load:local
-npm run scenarios:run
+python3 scripts/collect-real-sources.py   # cached-payload aware, rate-limited
+python3 scripts/build-real-fixtures.py    # rebuilds normalized facts
+npm test                                  # domain + ingestion + contracts
+node scripts/run-scenarios.mjs            # C01–C20 end-to-end
+npm run build --workspace @rotazfm/dashboard
 ```
 
-Detalhes de portas, variáveis de ambiente e limites de segurança em [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
+## 9. API & Payload Example
 
-## Estrutura de dados planejada
+`POST /api/v1/viabilidade` with `{"origem":"MANAUS","destino":"SAO_PAULO","data_embarque":"2026-11-29","carga":{"tipo":"SECA","peso_bruto_total_kg":50000,"quantidade_caminhoes":1}}` returns per route: status, IAV (or partial), per-segment dimensions with scored facts, hard blockers (e.g. `RESTRICAO_PESO` on BR-319 when cargo exceeds the seasonal 17 t limit), ETA per leg and per route, plus evidences with source URL, published/collected dates and vigência.
 
-```text
-fontes públicas/fixtures → raw_payloads → evidences/facts/news → IAV por trecho → DecisionSnapshot → API/MCP → dashboard
-```
+## 10. Testing & Quality
 
-## Estado atual
+- [docs/TESTS.md](docs/TESTS.md) — suites, the PBTC simulation matrix (10k–30k kg × seasonal windows) and parity guarantees.
+- [docs/COVERAGE_AUDIT.md](docs/COVERAGE_AUDIT.md) — dimension×segment coverage matrix and status of the 12 sources.
+- PBTC precedence tested: specific portaria > federal baseline (CONTRAN 882/2021) > NAO_AVALIAVEL.
 
-- Nome oficial: **RotaZFM**.
-- Índice oficial: **IAV — Índice de Antecipação de Viabilidade**.
-- Rotas do MVP: `rota-1-br-319` e `rota-2-fluvial-brasilia`, em `data/routes/mvp-routes.json`.
-- Implementado: contratos, domínio determinístico, ingestão por fixtures, API, MCP, dashboard e scripts de validação.
-- Perfil de carga: `SECA` ou `CONTEINERIZADA`, com `peso_bruto_total_kg`.
-- Deploy: Vercel somente na etapa final.
-- Fase atual: Etapa 6 — hardening. `npm run load:local` passou 10/10; `npm run scenarios:run` passou 20/20; dados reais cacheados e limitações estão documentados em `docs/REAL_SOURCES_VALIDATION.md`.
+## 11. Deployment & Operation
+
+- Production deploys automatically from `main` on Vercel.
+- A daily GitHub Actions workflow (07:00 Manaus) re-collects public data, rebuilds fixtures and commits to `main` — triggering redeploy with fresh facts.
+- Rate limits: max 10 req/min and 20 req/day per external source/Firecrawl; everything cached in `data/raw_payloads`.
+
+## 12. Security & Governance
+
+- Secrets only via environment variables; never printed, committed or exposed.
+- `NAO_AVALIAVEL` is a first-class honest answer — missing, stale or conflicting mandatory evidence is never replaced by invented values.
+- Token rotation: edit the Vercel env vars and **redeploy** — without redeploy the previous token stays live.
+
+## 13. Technical Decisions & Trade-offs
+
+See [docs/DECISIONS.md](docs/DECISIONS.md) — DEC-030/031/032 cover the layered PBTC model, the Santarém/BR-163 mesh, ETA methodology and the weekday-only river bulletin rule.
+
+## 14. Routes
+
+- **Route 1 (~3,930 km):** Manaus→Careiro (Ceasa ferry) → BR-319 Careiro→Porto Velho (unpaved_km configurable ~200–300 km) → BR-364 Porto Velho→Cuiabá → shared tail to São Paulo.
+- **Route 2 (~3,970 km):** Manaus→Santarém ferry (~740 km) → BR-163 Santarém→Cuiabá (100% paved) → **same shared Cuiabá→SP tail, computed identically on both routes** (BR-364/BR-163 → MS-306/BR-158 → SP-320/SP-310/SP-348).
+- Note: Route 2 was re-meshed from the coastal corridor to Santarém/BR-163 — there is no Belém leg anymore.
+
+## 15. Contribution
+
+Issues and PRs welcome. Run the full test matrix before submitting; keep the no-invented-data rule absolute.

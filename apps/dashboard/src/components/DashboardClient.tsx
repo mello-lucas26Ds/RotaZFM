@@ -40,6 +40,7 @@ export default function DashboardClient() {
   const [weight, setWeight] = useState('10000');
   const [loadType, setLoadType] = useState('SECA');
   const [selectedRouteId, setSelectedRouteId] = useState('rota-1-br-319');
+  const [applied, setApplied] = useState<{ date: string; weightKg: number; loadType: string } | null>(null);
 
   const draftRef = useRef({ shippingDate, weight, loadType });
   draftRef.current = { shippingDate, weight, loadType };
@@ -96,6 +97,7 @@ export default function DashboardClient() {
 
       setAuthRequired(false);
       setSnapshot(viabilityBody);
+      setApplied({ date: draft.shippingDate, weightKg: Number(draft.weight), loadType: draft.loadType });
       setFontes(sourcesBody?.fontes ?? []);
       setNoticias(newsBody?.noticias ?? []);
     } catch (cause) {
@@ -195,6 +197,14 @@ export default function DashboardClient() {
         )}
 
         <section id="fontes" aria-label="Indicadores e fontes"><KpiCards snapshot={snapshot} fontes={fontes} /></section>
+        {applied && snapshot && (
+          <p className="mb-2 text-xs text-slate-400" data-testid="applied-query">
+            Consulta aplicada: embarque <strong className="text-slate-200">{applied.date}</strong> · peso <strong className="text-slate-200">{applied.weightKg.toLocaleString('pt-BR')} kg</strong> · carga <strong className="text-slate-200">{applied.loadType}</strong>
+            {(applied.date !== shippingDate || applied.weightKg !== Number(weight) || applied.loadType !== loadType) && (
+              <span className="ml-2 rounded-full border border-amber-300/30 bg-amber-300/10 px-2 py-0.5 text-[10px] text-amber-200">formulário alterado — clique em Consultar para recalcular</span>
+            )}
+          </p>
+        )}
         <RouteTradeoff snapshot={snapshot} selectedRouteId={selectedRouteId} onSelectRoute={setSelectedRouteId} />
         <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-12">
           <EvolutionPanel snapshot={snapshot} />
