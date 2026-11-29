@@ -80,6 +80,9 @@ export function summarizeRoute(route: RouteAssessment): TradeoffRoute {
 export function compareTradeoffs(left: TradeoffRoute, right: TradeoffRoute) {
   const candidates = [left, right];
   const withoutBlockers = candidates.filter((item) => item.hardBlockerCount === 0);
+  if (withoutBlockers.length === 0) {
+    return { winner: null, reason: 'ambas as rotas têm bloqueio duro confirmado na data consultada; nenhuma é recomendável para esta carga', confidence: 'nenhuma' };
+  }
   if (withoutBlockers.length === 1) {
     return { winner: withoutBlockers[0], reason: 'única rota sem bloqueio duro confirmado na data consultada', confidence: 'alta' };
   }
