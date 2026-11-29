@@ -147,8 +147,14 @@ def collect_ana() -> None:
             collected_on = json.loads(meta_path.read_text()).get('collected_on')
         except Exception:
             collected_on = None
-    if cached(out / 'ana-boletim-latest.json') and collected_on == TODAY:
-        print('[cache] extração ANA do dia reutilizada')
+    boletim_date = None
+    if meta_path.exists():
+        try:
+            boletim_date = json.loads(meta_path.read_text()).get('boletim_date')
+        except Exception:
+            boletim_date = None
+    if cached(out / 'ana-boletim-latest.json') and collected_on == TODAY and boletim_date == TODAY:
+        print('[cache] boletim ANA do próprio dia reutilizado')
         return
     # extract-ana-boletim.py já implementa download/listagem gov.br e grava o boletim real;
     # aqui apenas respeitamos cache/rate limit antes de delegar a extração existente.
@@ -160,7 +166,14 @@ def collect_ana() -> None:
         '--output', str(out / 'ana-boletim-latest.json'),
         '--fixture', str(ROOT / 'data' / 'fixtures' / 'real' / 'river_level.fixture.json'),
     ], check=False, cwd=ROOT)
-    meta_path.write_text(json.dumps({'collected_on': TODAY}, ensure_ascii=False, indent=2) + '\n')
+    boletim_date = None
+    output_path = out / 'ana-boletim-latest.json'
+    if output_path.exists():
+        try:
+            boletim_date = json.loads(output_path.read_text()).get('data_boletim')
+        except Exception:
+            boletim_date = None
+    meta_path.write_text(json.dumps({'collected_on': TODAY, 'boletim_date': boletim_date}, ensure_ascii=False, indent=2) + '\n')
 
 
 def collect_inmet() -> None:
