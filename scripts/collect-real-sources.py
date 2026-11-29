@@ -210,7 +210,7 @@ def firecrawl_scrape_json(url: str):
         return None, None
     if not allow_request('firecrawl'):
         return None, None
-    body = json.dumps({'url': url, 'formats': ['markdown'], 'timeout': 30000}).encode()
+    body = json.dumps({'url': url, 'formats': ['markdown'], 'timeout': 30000, 'maxAge': 0}).encode()
     req = urllib.request.Request('https://api.firecrawl.dev/v2/scrape', data=body, method='POST', headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'})
     try:
         with urllib.request.urlopen(req, timeout=90) as response:
@@ -254,6 +254,9 @@ def collect_inmet() -> None:
             continue
         url = f'https://apiprevmet3.inmet.gov.br/previsao/{geocode}'
         parsed, metadata = firecrawl_scrape_json(url)
+        inner = (parsed or {}).get(str(geocode))
+        if not isinstance(inner, dict) or not inner:
+            parsed = None
         if not parsed:
             status = 'fallback_cache' if existing else 'indisponivel'
             entries.append({'geocode': geocode, 'municipality': municipality, 'status': status, 'days': 0})
