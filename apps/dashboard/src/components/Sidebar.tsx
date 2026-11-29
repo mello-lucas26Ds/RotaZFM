@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Activity, Flame, Gauge, Map, Newspaper, RadioTower, Route, ShieldCheck } from 'lucide-react';
 import type { SourceStatus } from '@/lib/types';
 import { sourceSummary } from '@/lib/dashboard-utils';
@@ -16,10 +16,12 @@ const NAV = [
 export default function Sidebar({ fontes, live, partial }: { fontes: SourceStatus[]; live: boolean; partial: boolean }) {
   const sources = sourceSummary(fontes);
   const [activeId, setActiveId] = useState('command-center');
+  const clickLockUntilRef = useRef(0);
 
   useEffect(() => {
     const sections = NAV.map((item) => document.getElementById(item.href.slice(1))).filter((section): section is HTMLElement => Boolean(section));
     const updateActive = () => {
+      if (Date.now() < clickLockUntilRef.current) return;
       const threshold = window.innerHeight * 0.35;
       const current = sections
         .map((section) => ({ id: section.id, top: section.getBoundingClientRect().top }))
@@ -64,6 +66,10 @@ export default function Sidebar({ fontes, live, partial }: { fontes: SourceStatu
             <a
               key={item.label}
               href={item.href}
+              onClick={() => {
+                clickLockUntilRef.current = Date.now() + 1400;
+                setActiveId(item.href.slice(1));
+              }}
               aria-current={active ? 'page' : undefined}
               className={`group flex items-center gap-3 rounded-xl border-l-2 px-3 py-2.5 text-sm transition ${
                 active
