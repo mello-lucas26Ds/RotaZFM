@@ -155,13 +155,14 @@ def build_rain() -> dict:
                 'confirmation_status': 'CONFIRMADO',
                 'source': 'INMET API de previsão municipal (fallback Firecrawl)',
                 'source_url': item['source_url'],
-                'published_at': f'{iso}T00:00:00-04:00',
+                'published_at': None,
+                'last_valid_at': NOW,
                 'collected_at': NOW,
                 'method': 'firecrawl_scrape_inmet_api_json',
                 'content_hash': sha256_json(item['payload']),
                 'effective_from': iso,
                 'effective_until': iso,
-                'notes': 'Resumo textual INMET convertido por tabela determinística documentada; precipitation_mm não é publicado nesse endpoint.',
+                'notes': 'Resumo textual INMET convertido por tabela determinística documentada; precipitation_mm e issued_at não são publicados nesse endpoint. last_valid_at registra a coleta como proxy explícito de validade, não data futura de publicação.',
             })
 
     return {
@@ -281,7 +282,6 @@ def copy_quality_and_weight() -> None:
         if rec.get('id') == 'w-restr-br319-am-portaria-5455-2022':
             rec['score'] = 40
             rec['score_method'] = 'severidade_regulatoria_conservadora_v1'
-            rec['pbtc_kg'] = 17000
             rec['notes'] = (rec.get('notes','') + ' Regra conservadora: menor limite sazonal aplicável; bloqueio duro é calculado por peso/data da carga.').strip()
     # conflito documental vira regra conservadora confirmada, não conflito bloqueante, conforme spec do usuário
     weight['overlaps_and_conflicts'] = []
@@ -298,12 +298,20 @@ def strict_hit(text: str) -> list[str]:
     return [name for name, pattern in patterns.items() if re.search(pattern, lower, re.I)]
 
 
-def matched_segments(hits: list[str]) -> list[str]:
+AMAZON_LOGISTICS_TERMS = re.compile(r'\b(amazonas|manaus|porto velho|rio negro|rio amazonas|solim[oõ]es|careiro|itacoatiara|[óo]bidos|santar[eé]m|bel[eé]m|barcarena|rond[oô]nia)\b|\bbr[- ]319\b', re.I)
+HYDRO_DROUGHT_TERMS = re.compile(r'(seca|estiagem|vazante).{0,120}(amazonas|amaz[oô]nia|rio negro|rio amazonas|rios)|(?:amazonas|amaz[oô]nia|rio negro|rio amazonas|rios).{0,120}(seca|estiagem|vazante)', re.I | re.S)
+
+
+def matched_segments(hits: list[str], text: str) -> list[str]:
     out = set()
-    if any(h in hits for h in ['BR-319', 'Manaus–Porto Velho']): out.add('r1-s2-floresta-br319')
-    if 'balsa' in hits: out.update(['r1-s1-balsa-inicial','r2-s1-fluvial-amazonas'])
-    if any(h in hits for h in ['seca','Amazônia','nível do rio']): out.update(['r2-s1-fluvial-amazonas'])
-    if 'interdição' in hits: out.update(['r1-s2-floresta-br319'])
+    amazon_context = bool(AMAZON_LOGISTICS_TERMS.search(text))
+    strong_br319 = any(h in hits for h in ['BR-319', 'Manaus–Porto Velho'])
+    if strong_br319 or ('interdição' in hits and re.search(r'br[- ]319|manaus|porto velho|amazonas', text, re.I)):
+        out.add('r1-s2-floresta-br319')
+    if 'balsa' in hits and re.search(r'manaus|careiro|amazonas|solim[oõ]es|rio negro', text, re.I):
+        out.update(['r1-s1-balsa-inicial','r2-s1-fluvial-amazonas'])
+    if ('nível do rio' in hits and amazon_context) or ('seca' in hits and HYDRO_DROUGHT_TERMS.search(text)):
+        out.add('r2-s1-fluvial-amazonas')
     return sorted(out)
 
 
@@ -336,7 +344,10 @@ def build_news() -> dict:
             continue
         if dt < cutoff: continue
         link = item.findtext('link') or ''
-        items.append({'id': f'g1-{dt.date().isoformat()}-{idx}', 'title': title.strip(), 'url': link, 'source':'G1 RSS', 'source_url': link, 'published_at': dt.isoformat(), 'collected_at': NOW, 'matched_segments': matched_segments(hits), 'confirmation_status':'NAO_CONFIRMADO', 'relevance':'contexto_noticia_real_keyword_filter', 'keywords': hits, 'freshness_hours': round((datetime.now(timezone.utc)-dt).total_seconds()/3600,2)})
+        segments = matched_segments(hits, title + ' ' + desc)
+        if not segments:
+            continue
+        items.append({'id': f'g1-{dt.date().isoformat()}-{idx}', 'title': title.strip(), 'url': link, 'source':'G1 RSS', 'source_url': link, 'published_at': dt.isoformat(), 'collected_at': NOW, 'matched_segments': segments, 'confirmation_status':'NAO_CONFIRMADO', 'relevance':'contexto_noticia_real_keyword_filter', 'keywords': hits, 'freshness_hours': round((datetime.now(timezone.utc)-dt).total_seconds()/3600,2)})
         if len(items) >= 12: break
     return {'fixture_version': TODAY.isoformat(), 'fixture_kind':'related_news', 'created_at': NOW, 'created_by':'scripts/build-real-fixtures.py', 'mock': False, 'source_status':'CONFIRMADO' if items else 'PARCIAL', 'sources':[{'name':'G1 RSS geral','source_url':url,'status':'CONFIRMADO','notes':'RSS estadual Amazonas respondeu vazio; RSS geral usado como fallback gratuito.'}], 'items':items}
 
