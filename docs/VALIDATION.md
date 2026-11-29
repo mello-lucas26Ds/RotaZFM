@@ -95,7 +95,7 @@ Escopo executado: validação documental e fixtures, sem implementação de IAV/
 | Trecho | Evidência documental | Status | Observação |
 |---|---|---|---|
 | `r1-s2-floresta-br319` — BR-319 Careiro da Várzea → Porto Velho | RIMA DNIT indica segmento km 250,7–656,4, extensão 405,7 km, municípios Borba, Beruri, Manicoré, Tapauá, Canutama e Humaitá; notícias DNIT de 2026 confirmam Lote C km 198,2–218,2 e manutenção/conservação. | CONFIRMADO | Trecho crítico com extenso trecho não pavimentado; obras pontuais não devem ser generalizadas. |
-| `r2-s1-fluvial-amazonas` — Manaus → Belém/Barcarena | SGB/SAH monitora estações em Itacoatiara, Parintins, Óbidos, Almeirim e Careiro; notícias de seca/vazante e operação portuária contextualizam o trecho. | CONFIRMADO | Leitura específica de Santarém/Breves ficou como lacuna; operacionalidade depende de calado, terminais e avisos. |
+| `r2-s1-fluvial-amazonas` — Manaus → Santarém | SGB/SAH monitora estações em Itacoatiara, Parintins, Óbidos, Almeirim e Careiro; notícias de seca/vazante e operação portuária contextualizam o trecho. | CONFIRMADO | Leitura específica de Santarém/Breves ficou como lacuna; operacionalidade depende de calado, terminais e avisos. |
 | PBTC/restrições BR-319 | Portaria 5.455/2022 e Portaria 13/2025 confirmadas em página DNIT/DOU; AET temporárias 10/2026 localizadas por UF. | PARCIAL | Sobreposição de regras exige confirmação da vigência consolidada; regra conservadora adotada nas fixtures. |
 
 ### 6.2 Fontes mínimas por dimensão
@@ -115,7 +115,7 @@ Escopo executado: validação documental e fixtures, sem implementação de IAV/
 |---|---|---|
 | `data/fixtures/routes.catalog.fixture.json` | Snapshot dos IDs de rotas/trechos críticos a partir de `data/routes/mvp-routes.json` | Testes de contrato RF-001 sem duplicar catálogo canônico |
 | `data/fixtures/river_level.fixture.json` | Leituras SGB/SAH, lacunas Santarém/Breves e cenários mock de vazante/baixa | Testar dimensão nível do rio, frescor e `NAO_AVALIAVEL` |
-| `data/fixtures/rain.fixture.json` | Previsões INMET por geocódigo para Manaus, Humaitá, Porto Velho, Itacoatiara, Parintins, Santarém, Almeirim, Óbidos e Belém | Testar dimensão chuva sem scraping |
+| `data/fixtures/rain.fixture.json` | Previsões INMET por geocódigo para Manaus, Humaitá, Porto Velho, Itacoatiara, Parintins, Santarém, Almeirim, Óbidos | Testar dimensão chuva sem scraping |
 | `data/fixtures/traffic.fixture.json` | Cobertura PNCT por segmento, com status e fallback; sem VMD inventado | Testar `NAO_AVALIAVEL`/fallback e pendência de extração DNIT |
 | `data/fixtures/road_quality.fixture.json` | BR-319 não pavimentado confirmado; ICM pendente; SP-330 e fluvial sem fonte terrestre | Testar qualidade da via e exceções modais |
 | `data/fixtures/weight_restrictions.fixture.json` | Portarias 5.455/2022 e 13/2025, AET 10/2026 e conflito conservador | Testar bloqueio PBTC e sobreposição sazonal |
@@ -135,7 +135,7 @@ Validação executada: todos os JSONs foram parseados com `python -m json.tool` 
 
 1. **PBTC BR-319:** a Portaria 5.455/2022 continua vigente para km 250,7–679,3 em paralelo à Portaria 13/2025, ou existe ato posterior que a revoga/substitui? Até confirmação, podemos adotar a regra conservadora documentada na fixture?
 2. **Tráfego BR-319/AM:** existe fonte atual confiável de contagem de tráfego para o trecho florestal, ou devemos aceitar explicitamente `NAO_AVALIAVEL`/fallback estático não verificado para essa dimensão no MVP?
-3. **Nível do rio:** quais estações e limites operacionais devem ser usados para classificar navegabilidade Manaus–Belém? SACE/SGB fornece nível, mas o MVP precisa de threshold ou referência de calado/terminal.
+3. **Nível do rio:** quais estações e limites operacionais devem ser usados para classificar navegabilidade Manaus–Santarém? SACE/SGB fornece nível, mas o MVP precisa de threshold ou referência de calado/terminal.
 4. **Notícias:** quais fontes noticiosas são aceitas como contexto oficial do projeto e há orçamento/conta Firecrawl prevista para spike controlado de filtro de notícias?
 
 ### 6.6 Riscos e pendências da Etapa 1

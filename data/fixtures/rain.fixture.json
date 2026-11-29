@@ -20,8 +20,7 @@
         "Parintins": 1303403,
         "Santarém": 1506807,
         "Almeirim": 1500503,
-        "Óbidos": 1505106,
-        "Belém": 1501402
+        "Óbidos": 1505106
       },
       "fallback": "Scraping INMET via Firecrawl somente se endpoint direto falhar; registrar custo/limite antes de chamar API paga."
     }
@@ -127,7 +126,7 @@
       "municipality": "Porto Velho",
       "geocode": 1100205,
       "route_id": "rota-1-br-319",
-      "segment_id": "r1-s3-rondonia-br364",
+      "segment_id": "r1-s3-portovelho-cuiaba-br364",
       "period_date": "2026-11-23",
       "period": "manha",
       "summary_pt": "Muitas nuvens com possibilidade de chuva isolada",
@@ -151,7 +150,7 @@
       "municipality": "Porto Velho",
       "geocode": 1100205,
       "route_id": "rota-1-br-319",
-      "segment_id": "r1-s3-rondonia-br364",
+      "segment_id": "r1-s3-portovelho-cuiaba-br364",
       "period_date": "2026-11-23",
       "period": "tarde",
       "summary_pt": "Muitas nuvens com pancadas de chuva e trovoadas isoladas",
@@ -340,10 +339,10 @@
       "last_valid_at": "2026-11-23T00:00:00-04:00"
     },
     {
-      "municipality": "Belém",
-      "geocode": 1501402,
+      "municipality": "Santarém",
+      "geocode": 1506807,
       "route_id": "rota-2-fluvial-brasilia",
-      "segment_id": "r2-s2-para-br316-br010",
+      "segment_id": "r2-s2-santarem-cuiaba-br163",
       "period_date": "2026-11-23",
       "period": "manha",
       "summary_pt": "Muitas nuvens",
@@ -364,10 +363,10 @@
       "last_valid_at": "2026-11-23T00:00:00-04:00"
     },
     {
-      "municipality": "Belém",
-      "geocode": 1501402,
+      "municipality": "Santarém",
+      "geocode": 1506807,
       "route_id": "rota-2-fluvial-brasilia",
-      "segment_id": "r2-s2-para-br316-br010",
+      "segment_id": "r2-s2-santarem-cuiaba-br163",
       "period_date": "2026-11-23",
       "period": "tarde",
       "summary_pt": "Poucas nuvens",

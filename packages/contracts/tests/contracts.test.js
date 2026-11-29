@@ -40,12 +40,12 @@ test('C01 contracts: aceita IavQuery válido e assume quantidade_caminhoes = 1',
 });
 
 test('contracts: aceita par origem/destino fora do catálogo para o domínio decidir rota', () => {
-  const result = validateIavQuery(validQuery({ origem: 'BELEM' }), {
+  const result = validateIavQuery(validQuery({ origem: 'FORTALEZA' }), {
     referenceDate: REFERENCE_DATE,
   });
 
   assert.equal(result.ok, true);
-  assert.equal(result.value.origem, 'BELEM');
+  assert.equal(result.value.origem, 'FORTALEZA');
   assert.equal(result.value.destino, 'SAO_PAULO');
 });
 

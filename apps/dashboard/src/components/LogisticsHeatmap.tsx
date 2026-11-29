@@ -19,24 +19,25 @@ const HEAT_POINTS: HeatPoint[] = [
   { position: [-63.9, -8.76], weight: 88 },
   { position: [-60.7, -10.9], weight: 44 },
   { position: [-56.1, -15.6], weight: 34 },
-  { position: [-48.5, -1.45], weight: 78 },
-  { position: [-49.1, -5.5], weight: 62 },
-  { position: [-47.5, -8.0], weight: 52 },
+  { position: [-54.7, -2.42], weight: 78 },
+  { position: [-56.0, -4.28], weight: 62 },
+  { position: [-55.5, -11.86], weight: 52 },
   { position: [-46.63, -23.55], weight: 92 },
 ];
 
 const HEAT_LABELS: Array<[string, number, number]> = [
   ['Manaus', 252, 78],
   ['Porto Velho', 330, 142],
-  ['Belém', 612, 76],
+  ['Santarém', 540, 88],
   ['São Paulo', 530, 232],
 ];
 
 const ARCS = [
-  { source: [-60.02, -3.1], target: [-48.5, -1.45], color: [56, 189, 248] },
+  { source: [-60.02, -3.1], target: [-54.7, -2.42], color: [56, 189, 248] },
   { source: [-60.02, -3.1], target: [-63.9, -8.76], color: [249, 115, 22] },
-  { source: [-63.9, -8.76], target: [-46.63, -23.55], color: [56, 189, 248] },
-  { source: [-48.5, -1.45], target: [-46.63, -23.55], color: [2, 132, 199] },
+  { source: [-63.9, -8.76], target: [-56.1, -15.6], color: [56, 189, 248] },
+  { source: [-54.7, -2.42], target: [-56.1, -15.6], color: [2, 132, 199] },
+  { source: [-56.1, -15.6], target: [-46.63, -23.55], color: [16, 185, 129] },
 ];
 
 export default function LogisticsHeatmap() {

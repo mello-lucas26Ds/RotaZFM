@@ -55,9 +55,9 @@
       "rain_signal": "fixture"
     },
     {
-      "id": "ev-rota-1-br-319-r1-s3-rondonia-br364-fe7406",
+      "id": "ev-rota-1-br-319-r1-s3-portovelho-cuiaba-br364-fe7406",
       "route_id": "rota-1-br-319",
-      "segment_id": "r1-s3-rondonia-br364",
+      "segment_id": "r1-s3-portovelho-cuiaba-br364",
       "source": "fixture-e2e",
       "source_url": "https://example.com/fixture",
       "confirmation_status": "CONFIRMADO",
@@ -75,9 +75,9 @@
       "rain_signal": "fixture"
     },
     {
-      "id": "ev-rota-1-br-319-r1-s4-mato-grosso-br364-vfo3gm",
+      "id": "ev-rota-1-br-319-r1-s4-cuiaba-alto-taquari-vfo3gm",
       "route_id": "rota-1-br-319",
-      "segment_id": "r1-s4-mato-grosso-br364",
+      "segment_id": "r1-s4-cuiaba-alto-taquari",
       "source": "fixture-e2e",
       "source_url": "https://example.com/fixture",
       "confirmation_status": "CONFIRMADO",
@@ -95,9 +95,9 @@
       "rain_signal": "fixture"
     },
     {
-      "id": "ev-rota-1-br-319-r1-s5-goias-br364-d42iu9",
+      "id": "ev-rota-1-br-319-r1-s5-ms306-br158-d42iu9",
       "route_id": "rota-1-br-319",
-      "segment_id": "r1-s5-goias-br364",
+      "segment_id": "r1-s5-ms306-br158",
       "source": "fixture-e2e",
       "source_url": "https://example.com/fixture",
       "confirmation_status": "CONFIRMADO",
@@ -115,9 +115,9 @@
       "rain_signal": "fixture"
     },
     {
-      "id": "ev-rota-1-br-319-r1-s6-minas-br365-br050-m4sys9",
+      "id": "ev-rota-1-br-319-r1-s6-sp320-sp348-m4sys9",
       "route_id": "rota-1-br-319",
-      "segment_id": "r1-s6-minas-br365-br050",
+      "segment_id": "r1-s6-sp320-sp348",
       "source": "fixture-e2e",
       "source_url": "https://example.com/fixture",
       "confirmation_status": "CONFIRMADO",
@@ -135,9 +135,9 @@
       "rain_signal": "fixture"
     },
     {
-      "id": "ev-rota-1-br-319-r1-s7-sao-paulo-sp330-7648za",
+      "id": "ev-rota-1-br-319-r1-s6-sp320-sp348-7648za",
       "route_id": "rota-1-br-319",
-      "segment_id": "r1-s7-sao-paulo-sp330",
+      "segment_id": "r1-s6-sp320-sp348",
       "source": "fixture-e2e",
       "source_url": "https://example.com/fixture",
       "confirmation_status": "CONFIRMADO",
@@ -167,7 +167,7 @@
       "last_valid_at": "2026-11-23T00:00:00-04:00",
       "collected_at": "2026-11-23T00:00:00-04:00",
       "published_at": "2026-11-23T00:00:00-04:00",
-      "municipality": "Belém / Barcarena (PA)",
+      "municipality": "Santarém (PA)",
       "geocode": 0,
       "period_date": "2026-11-23",
       "period": "manha",
@@ -175,9 +175,9 @@
       "rain_signal": "fixture"
     },
     {
-      "id": "ev-rota-2-fluvial-brasilia-r2-s2-para-br316-br010-x6flnk",
+      "id": "ev-rota-2-fluvial-brasilia-r2-s2-santarem-cuiaba-br163-x6flnk",
       "route_id": "rota-2-fluvial-brasilia",
-      "segment_id": "r2-s2-para-br316-br010",
+      "segment_id": "r2-s2-santarem-cuiaba-br163",
       "source": "fixture-e2e",
       "source_url": "https://example.com/fixture",
       "confirmation_status": "CONFIRMADO",
@@ -195,9 +195,9 @@
       "rain_signal": "fixture"
     },
     {
-      "id": "ev-rota-2-fluvial-brasilia-r2-s3-maranhao-br010-2n6zmg",
+      "id": "ev-rota-2-fluvial-brasilia-r2-s3-cuiaba-alto-taquari-2n6zmg",
       "route_id": "rota-2-fluvial-brasilia",
-      "segment_id": "r2-s3-maranhao-br010",
+      "segment_id": "r2-s3-cuiaba-alto-taquari",
       "source": "fixture-e2e",
       "source_url": "https://example.com/fixture",
       "confirmation_status": "CONFIRMADO",
@@ -215,9 +215,9 @@
       "rain_signal": "fixture"
     },
     {
-      "id": "ev-rota-2-fluvial-brasilia-r2-s4-tocantins-br153-745ilw",
+      "id": "ev-rota-2-fluvial-brasilia-r2-s4-ms306-br158-745ilw",
       "route_id": "rota-2-fluvial-brasilia",
-      "segment_id": "r2-s4-tocantins-br153",
+      "segment_id": "r2-s4-ms306-br158",
       "source": "fixture-e2e",
       "source_url": "https://example.com/fixture",
       "confirmation_status": "CONFIRMADO",
@@ -235,9 +235,9 @@
       "rain_signal": "fixture"
     },
     {
-      "id": "ev-rota-2-fluvial-brasilia-r2-s5-goias-br153-f5kcty",
+      "id": "ev-rota-2-fluvial-brasilia-r2-s5-sp320-sp348-f5kcty",
       "route_id": "rota-2-fluvial-brasilia",
-      "segment_id": "r2-s5-goias-br153",
+      "segment_id": "r2-s5-sp320-sp348",
       "source": "fixture-e2e",
       "source_url": "https://example.com/fixture",
       "confirmation_status": "CONFIRMADO",
@@ -255,9 +255,9 @@
       "rain_signal": "fixture"
     },
     {
-      "id": "ev-rota-2-fluvial-brasilia-r2-s6-minas-br153-br050-mf1kri",
+      "id": "ev-rota-2-fluvial-brasilia-r2-s5-sp320-sp348-mf1kri",
       "route_id": "rota-2-fluvial-brasilia",
-      "segment_id": "r2-s6-minas-br153-br050",
+      "segment_id": "r2-s5-sp320-sp348",
       "source": "fixture-e2e",
       "source_url": "https://example.com/fixture",
       "confirmation_status": "CONFIRMADO",
@@ -275,9 +275,9 @@
       "rain_signal": "fixture"
     },
     {
-      "id": "ev-rota-2-fluvial-brasilia-r2-s7-sao-paulo-sp330-osnq2z",
+      "id": "ev-rota-2-fluvial-brasilia-r2-s5-sp320-sp348-osnq2z",
       "route_id": "rota-2-fluvial-brasilia",
-      "segment_id": "r2-s7-sao-paulo-sp330",
+      "segment_id": "r2-s5-sp320-sp348",
       "source": "fixture-e2e",
       "source_url": "https://example.com/fixture",
       "confirmation_status": "CONFIRMADO",

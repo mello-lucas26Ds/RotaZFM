@@ -21,7 +21,7 @@ Criar uma plataforma de apoio à decisão que avalie a viabilidade física e reg
 ## Rotas do MVP
 
 1. **Rota 1 — Via BR-319 (Pelo interior / Centro-Oeste)**, ~3.850 km: Manaus → Careiro da Várzea → Careiro/ Humaitá → Porto Velho → Vilhena → Rondonópolis → São Simão → Uberaba → São Paulo.
-2. **Rota 2 — Via Balsa até Belém (Rio Amazonas + Belém-Brasília)**, ~1.500 km de rio + ~2.900 km de estrada: Manaus → Belém/Barcarena → Ulianópolis → Estreito → Gurupi → Itumbiara → Uberaba → São Paulo.
+2. **Rota 2 — Via Balsa até Santarém (Rio Amazonas + BR-163)**, ~740 km de rio + ~1.780 km de BR-163 100% asfaltada + trecho final compartilhado: Manaus → Santarém → Cuiabá → Rondonópolis → Alto Taquari → MS-306/BR-158 → SP-320/SP-310/SP-348 → São Paulo.
 
 O catálogo versionado fica em `data/routes/mvp-routes.json`.
 

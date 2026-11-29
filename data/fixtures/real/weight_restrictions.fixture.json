@@ -2,7 +2,7 @@
   "fixture_version": "2026-11-29",
   "fixture_kind": "dimension_evidence",
   "dimension": "weight_restriction",
-  "created_at": "2026-11-29T14:11:50-04:00",
+  "created_at": "2026-11-29T18:37:06-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "PARCIAL",
@@ -117,7 +117,7 @@
       "id": "w-restr-dnit-aet-2026-10",
       "route_id": null,
       "segment_id": null,
-      "road": "BR-010/BR-153/BR-050/BR-230/BR-242",
+      "road": "BR-010/MS-306/BR-158/BR-230/BR-242",
       "uf": "PA/TO/MA/GO/MG/RO",
       "km_range": null,
       "restriction_type": "AET_excess_dimensions_or_weight",
@@ -166,9 +166,9 @@
       "fallback_chain": "DNIT/DOU direto → Firecrawl/DOU search → último valor válido datado → NAO_AVALIAVEL"
     },
     {
-      "id": "w-restr-baseline-federal-r1-s3-rondonia-br364",
+      "id": "w-restr-baseline-federal-r1-s3-portovelho-cuiaba-br364",
       "route_id": "rota-1-br-319",
-      "segment_id": "r1-s3-rondonia-br364",
+      "segment_id": "r1-s3-portovelho-cuiaba-br364",
       "road": "BR-364",
       "uf": null,
       "restriction_type": "PBTC_federal_baseline",
@@ -205,10 +205,10 @@
       "notes": "Teto legal federal sem AET: 57 t para combinações de veículos (CVC) conforme Art. 6º, I, j; acima de 57 t até 74 t somente com AET. Como a carga não informa configuração de veículo, aplica-se o teto CVC como limite efetivo conservador do trecho. Precedência: portaria específica confirmada do trecho sobrepõe este baseline."
     },
     {
-      "id": "w-restr-baseline-federal-r1-s4-mato-grosso-br364",
+      "id": "w-restr-baseline-federal-r1-s4-cuiaba-alto-taquari",
       "route_id": "rota-1-br-319",
-      "segment_id": "r1-s4-mato-grosso-br364",
-      "road": "BR-364",
+      "segment_id": "r1-s4-cuiaba-alto-taquari",
+      "road": "BR-364/BR-163",
       "uf": null,
       "restriction_type": "PBTC_federal_baseline",
       "legal_instrument": "Resolução CONTRAN nº 882/2021, Art. 6º",
@@ -244,10 +244,10 @@
       "notes": "Teto legal federal sem AET: 57 t para combinações de veículos (CVC) conforme Art. 6º, I, j; acima de 57 t até 74 t somente com AET. Como a carga não informa configuração de veículo, aplica-se o teto CVC como limite efetivo conservador do trecho. Precedência: portaria específica confirmada do trecho sobrepõe este baseline."
     },
     {
-      "id": "w-restr-baseline-federal-r1-s5-goias-br364",
+      "id": "w-restr-baseline-federal-r1-s5-ms306-br158",
       "route_id": "rota-1-br-319",
-      "segment_id": "r1-s5-goias-br364",
-      "road": "BR-364",
+      "segment_id": "r1-s5-ms306-br158",
+      "road": "MS-306/BR-158",
       "uf": null,
       "restriction_type": "PBTC_federal_baseline",
       "legal_instrument": "Resolução CONTRAN nº 882/2021, Art. 6º",
@@ -283,10 +283,10 @@
       "notes": "Teto legal federal sem AET: 57 t para combinações de veículos (CVC) conforme Art. 6º, I, j; acima de 57 t até 74 t somente com AET. Como a carga não informa configuração de veículo, aplica-se o teto CVC como limite efetivo conservador do trecho. Precedência: portaria específica confirmada do trecho sobrepõe este baseline."
     },
     {
-      "id": "w-restr-baseline-federal-r1-s6-minas-br365-br050",
+      "id": "w-restr-baseline-federal-r1-s6-sp320-sp348",
       "route_id": "rota-1-br-319",
-      "segment_id": "r1-s6-minas-br365-br050",
-      "road": "BR-365/BR-050",
+      "segment_id": "r1-s6-sp320-sp348",
+      "road": "SP-320/SP-310/SP-348",
       "uf": null,
       "restriction_type": "PBTC_federal_baseline",
       "legal_instrument": "Resolução CONTRAN nº 882/2021, Art. 6º",
@@ -322,49 +322,10 @@
       "notes": "Teto legal federal sem AET: 57 t para combinações de veículos (CVC) conforme Art. 6º, I, j; acima de 57 t até 74 t somente com AET. Como a carga não informa configuração de veículo, aplica-se o teto CVC como limite efetivo conservador do trecho. Precedência: portaria específica confirmada do trecho sobrepõe este baseline."
     },
     {
-      "id": "w-restr-baseline-federal-r1-s7-sao-paulo-sp330",
-      "route_id": "rota-1-br-319",
-      "segment_id": "r1-s7-sao-paulo-sp330",
-      "road": "SP-330",
-      "uf": null,
-      "restriction_type": "PBTC_federal_baseline",
-      "legal_instrument": "Resolução CONTRAN nº 882/2021, Art. 6º",
-      "published_at": "2021-12-24T00:00:00-03:00",
-      "collected_at": "2026-11-29T00:00:00-04:00",
-      "method": "documental_snapshot",
-      "content_hash": "sha256:393930b1b943a95a2110bd64176f627c50c8b6b253ccbd7366e9b78fce8d9f65",
-      "confirmation_status": "CONFIRMADO",
-      "effective_from": "2021-12-24",
-      "effective_until": null,
-      "freshness_hours": null,
-      "last_valid_at": "2026-11-29T00:00:00-04:00",
-      "pbtc_kg": 57000,
-      "baseline": true,
-      "rules": {
-        "pbt_veiculo_nao_articulado_t": 29.0,
-        "pbtc_carreta_curta_t": 45.0,
-        "pbtc_carreta_tandem_triplo_t": 54.5,
-        "pbtc_carreta_4eixos_17_5m_t": 58.5,
-        "pbtc_caminhao_reboque_longo_t": 57.0,
-        "pbtc_cvc_max_sem_aet_t": 57.0,
-        "pbtc_max_com_aet_t": 74.0
-      },
-      "source": "Resolução CONTRAN nº 882/2021 (DOU 24/12/2021, p. 153)",
-      "source_url": "https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-882-de-13-de-dezembro-de-2021-370017699",
-      "source_urls": [
-        "https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-882-de-13-de-dezembro-de-2021-370017699",
-        "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao8822021.pdf"
-      ],
-      "fallback_chain": "Tabela legal estática vigente → verificação periódica de revogação via DOU/Firecrawl → NAO_AVALIAVEL",
-      "score": 70,
-      "score_method": "baseline_federal_sem_restricao_especifica_v1",
-      "notes": "Teto legal federal sem AET: 57 t para combinações de veículos (CVC) conforme Art. 6º, I, j; acima de 57 t até 74 t somente com AET. Como a carga não informa configuração de veículo, aplica-se o teto CVC como limite efetivo conservador do trecho. Precedência: portaria específica confirmada do trecho sobrepõe este baseline."
-    },
-    {
-      "id": "w-restr-baseline-federal-r2-s2-para-br316-br010",
+      "id": "w-restr-baseline-federal-r2-s2-santarem-cuiaba-br163",
       "route_id": "rota-2-fluvial-brasilia",
-      "segment_id": "r2-s2-para-br316-br010",
-      "road": "BR-316/BR-010",
+      "segment_id": "r2-s2-santarem-cuiaba-br163",
+      "road": "BR-163",
       "uf": null,
       "restriction_type": "PBTC_federal_baseline",
       "legal_instrument": "Resolução CONTRAN nº 882/2021, Art. 6º",
@@ -400,10 +361,10 @@
       "notes": "Teto legal federal sem AET: 57 t para combinações de veículos (CVC) conforme Art. 6º, I, j; acima de 57 t até 74 t somente com AET. Como a carga não informa configuração de veículo, aplica-se o teto CVC como limite efetivo conservador do trecho. Precedência: portaria específica confirmada do trecho sobrepõe este baseline."
     },
     {
-      "id": "w-restr-baseline-federal-r2-s3-maranhao-br010",
+      "id": "w-restr-baseline-federal-r2-s3-cuiaba-alto-taquari",
       "route_id": "rota-2-fluvial-brasilia",
-      "segment_id": "r2-s3-maranhao-br010",
-      "road": "BR-010",
+      "segment_id": "r2-s3-cuiaba-alto-taquari",
+      "road": "BR-364/BR-163",
       "uf": null,
       "restriction_type": "PBTC_federal_baseline",
       "legal_instrument": "Resolução CONTRAN nº 882/2021, Art. 6º",
@@ -439,10 +400,10 @@
       "notes": "Teto legal federal sem AET: 57 t para combinações de veículos (CVC) conforme Art. 6º, I, j; acima de 57 t até 74 t somente com AET. Como a carga não informa configuração de veículo, aplica-se o teto CVC como limite efetivo conservador do trecho. Precedência: portaria específica confirmada do trecho sobrepõe este baseline."
     },
     {
-      "id": "w-restr-baseline-federal-r2-s4-tocantins-br153",
+      "id": "w-restr-baseline-federal-r2-s4-ms306-br158",
       "route_id": "rota-2-fluvial-brasilia",
-      "segment_id": "r2-s4-tocantins-br153",
-      "road": "BR-153",
+      "segment_id": "r2-s4-ms306-br158",
+      "road": "MS-306/BR-158",
       "uf": null,
       "restriction_type": "PBTC_federal_baseline",
       "legal_instrument": "Resolução CONTRAN nº 882/2021, Art. 6º",
@@ -478,88 +439,10 @@
       "notes": "Teto legal federal sem AET: 57 t para combinações de veículos (CVC) conforme Art. 6º, I, j; acima de 57 t até 74 t somente com AET. Como a carga não informa configuração de veículo, aplica-se o teto CVC como limite efetivo conservador do trecho. Precedência: portaria específica confirmada do trecho sobrepõe este baseline."
     },
     {
-      "id": "w-restr-baseline-federal-r2-s5-goias-br153",
+      "id": "w-restr-baseline-federal-r2-s5-sp320-sp348",
       "route_id": "rota-2-fluvial-brasilia",
-      "segment_id": "r2-s5-goias-br153",
-      "road": "BR-153",
-      "uf": null,
-      "restriction_type": "PBTC_federal_baseline",
-      "legal_instrument": "Resolução CONTRAN nº 882/2021, Art. 6º",
-      "published_at": "2021-12-24T00:00:00-03:00",
-      "collected_at": "2026-11-29T00:00:00-04:00",
-      "method": "documental_snapshot",
-      "content_hash": "sha256:393930b1b943a95a2110bd64176f627c50c8b6b253ccbd7366e9b78fce8d9f65",
-      "confirmation_status": "CONFIRMADO",
-      "effective_from": "2021-12-24",
-      "effective_until": null,
-      "freshness_hours": null,
-      "last_valid_at": "2026-11-29T00:00:00-04:00",
-      "pbtc_kg": 57000,
-      "baseline": true,
-      "rules": {
-        "pbt_veiculo_nao_articulado_t": 29.0,
-        "pbtc_carreta_curta_t": 45.0,
-        "pbtc_carreta_tandem_triplo_t": 54.5,
-        "pbtc_carreta_4eixos_17_5m_t": 58.5,
-        "pbtc_caminhao_reboque_longo_t": 57.0,
-        "pbtc_cvc_max_sem_aet_t": 57.0,
-        "pbtc_max_com_aet_t": 74.0
-      },
-      "source": "Resolução CONTRAN nº 882/2021 (DOU 24/12/2021, p. 153)",
-      "source_url": "https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-882-de-13-de-dezembro-de-2021-370017699",
-      "source_urls": [
-        "https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-882-de-13-de-dezembro-de-2021-370017699",
-        "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao8822021.pdf"
-      ],
-      "fallback_chain": "Tabela legal estática vigente → verificação periódica de revogação via DOU/Firecrawl → NAO_AVALIAVEL",
-      "score": 70,
-      "score_method": "baseline_federal_sem_restricao_especifica_v1",
-      "notes": "Teto legal federal sem AET: 57 t para combinações de veículos (CVC) conforme Art. 6º, I, j; acima de 57 t até 74 t somente com AET. Como a carga não informa configuração de veículo, aplica-se o teto CVC como limite efetivo conservador do trecho. Precedência: portaria específica confirmada do trecho sobrepõe este baseline."
-    },
-    {
-      "id": "w-restr-baseline-federal-r2-s6-minas-br153-br050",
-      "route_id": "rota-2-fluvial-brasilia",
-      "segment_id": "r2-s6-minas-br153-br050",
-      "road": "BR-153/BR-050",
-      "uf": null,
-      "restriction_type": "PBTC_federal_baseline",
-      "legal_instrument": "Resolução CONTRAN nº 882/2021, Art. 6º",
-      "published_at": "2021-12-24T00:00:00-03:00",
-      "collected_at": "2026-11-29T00:00:00-04:00",
-      "method": "documental_snapshot",
-      "content_hash": "sha256:393930b1b943a95a2110bd64176f627c50c8b6b253ccbd7366e9b78fce8d9f65",
-      "confirmation_status": "CONFIRMADO",
-      "effective_from": "2021-12-24",
-      "effective_until": null,
-      "freshness_hours": null,
-      "last_valid_at": "2026-11-29T00:00:00-04:00",
-      "pbtc_kg": 57000,
-      "baseline": true,
-      "rules": {
-        "pbt_veiculo_nao_articulado_t": 29.0,
-        "pbtc_carreta_curta_t": 45.0,
-        "pbtc_carreta_tandem_triplo_t": 54.5,
-        "pbtc_carreta_4eixos_17_5m_t": 58.5,
-        "pbtc_caminhao_reboque_longo_t": 57.0,
-        "pbtc_cvc_max_sem_aet_t": 57.0,
-        "pbtc_max_com_aet_t": 74.0
-      },
-      "source": "Resolução CONTRAN nº 882/2021 (DOU 24/12/2021, p. 153)",
-      "source_url": "https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-882-de-13-de-dezembro-de-2021-370017699",
-      "source_urls": [
-        "https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-882-de-13-de-dezembro-de-2021-370017699",
-        "https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao8822021.pdf"
-      ],
-      "fallback_chain": "Tabela legal estática vigente → verificação periódica de revogação via DOU/Firecrawl → NAO_AVALIAVEL",
-      "score": 70,
-      "score_method": "baseline_federal_sem_restricao_especifica_v1",
-      "notes": "Teto legal federal sem AET: 57 t para combinações de veículos (CVC) conforme Art. 6º, I, j; acima de 57 t até 74 t somente com AET. Como a carga não informa configuração de veículo, aplica-se o teto CVC como limite efetivo conservador do trecho. Precedência: portaria específica confirmada do trecho sobrepõe este baseline."
-    },
-    {
-      "id": "w-restr-baseline-federal-r2-s7-sao-paulo-sp330",
-      "route_id": "rota-2-fluvial-brasilia",
-      "segment_id": "r2-s7-sao-paulo-sp330",
-      "road": "SP-330",
+      "segment_id": "r2-s5-sp320-sp348",
+      "road": "SP-320/SP-310/SP-348",
       "uf": null,
       "restriction_type": "PBTC_federal_baseline",
       "legal_instrument": "Resolução CONTRAN nº 882/2021, Art. 6º",
@@ -598,77 +481,77 @@
   "overlaps_and_conflicts": [],
   "coverage_gaps": [
     {
-      "segment_id": "r1-s3-rondonia-br364",
+      "segment_id": "r1-s3-portovelho-cuiaba-br364",
       "road": "BR-364",
       "uf": "RO",
       "status": "NÃO_ENCONTRADO",
       "fallback": "tabela_estatica_nao_verificada"
     },
     {
-      "segment_id": "r1-s4-mato-grosso-br364",
+      "segment_id": "r1-s4-cuiaba-alto-taquari",
       "road": "BR-364",
       "uf": "MT",
       "status": "NÃO_ENCONTRADO",
       "fallback": "tabela_estatica_nao_verificada"
     },
     {
-      "segment_id": "r1-s5-goias-br364",
+      "segment_id": "r1-s5-ms306-br158",
       "road": "BR-364",
       "uf": "GO",
       "status": "NÃO_ENCONTRADO",
       "fallback": "tabela_estatica_nao_verificada"
     },
     {
-      "segment_id": "r1-s6-minas-br365-br050",
-      "road": "BR-365/BR-050",
+      "segment_id": "r1-s6-sp320-sp348",
+      "road": "MS-306/BR-158",
       "uf": "MG",
       "status": "PARCIAL",
       "fallback": "cruzar AET 10/2026 MG/GO com portarias específicas"
     },
     {
-      "segment_id": "r1-s7-sao-paulo-sp330",
+      "segment_id": "r1-s6-sp320-sp348",
       "road": "SP-330",
       "uf": "SP",
       "status": "NÃO_ENCONTRADO",
       "fallback": "fonte estadual ou tabela não verificada"
     },
     {
-      "segment_id": "r2-s2-para-br316-br010",
-      "road": "BR-316/BR-010",
+      "segment_id": "r2-s2-santarem-cuiaba-br163",
+      "road": "BR-163",
       "uf": "PA",
       "status": "PARCIAL",
       "fallback": "cruzar AET 10/2026 PA com restrições específicas"
     },
     {
-      "segment_id": "r2-s3-maranhao-br010",
+      "segment_id": "r2-s3-cuiaba-alto-taquari",
       "road": "BR-010",
       "uf": "MA",
       "status": "PARCIAL",
       "fallback": "cruzar AET por UF e portarias específicas"
     },
     {
-      "segment_id": "r2-s4-tocantins-br153",
+      "segment_id": "r2-s4-ms306-br158",
       "road": "BR-153",
       "uf": "TO",
       "status": "PARCIAL",
       "fallback": "cruzar AET 10/2026 TO com portarias específicas"
     },
     {
-      "segment_id": "r2-s5-goias-br153",
+      "segment_id": "r2-s5-sp320-sp348",
       "road": "BR-153",
       "uf": "GO",
       "status": "NÃO_ENCONTRADO",
       "fallback": "tabela estática não verificada"
     },
     {
-      "segment_id": "r2-s6-minas-br153-br050",
-      "road": "BR-153/BR-050",
+      "segment_id": "r2-s5-sp320-sp348",
+      "road": "MS-306/BR-158",
       "uf": "MG",
       "status": "PARCIAL",
       "fallback": "cruzar AET 10/2026 MG/GO com portarias específicas"
     },
     {
-      "segment_id": "r2-s7-sao-paulo-sp330",
+      "segment_id": "r2-s5-sp320-sp348",
       "road": "SP-330",
       "uf": "SP",
       "status": "NÃO_ENCONTRADO",

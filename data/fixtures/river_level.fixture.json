@@ -57,7 +57,7 @@
       "effective_until": "2026-11-26",
       "freshness_hours": 96,
       "last_valid_at": "2026-11-19T17:15:00-04:00",
-      "notes": "Estações do trecho fluvial Manaus-Belém confirmadas em fonte oficial SGB/SACE.",
+      "notes": "Estações do trecho fluvial Manaus–Santarém confirmadas em fonte oficial SGB/SACE.",
       "source": "SGB/SAH Amazonas",
       "source_url": "https://sace.sgb.gov.br/amazonas/"
     },
@@ -149,7 +149,7 @@
       "station": "Manaus (tráfego fluvial de embarque)",
       "segment_id": "r2-s1-fluvial-amazonas",
       "confirmation_status": "NAO_CONFIRMADO",
-      "notes": "Manaus/Rio Negro tem acompanhamento SGB, mas a operacionalidade da balsa Manaus-Belém depende também de calado, terminais e avisos da capitania.",
+      "notes": "Manaus/Rio Negro tem acompanhamento SGB, mas a operacionalidade da balsa Manaus–Santarém depende também de calado, terminais e avisos da capitania.",
       "source": "SGB/SAH Amazonas",
       "source_url": "https://sace.sgb.gov.br/amazonas/"
     }

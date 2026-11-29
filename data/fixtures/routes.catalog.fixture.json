@@ -1,12 +1,12 @@
 {
-  "fixture_version": "2026-11-23",
+  "fixture_version": "2026-11-29",
   "fixture_kind": "route_catalog",
   "created_at": "2026-11-23T00:00:00-04:00",
   "created_by": "Maria - validação documental Etapa 1",
   "canonical_source": {
     "path": "data/routes/mvp-routes.json",
-    "version": "2026-11-23",
-    "source": "Lucas Melo, mensagem de 23/11/2026"
+    "version": "2026-11-29",
+    "source": "Lucas Melo, spec de correção integral de 29/11/2026 (malha Santarém/BR-163)"
   },
   "purpose": "Snapshot de referência para testes de contrato; o catálogo canônico continua sendo data/routes/mvp-routes.json.",
   "routes": [
@@ -16,40 +16,184 @@
       "mode": "rodoviario",
       "origin": "MANAUS",
       "destination": "SAO_PAULO",
-      "approx_distance_km": 3850,
-      "segment_ids": [
-        "r1-s1-balsa-inicial",
-        "r1-s2-floresta-br319",
-        "r1-s3-rondonia-br364",
-        "r1-s4-mato-grosso-br364",
-        "r1-s5-goias-br364",
-        "r1-s6-minas-br365-br050",
-        "r1-s7-sao-paulo-sp330"
-      ],
-      "critical_segment_ids": ["r1-s1-balsa-inicial", "r1-s2-floresta-br319"]
+      "approx_distance_km": 3930,
+      "distance_note": "Valores aproximados e configuráveis: ~50 km de travessia + ~3.880 km de estrada; total estimado 5–8 dias.",
+      "segments": [
+        {
+          "id": "r1-s1-balsa-inicial",
+          "name": "Travessia Inicial (Balsa Ceasa)",
+          "mode": "multimodal",
+          "from": "Manaus (AM)",
+          "to": "Careiro da Várzea (AM)",
+          "road": null,
+          "critical": true,
+          "notes": "Cruza os rios Negro e Solimões; início da BR-319. Navegação ~40–50 min + fila de embarque variável.",
+          "approx_distance_km": 50,
+          "base_speed_kmh": 15,
+          "handling_hours": 4,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
+        },
+        {
+          "id": "r1-s2-floresta-br319",
+          "name": "Trecho Floresta — BR-319",
+          "mode": "rodoviario",
+          "from": "Careiro da Várzea (AM)",
+          "to": "Porto Velho (RO)",
+          "road": "BR-319",
+          "critical": true,
+          "notes": "Passa por Careiro (Castanho) e Humaitá (AM); trecho crítico com trecho não pavimentado configurável.",
+          "approx_distance_km": 880,
+          "base_speed_kmh": 35,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito.",
+          "unpaved_km": 250,
+          "unpaved_km_note": "Faixa configurável ~200–300 km; bases cartográficas podem estar defasadas — nunca fixar os ~400 km antigos como verdade.",
+          "rain_speed_kmh": 12,
+          "rain_speed_note": "Velocidade configurável em período de chuvas (~2–3 dias no trecho); faixa operacional aproximada, não medição."
+        },
+        {
+          "id": "r1-s3-portovelho-cuiaba-br364",
+          "name": "Trecho Rondônia/Mato Grosso — BR-364",
+          "mode": "rodoviario",
+          "from": "Porto Velho (RO)",
+          "to": "Cuiabá (MT)",
+          "road": "BR-364",
+          "critical": false,
+          "notes": "Passa por Ariquemes, Ji-Paraná, Cacoal, Vilhena e Comodoro; 100% asfaltada, pista simples, serra na divisa RO/MT.",
+          "approx_distance_km": 1460,
+          "base_speed_kmh": 60,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
+        },
+        {
+          "id": "r1-s4-cuiaba-alto-taquari",
+          "name": "Trecho Cuiabá→Alto Taquari — BR-364/BR-163",
+          "mode": "rodoviario",
+          "from": "Cuiabá (MT)",
+          "to": "Alto Taquari (MT)",
+          "road": "BR-364/BR-163",
+          "critical": false,
+          "notes": "Passa por Rondonópolis; início do eixo de descida compartilhado pelas duas rotas.",
+          "approx_distance_km": 325,
+          "base_speed_kmh": 65,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional compartilhada para o mesmo trecho físico Cuiabá→São Paulo; distância aproximada / velocidade modal-base + manuseio, sem previsão de trânsito."
+        },
+        {
+          "id": "r1-s5-ms306-br158",
+          "name": "Trecho Mato Grosso do Sul — MS-306/BR-158",
+          "mode": "rodoviario",
+          "from": "Alto Taquari (MT)",
+          "to": "Aparecida do Taboado (SP)",
+          "road": "MS-306/BR-158",
+          "critical": false,
+          "notes": "Passa por Costa Rica, Chapadão do Sul e Cassilândia; trecho compartilhado pelas duas rotas.",
+          "approx_distance_km": 420,
+          "base_speed_kmh": 60,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional compartilhada para o mesmo trecho físico Cuiabá→São Paulo; distância aproximada / velocidade modal-base + manuseio, sem previsão de trânsito."
+        },
+        {
+          "id": "r1-s6-sp320-sp348",
+          "name": "Trecho São Paulo — SP-320/SP-310/SP-348",
+          "mode": "rodoviario",
+          "from": "Aparecida do Taboado (SP)",
+          "to": "São Paulo (SP)",
+          "road": "SP-320/SP-310/SP-348",
+          "critical": false,
+          "notes": "Passa por Santa Fé do Sul, São José do Rio Preto, Araraquara e Campinas; trecho compartilhado pelas duas rotas.",
+          "approx_distance_km": 700,
+          "base_speed_kmh": 65,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional compartilhada para o mesmo trecho físico Cuiabá→São Paulo; distância aproximada / velocidade modal-base + manuseio, sem previsão de trânsito."
+        }
+      ]
     },
     {
       "id": "rota-2-fluvial-brasilia",
-      "name": "Via Balsa até Belém (Pelo Rio Amazonas + Belém-Brasília)",
+      "name": "Via Balsa até Santarém + BR-163 (Rio Amazonas + Mato Grosso)",
       "mode": "multimodal",
       "origin": "MANAUS",
       "destination": "SAO_PAULO",
-      "approx_distance_km": 4400,
-      "segment_ids": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-para-br316-br010",
-        "r2-s3-maranhao-br010",
-        "r2-s4-tocantins-br153",
-        "r2-s5-goias-br153",
-        "r2-s6-minas-br153-br050",
-        "r2-s7-sao-paulo-sp330"
-      ],
-      "critical_segment_ids": ["r2-s1-fluvial-amazonas"]
+      "approx_distance_km": 3970,
+      "distance_note": "Valores aproximados e configuráveis: ~740 km de rio + ~3.230 km de estrada; total estimado 6–8 dias.",
+      "segments": [
+        {
+          "id": "r2-s1-fluvial-amazonas",
+          "name": "Trecho Fluvial (Rio Amazonas - Balsa)",
+          "mode": "hidroviario",
+          "from": "Manaus (AM)",
+          "to": "Santarém (PA)",
+          "road": null,
+          "critical": true,
+          "notes": "Passa por Itacoatiara, Parintins e Óbidos; balsa/ferry de 30–72h conforme combalagem e nível do rio.",
+          "approx_distance_km": 740,
+          "base_speed_kmh": 18,
+          "handling_hours": 12,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
+        },
+        {
+          "id": "r2-s2-santarem-cuiaba-br163",
+          "name": "Trecho Santarém→Cuiabá — BR-163",
+          "mode": "rodoviario",
+          "from": "Santarém (PA)",
+          "to": "Cuiabá (MT)",
+          "road": "BR-163",
+          "critical": true,
+          "notes": "Passa por Itaituba, Novo Progresso, Sinop, Sorriso e Lucas do Rio Verde; 100% asfaltada.",
+          "approx_distance_km": 1780,
+          "base_speed_kmh": 70,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
+        },
+        {
+          "id": "r2-s3-cuiaba-alto-taquari",
+          "name": "Trecho Cuiabá→Alto Taquari — BR-364/BR-163",
+          "mode": "rodoviario",
+          "from": "Cuiabá (MT)",
+          "to": "Alto Taquari (MT)",
+          "road": "BR-364/BR-163",
+          "critical": false,
+          "notes": "Passa por Rondonópolis; início do eixo de descida compartilhado pelas duas rotas.",
+          "approx_distance_km": 325,
+          "base_speed_kmh": 65,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional compartilhada para o mesmo trecho físico Cuiabá→São Paulo; distância aproximada / velocidade modal-base + manuseio, sem previsão de trânsito."
+        },
+        {
+          "id": "r2-s4-ms306-br158",
+          "name": "Trecho Mato Grosso do Sul — MS-306/BR-158",
+          "mode": "rodoviario",
+          "from": "Alto Taquari (MT)",
+          "to": "Aparecida do Taboado (SP)",
+          "road": "MS-306/BR-158",
+          "critical": false,
+          "notes": "Passa por Costa Rica, Chapadão do Sul e Cassilândia; trecho compartilhado pelas duas rotas.",
+          "approx_distance_km": 420,
+          "base_speed_kmh": 60,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional compartilhada para o mesmo trecho físico Cuiabá→São Paulo; distância aproximada / velocidade modal-base + manuseio, sem previsão de trânsito."
+        },
+        {
+          "id": "r2-s5-sp320-sp348",
+          "name": "Trecho São Paulo — SP-320/SP-310/SP-348",
+          "mode": "rodoviario",
+          "from": "Aparecida do Taboado (SP)",
+          "to": "São Paulo (SP)",
+          "road": "SP-320/SP-310/SP-348",
+          "critical": false,
+          "notes": "Passa por Santa Fé do Sul, São José do Rio Preto, Araraquara e Campinas; trecho compartilhado pelas duas rotas.",
+          "approx_distance_km": 700,
+          "base_speed_kmh": 65,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional compartilhada para o mesmo trecho físico Cuiabá→São Paulo; distância aproximada / velocidade modal-base + manuseio, sem previsão de trânsito."
+        }
+      ]
     }
   ],
   "validation_notes": [
-    "r1-s2-floresta-br319 documentado como trecho crítico com aproximadamente 400 km sem asfalto; RIMA DNIT indica segmento não pavimentado km 250,7-656,4 (405,7 km) e notícias DNIT de 2026 confirmam obras/pavimentação parcial no Lote C km 198,2-218,2.",
-    "r2-s1-fluvial-amazonas documentado como trecho hidroviário crítico Manaus-Belém/Barcarena; estações SACE/SGB monitoram Itacoatiara, Parintins, Óbidos, Almeirim e Careiro.",
+    "r1-s2-floresta-br319 documentado como trecho crítico com trecho não pavimentado configurável (~200–300 km); RIMA DNIT indica segmento não pavimentado km 250,7-656,4 (405,7 km) e notícias DNIT de 2026 confirmam obras/pavimentação parcial no Lote C km 198,2-218,2.",
+    "r2-s1-fluvial-amazonas documentado como trecho hidroviário crítico Manaus–Santarém/Barcarena; estações SACE/SGB monitoram Itacoatiara, Parintins, Óbidos, Almeirim e Careiro.",
     "PBTC/restrições BR-319 exigem tratamento sazonal e conservador por sobreposição de portarias; ver weight_restrictions.fixture.json."
   ]
 }

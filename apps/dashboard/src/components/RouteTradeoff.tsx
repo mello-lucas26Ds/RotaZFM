@@ -2,7 +2,7 @@
 
 import { AlertTriangle, Clock3, Scale, ShieldAlert } from 'lucide-react';
 import type { DecisionSnapshot } from '@/lib/types';
-import { compareTradeoffs, summarizeRoute } from '@/lib/tradeoff';
+import { compareTradeoffs, indicationPercentile, summarizeRoute } from '@/lib/tradeoff';
 import { DIMENSION_LABELS, formatDateTime, formatHours, formatKm, formatScore, routeShortName, statusLabel, statusTone } from '@/lib/dashboard-utils';
 
 const toneClasses: Record<string, string> = {
@@ -31,21 +31,26 @@ export default function RouteTradeoff({ snapshot, selectedRouteId, onSelectRoute
         {[left, right].map((item) => {
           const route = item.route;
           const selected = route.route_id === selectedRouteId;
+          const isWinner = comparison.winner?.route.route_id === route.route_id;
+          const percentile = indicationPercentile(item, [left, right]);
           const worst = route.segments.find((segment) => segment.segment_id === route.worst_segment_id) ?? route.segments.find((segment) => segment.critical);
           return (
-            <button key={route.route_id} type="button" onClick={() => onSelectRoute(route.route_id)} aria-pressed={selected} className={`bento-card p-4 text-left transition ${selected ? 'ring-2 ring-cyan-300/70' : 'hover:border-cyan-300/30'}`}>
+            <button key={route.route_id} type="button" onClick={() => onSelectRoute(route.route_id)} aria-pressed={selected} className={`bento-card p-4 text-left transition ${isWinner ? 'border-emerald-300/40 ring-2 ring-emerald-300/50' : comparison.winner ? 'border-red-300/30 ring-1 ring-red-400/30' : selected ? 'ring-2 ring-cyan-300/70' : 'hover:border-cyan-300/30'}`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h2 id="tradeoff-title" className="card-title">{routeShortName(route)}</h2>
                   <p className="metadata mt-1">{route.name}</p>
                 </div>
-                <span className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${toneClasses[statusTone(route.status)]}`}>{statusLabel(route.status)}</span>
+                <div className="flex flex-col items-end gap-1">
+                  <span className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${toneClasses[statusTone(route.status)]}`}>{statusLabel(route.status)}</span>
+                  <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${isWinner ? 'border-emerald-300/40 bg-emerald-400/15 text-emerald-100' : 'border-red-300/30 bg-red-400/10 text-red-100'}`}>indicação {percentile}%{isWinner ? ' · recomendada' : ''}</span>
+                </div>
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div className="rounded-2xl bg-slate-950/45 p-3"><div className="metadata">IAV</div><div className="number mt-1 text-3xl font-bold text-cyan-100">{formatScore(route.iav)}</div>{route.iav === null && <div className="text-[10px] text-orange-200">IAV parcial</div>}</div>
                 <div className="rounded-2xl bg-slate-950/45 p-3"><div className="metadata">Distância</div><div className="number mt-1 text-xl font-bold">{formatKm(route.approx_distance_km)}</div></div>
-                <div className="rounded-2xl bg-slate-950/45 p-3"><div className="metadata">ETA estimada</div><div className="number mt-1 flex items-center gap-1 text-xl font-bold"><Clock3 className="h-4 w-4 text-cyan-300" aria-hidden />{formatHours(item.etaHours)}</div></div>
+                <div className="rounded-2xl bg-slate-950/45 p-3"><div className="metadata flex items-center gap-1">ETA estimada <span className="inline-flex h-3.5 w-3.5 cursor-help items-center justify-center rounded-full border border-cyan-300/30 text-[8px] text-cyan-300" title="Estimated Time of Arrival — método: distância aproximada ÷ velocidade modal-base + manuseio, por trecho; faixa min–max reflete condição seca vs. chuva; valores aproximados, não é cotação nem previsão de trânsito">i</span></div><div className="number mt-1 flex items-center gap-1 text-xl font-bold"><Clock3 className="h-4 w-4 text-cyan-300" aria-hidden />{formatHours(item.etaHours)}{typeof item.route.eta_min_hours === 'number' && item.route.eta_min_hours !== item.route.eta_max_hours ? <span className="ml-1 text-xs font-normal text-slate-400">até {formatHours(item.route.eta_max_hours ?? null)}</span> : null}</div></div>
                 <div className="rounded-2xl bg-slate-950/45 p-3"><div className="metadata">Cobertura real</div><div className="number mt-1 text-xl font-bold">{item.coveragePct}%</div><div className="text-[10px] text-slate-500">{item.scoredCount}/{item.applicableCount} dimensões</div></div>
               </div>
 

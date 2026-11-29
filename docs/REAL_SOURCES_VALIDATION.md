@@ -92,7 +92,7 @@ Escopo: go/no-go por fonte para as dimensões do IAV v2, sem chamadas pagas e se
 
 ### 4.3 Trechos hidroviário e multimodal — sem fonte (BLOQUEADO)
 
-- Não foi verificada fonte pública de contagem de embarcações/ocupação da balsa Manaus–Careiro ou do comboio fluvial Manaus–Belém. Portaria da Capitania (§2.4) trata de segurança de navegação, não de demanda.
+- Não foi verificada fonte pública de contagem de embarcações/ocupação da balsa Manaus–Careiro ou do comboio fluvial Manaus–Santarém. Portaria da Capitania (§2.4) trata de segurança de navegação, não de demanda.
 - **Decisão:** `BLOQUEADO_SEM_FONTE`. Opções honestas: `NAO_AVALIAVEL` declarado para a dimensão, ou proxy documentado aprovado por Lucas (ex.: nível de rio + operações do Porto de Manaus como contexto, nunca como VMD).
 
 ## 5. Qualidade da via

@@ -255,3 +255,21 @@ Data de abertura: 09/11/2026
 - Como a carga não informa configuração de veículo, o limite efetivo do trecho usa o teto CVC de 57 t — decisão conservadora documentada: nenhum veículo legal sem AET pode excedê-lo.
 - Score 70 é conversão determinística documentada (`baseline_federal_sem_restricao_especifica_v1`) para estado legal normal sem restrição adicional, menos severo que a BR-319 sazonal (40).
 - Busca de portarias específicas (29/11/2026, Firecrawl): BR-364/AC teve restrição antiga por eixo fora dos segmentos das rotas; Portaria DIOP/PRF nº 26/2026 restringe em feriados apenas veículos que excedam os limites da 882/2021 (contexto, não redução permanente por trecho). Nenhuma portaria permanente específica encontrada para BR-364/BR-153/BR-010/BR-316/BR-365/BR-050/SP-330 — trechos permanecem com baseline federal + nota de cobertura; AET segue `NAO_CONFIRMADO` e não bloqueia.
+
+## DEC-031 — Malha Santarém/BR-163, ETA operacional e percentil de indicação (29/11/2026)
+
+- Rota 2 passa a ser Manaus→Santarém (balsa, ~740 km) + Santarém→Cuiabá (BR-163, ~1.780 km) + Cuiabá→SP; eliminada qualquer associação da Rota 2 ao eixo litorâneo anterior (BR-316/BR-010/BR-153). Motivo: insight operacional do usuário — BR-163 é 100% asfaltada e a balsa longa até Santarém encurta o trecho rodoviário de risco.
+- Trecho final Cuiabá→SP é compartilhado pelas duas rotas com segmentos de parâmetros idênticos (BR-364/BR-163 → MS-306/BR-158 → SP-320/SP-310/SP-348); teste de paridade garante mesmos fatos/scores dos dois lados.
+- `unpaved_km` da BR-319 é configurável (~200–300 km); nunca fixar os ~400 km antigos como verdade — bases cartográficas podem estar defasadas.
+- ETA por trecho e por rota: `eta_hours = Σ(distância_aproximada ÷ velocidade_modal_base + manuseio)`, com faixa min–max onde há `rain_speed_kmh` configurável (BR-319: 35→12 km/h). Valores são estimativa operacional aproximada documentada — não cotação nem previsão de trânsito.
+- Nível do rio: `last_valid_at` registra a verificação documental da coleta (mesmo padrão das portarias, DEC-030); a idade do dado em si permanece visível em `observed_at`/`published_at` e a aplicabilidade é limitada por `effective_from/until` (+2 dias da leitura). Sem leitura, o fluvial fica explicitamente não avaliável.
+- Percentil de indicação dos cards: função determinística e documentada em `tradeoff.ts` (100 − bloqueios×60 − lacunas críticas×15 − cobertura ausente×0,3 − penalidade relativa de ETA); usa os mesmos insumos do comparativo, nunca valor decorativo.
+- Tráfego ARTESP migra de SP-330 para SP-310/SP-348, rodovias do novo trecho final.
+
+## DEC-032 — Boletim seg–sex, faixas de peso e radar ampliado (29/11/2026)
+
+- **Boletim ANA publica de segunda a sexta** (confirmado pelo usuário): a leitura de sexta-feira vale para o fim de semana dentro da vigência (+2 dias); segunda-feira sem boletim novo cai honestamente em FORA_DE_VIGENCIA — nunca inventar nível. Último dado validado: 27/11/2026.
+- **Peso da carga**: presets operacionais 10.000/15.000/20.000/30.000 kg no dashboard (entrada manual continua); motor de regras de portarias aplica o menor limite efetivo por trecho e data — portaria específica CONFIRMADO > baseline federal CONTRAN > NAO_AVALIAVEL; o cálculo acontece somente no clique em Consultar. Portarias por estado circulado vigoram como aviso datado no painel de evidências, sem interferir além do menor-limite.
+- **Radar de notícias ampliado** para a malha real: BR-163, Santarém, Cuiabá, Sinop, Itaituba, MS-306, BR-158, SP-310/320/348 e municípios do trecho final, além dos termos amazônicos originais; notícia nunca bloqueia (NAO_CONFIRMADO).
+- **Pente fino anti-Belém**: eliminadas referências de rota a Belém em catálogo, fixtures, testes e docs operacionais. Exceções deliberadas: `.specs/features/rotazfm-mvp/request.md` (documento histórico do pedido original) e títulos de notícias reais (não se altera fato jornalístico).
+- **Testes PBTC completos**: matriz cobre 10t/12t/14t/15t/20t/25t/30t × janelas nov–mai (17t) e jun–out (23t); paridade ampliada compara limite PBTC, vigência, frescor e ETA dos três segmentos compartilhados Cuiabá→SP.

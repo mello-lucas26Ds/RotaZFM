@@ -1,7 +1,7 @@
 {
   "fixture_version": "2026-11-29",
   "fixture_kind": "related_news",
-  "created_at": "2026-11-29T14:11:50-04:00",
+  "created_at": "2026-11-29T18:37:06-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,13 +15,89 @@
   ],
   "items": [
     {
+      "id": "g1-2026-11-29-7",
+      "title": "Círio de Nossa Senhora da Conceição reúne 70 mil fiéis sob calor e fumaça em Santarém",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/11/29/cirio-de-nossa-senhora-da-conceicao-reune-70-mil-fieis-sob-calor-e-fumaca-em-santarem.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/11/29/cirio-de-nossa-senhora-da-conceicao-reune-70-mil-fieis-sob-calor-e-fumaca-em-santarem.ghtml",
+      "published_at": "2026-11-29T15:58:57+00:00",
+      "collected_at": "2026-11-29T18:37:06-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Santarém"
+      ],
+      "freshness_hours": 6.64
+    },
+    {
+      "id": "g1-2026-11-29-71",
+      "title": "Motociclista morre após bater em caminhonete na MT-208",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/11/29/motociclista-morre-apos-bater-em-caminhonete-na-mt-208.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/11/29/motociclista-morre-apos-bater-em-caminhonete-na-mt-208.ghtml",
+      "published_at": "2026-11-29T13:44:37+00:00",
+      "collected_at": "2026-11-29T18:37:06-04:00",
+      "matched_segments": [
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Cuiabá"
+      ],
+      "freshness_hours": 8.87
+    },
+    {
+      "id": "g1-2026-11-29-79",
+      "title": "Homem é preso suspeito de dirigir embriagado e fazer manobras perigosas em Monte Alegre",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/11/29/homem-e-preso-suspeito-de-dirigir-embriagado-e-fazer-manobras-perigosas-em-monte-alegre.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/11/29/homem-e-preso-suspeito-de-dirigir-embriagado-e-fazer-manobras-perigosas-em-monte-alegre.ghtml",
+      "published_at": "2026-11-29T13:27:43+00:00",
+      "collected_at": "2026-11-29T18:37:06-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Santarém"
+      ],
+      "freshness_hours": 9.16
+    },
+    {
+      "id": "g1-2026-11-29-87",
+      "title": "Homem é preso suspeito de tráfico de drogas após tentar fugir de abordagem policial em Santarém",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/11/29/homem-e-preso-suspeito-de-trafico-de-drogas-apos-tentar-fugir-de-abordagem-policial-em-santarem.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/11/29/homem-e-preso-suspeito-de-trafico-de-drogas-apos-tentar-fugir-de-abordagem-policial-em-santarem.ghtml",
+      "published_at": "2026-11-29T13:20:15+00:00",
+      "collected_at": "2026-11-29T18:37:06-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Santarém"
+      ],
+      "freshness_hours": 9.28
+    },
+    {
       "id": "g1-2026-11-29-90",
       "title": "Nhamundá registra pior qualidade do ar do Amazonas neste domingo (29); índice varia entre ruim e péssimo em 10 municípios",
       "url": "https://g1.globo.com/am/amazonas/noticia/2026/11/29/nhamunda-registra-pior-qualidade-do-ar-do-amazonas-neste-domingo-29-indice-varia-entre-ruim-e-pessimo-em-10-municipios.ghtml",
       "source": "G1 RSS",
       "source_url": "https://g1.globo.com/am/amazonas/noticia/2026/11/29/nhamunda-registra-pior-qualidade-do-ar-do-amazonas-neste-domingo-29-indice-varia-entre-ruim-e-pessimo-em-10-municipios.ghtml",
       "published_at": "2026-11-29T13:15:25+00:00",
-      "collected_at": "2026-11-29T14:11:50-04:00",
+      "collected_at": "2026-11-29T18:37:06-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas"
       ],
@@ -31,7 +107,7 @@
         "seca",
         "Amazônia"
       ],
-      "freshness_hours": 4.94
+      "freshness_hours": 9.36
     }
   ]
 }

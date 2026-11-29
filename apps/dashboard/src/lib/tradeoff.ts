@@ -27,6 +27,7 @@ function numeric(value: unknown): value is number {
 }
 
 function estimatedEta(route: RouteAssessment) {
+  if (numeric(route.eta_hours)) return Math.round(route.eta_hours);
   let hours = 0;
   let known = false;
   for (const segment of route.segments) {
@@ -72,9 +73,24 @@ export function summarizeRoute(route: RouteAssessment): TradeoffRoute {
     criticalMissingCount,
     hardBlockerCount,
     etaHours: estimatedEta(route),
-    etaMethod: 'estimativa: distância aproximada ÷ velocidade modal-base + manuseio',
+    etaMethod: route.eta_method ?? 'estimativa: distância aproximada ÷ velocidade modal-base + manuseio',
     dimensions: dimensionRows(route),
   };
+}
+
+export function indicationPercentile(item: TradeoffRoute, all: TradeoffRoute[]): number {
+  // percentil determinístico de indicação: parte de 100 e desconta bloqueios duros,
+  // lacunas críticas, cobertura ausente e ETA relativa — mesmos insumos do comparativo.
+  let score = 100;
+  score -= item.hardBlockerCount * 60;
+  score -= item.criticalMissingCount * 15;
+  score -= Math.round((100 - item.coveragePct) * 0.3);
+  const etas = all.map((other) => other.etaHours).filter((value): value is number => typeof value === 'number');
+  if (item.etaHours !== null && etas.length > 1) {
+    const best = Math.min(...etas);
+    if (best > 0) score -= Math.round(((item.etaHours - best) / best) * 20);
+  }
+  return Math.max(0, Math.min(100, score));
 }
 
 export function compareTradeoffs(left: TradeoffRoute, right: TradeoffRoute) {

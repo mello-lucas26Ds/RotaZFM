@@ -474,6 +474,7 @@ def fixture_payload(result: dict[str, Any], collected_at: str) -> dict[str, Any]
                 "observed_at": latest["data"],
                 "published_at": result["metadados"].get("updated_at") or result["metadados"].get("published_at") or f"{result['data_boletim']}T00:00:00-04:00",
                 "collected_at": collected_at,
+                "last_valid_at": collected_at,
                 "method": "govbr_ana_boletim_pdf_pymupdf_bbox",
                 "content_hash": result["hash_pdf_sha256"],
                 "confirmation_status": "CONFIRMADO",
@@ -512,6 +513,7 @@ def fixture_payload(result: dict[str, Any], collected_at: str) -> dict[str, Any]
             "Converter cm para metros dividindo por 100.",
             "Não calcular score de navegabilidade sem threshold aprovado; o limite do boletim é referência auditável e pode ser substituído por configuração.",
             "Falha de download/parsing deve gerar NAO_AVALIAVEL/INDISPONIVEL, nunca valor inventado.",
+            "last_valid_at registra a verificação documental da coleta (padrão portarias); a idade do dado em si fica visível em observed_at/published_at e a aplicabilidade é limitada por effective_from/effective_until.",
         ],
     }
 
