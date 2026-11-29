@@ -273,6 +273,7 @@ function factFromCandidate(candidate, segmentIndex, query) {
     fact.pbtc_kg = record.pbtc_kg;
   }
   if (candidate.value && Object.keys(candidate.value).length > 0) fact.value = candidate.value;
+  if (record.baseline === true) fact.baseline = true;
 
   copyPresent(fact, record, EVIDENCE_FIELDS);
   const freshnessHours = computeFreshnessHours(record, candidate.payload);
@@ -298,7 +299,24 @@ export function normalizeDimensionFixtures(fixtureFiles, segmentIndex, query) {
     }
   }
 
-  return { evidences, facts };
+  return { evidences, facts: applyRestrictionPrecedence(facts) };
+}
+
+// Precedência documentada: portaria específica CONFIRMADO do trecho > baseline federal > NAO_AVALIAVEL.
+// Quando existe fato de restrição não-baseline para o segmento, fatos baseline do mesmo segmento
+// são descartados para evitar CONFLITANTE espúrio no motor.
+export function applyRestrictionPrecedence(facts) {
+  const specificSegments = new Set(
+    facts
+      .filter((fact) => fact.dimension === 'restricao' && fact.baseline !== true)
+      .map((fact) => `${fact.route_id} ${fact.segment_id}`),
+  );
+  return facts.filter(
+    (fact) =>
+      fact.dimension !== 'restricao' ||
+      fact.baseline !== true ||
+      !specificSegments.has(`${fact.route_id} ${fact.segment_id}`),
+  );
 }
 
 export function normalizeRelatedNews(payload) {

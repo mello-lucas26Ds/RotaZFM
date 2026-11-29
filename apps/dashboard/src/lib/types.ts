@@ -18,6 +18,7 @@ export interface DimensionAssessment {
   effective_from?: string;
   effective_until?: string | null;
   pbtc_kg?: number;
+  baseline?: boolean;
 }
 
 export interface Evidence {

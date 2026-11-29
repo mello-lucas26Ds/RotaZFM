@@ -286,7 +286,73 @@ def copy_quality_and_weight() -> None:
             rec['notes'] = (rec.get('notes','') + ' Regra conservadora: menor limite sazonal aplicável; bloqueio duro é calculado por peso/data da carga.').strip()
     # conflito documental vira regra conservadora confirmada, não conflito bloqueante, conforme spec do usuário
     weight['overlaps_and_conflicts'] = []
+    weight['restrictions'] = list(weight.get('restrictions', [])) + build_pbtc_baseline(weight.get('restrictions', []))
     write('weight_restrictions.fixture.json', weight)
+
+
+# Tabela extraída do PDF oficial da Resolução CONTRAN nº 882/2021 (DOU 24/12/2021, Seção 1, p. 153),
+# Art. 6º, inciso I — raw payload em data/raw_payloads/contran/resolucao-882-2021.pdf.
+PBTC_BASELINE_RULES = {
+    'pbt_veiculo_nao_articulado_t': 29.0,
+    'pbtc_carreta_curta_t': 45.0,
+    'pbtc_carreta_tandem_triplo_t': 54.5,
+    'pbtc_carreta_4eixos_17_5m_t': 58.5,
+    'pbtc_caminhao_reboque_longo_t': 57.0,
+    'pbtc_cvc_max_sem_aet_t': 57.0,
+    'pbtc_max_com_aet_t': 74.0,
+}
+
+
+def build_pbtc_baseline(existing: list) -> list:
+    """Baseline federal PBTC (teto legal sem AET) para todo segmento rodoviário sem portaria específica confirmada."""
+    catalog = load_json(ROOT / 'data' / 'routes' / 'mvp-routes.json')
+    pdf = ROOT / 'data' / 'raw_payloads' / 'contran' / 'resolucao-882-2021.pdf'
+    content_hash = 'sha256:' + hashlib.sha256(pdf.read_bytes()).hexdigest() if pdf.exists() else None
+    specific_segments = {
+        (rec.get('route_id'), rec.get('segment_id'))
+        for rec in existing
+        if rec.get('confirmation_status') == 'CONFIRMADO' and not rec.get('baseline')
+    }
+    out = []
+    for route in catalog.get('routes', []):
+        for segment in route.get('segments', []):
+            road = (segment.get('road') or '').strip()
+            if not road:
+                continue
+            if (route['id'], segment['id']) in specific_segments:
+                continue
+            out.append({
+                'id': f"w-restr-baseline-federal-{segment['id']}",
+                'route_id': route['id'],
+                'segment_id': segment['id'],
+                'road': road,
+                'uf': None,
+                'restriction_type': 'PBTC_federal_baseline',
+                'legal_instrument': 'Resolução CONTRAN nº 882/2021, Art. 6º',
+                'published_at': '2021-12-24T00:00:00-03:00',
+                'collected_at': NOW,
+                'method': 'documental_snapshot',
+                'content_hash': content_hash,
+                'confirmation_status': 'CONFIRMADO',
+                'effective_from': '2021-12-24',
+                'effective_until': None,
+                'freshness_hours': None,
+                'last_valid_at': NOW,
+                'pbtc_kg': 57000,
+                'baseline': True,
+                'rules': dict(PBTC_BASELINE_RULES),
+                'source': 'Resolução CONTRAN nº 882/2021 (DOU 24/12/2021, p. 153)',
+                'source_url': 'https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-882-de-13-de-dezembro-de-2021-370017699',
+                'source_urls': [
+                    'https://www.in.gov.br/en/web/dou/-/resolucao-contran-n-882-de-13-de-dezembro-de-2021-370017699',
+                    'https://www.gov.br/transportes/pt-br/assuntos/transito/conteudo-contran/resolucoes/Resolucao8822021.pdf',
+                ],
+                'fallback_chain': 'Tabela legal estática vigente → verificação periódica de revogação via DOU/Firecrawl → NAO_AVALIAVEL',
+                'score': 70,
+                'score_method': 'baseline_federal_sem_restricao_especifica_v1',
+                'notes': 'Teto legal federal sem AET: 57 t para combinações de veículos (CVC) conforme Art. 6º, I, j; acima de 57 t até 74 t somente com AET. Como a carga não informa configuração de veículo, aplica-se o teto CVC como limite efetivo conservador do trecho. Precedência: portaria específica confirmada do trecho sobrepõe este baseline.',
+            })
+    return out
 
 
 def strict_hit(text: str) -> list[str]:

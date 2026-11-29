@@ -246,3 +246,12 @@ Data de abertura: 09/11/2026
 - Decisão/avaliação: **o produto sustenta uma decisão de trade-off apenas parcialmente; não sustenta decisão de viabilidade completa de forma integral.** O dashboard recomenda deterministicamente a melhor rota disponível por bloqueios, cobertura de evidências e IAV quando existir, mas continua honestamente `NAO_AVALIAVEL` quando faltam dimensões obrigatórias.
 - Gaps materiais: tráfego federal/hidroviário fresco; ICM/DNIT por km indisponível na sessão; qualidade SP-330; PBTC das demais rodovias; fallback Firecrawl em produção depende de `FIRECRAWL_API_KEY` configurada na Vercel; contador/rate limit persistente serverless ainda não tem banco/edge storage.
 - Responsável: produto/backend.
+
+## DEC-030 — PBTC em camadas: baseline federal + portarias específicas
+
+- Contexto: trechos sem portaria específica caíam em `coverage_gaps` sem limite nenhum, o que não sustenta decisão de peso.
+- Decisão: toda rodovia sem portaria confirmada recebe o baseline federal da Resolução CONTRAN nº 882/2021 (Art. 6º, DOU 24/12/2021): teto legal sem AET de 57 t para CVC, com `baseline: true` e fonte oficial; portaria específica confirmada do trecho sobrepõe o baseline (implementado em `applyRestrictionPrecedence` na ingestão); sem nenhuma das duas, `NAO_AVALIAVEL` — nunca "sem limite".
+- Tabela extraída do PDF oficial (`data/raw_payloads/contran/resolucao-882-2021.pdf`): PBT não articulado 29 t; carreta curta 45 t; tandem triplo/eixos distanciados 54,5 t; carreta 4 eixos ≥17,5 m 58,5 t; caminhão+reboque ≥17,5 m 57 t; CVC >2 unidades até 57 t; acima de 57 t até 74 t somente com AET.
+- Como a carga não informa configuração de veículo, o limite efetivo do trecho usa o teto CVC de 57 t — decisão conservadora documentada: nenhum veículo legal sem AET pode excedê-lo.
+- Score 70 é conversão determinística documentada (`baseline_federal_sem_restricao_especifica_v1`) para estado legal normal sem restrição adicional, menos severo que a BR-319 sazonal (40).
+- Busca de portarias específicas (29/11/2026, Firecrawl): BR-364/AC teve restrição antiga por eixo fora dos segmentos das rotas; Portaria DIOP/PRF nº 26/2026 restringe em feriados apenas veículos que excedam os limites da 882/2021 (contexto, não redução permanente por trecho). Nenhuma portaria permanente específica encontrada para BR-364/BR-153/BR-010/BR-316/BR-365/BR-050/SP-330 — trechos permanecem com baseline federal + nota de cobertura; AET segue `NAO_CONFIRMADO` e não bloqueia.

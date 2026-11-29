@@ -208,3 +208,26 @@ Validação local após correções: lint/test/build passaram e matriz C01–C20
 - Teste direto da chave: `POST api.firecrawl.dev/v2/scrape` no endpoint INMET retornou 200 com previsão real de 29/11/2026 ("Muitas nuvens com pancadas de chuva e trovoadas isoladas").
 - Arquitetura de refresh: como a Vercel serverless não executa o coletor Python nem persiste arquivos, o refresh diário roda em `.github/workflows/daily-data-refresh.yml` (07:00 America/Manaus ou manual via `workflow_dispatch`), commita `data/raw_payloads` + `data/fixtures/real` em `main` quando há mudança e o push dispara redeploy na Vercel. Requer o secret `FIRECRAWL_API_KEY` em Settings → Secrets and variables → Actions do repositório (o token de automação não tem permissão de administração para criá-lo).
 - `FIRECRAWL_API_KEY` também foi configurada como env var sensível na Vercel (production/preview/development) para qualquer futuro uso serverless; hoje o caminho efetivo de atualização é o workflow acima.
+
+## 14. PBTC em camadas — baseline federal CONTRAN 882/2021 (29/11/2026)
+
+- PDF oficial da Resolução CONTRAN nº 882/2021 baixado de gov.br/transportes e extraído localmente (raw payload em `data/raw_payloads/contran/resolucao-882-2021.pdf`, sha256 verificado); tabela do Art. 6º transcrita em `PBTC_BASELINE_RULES` sem paraphrase de terceiros.
+- 11 registros baseline gerados (`baseline: true`, `pbtc_kg: 57000`, CONFIRMADO, fonte DOU) para todo trecho rodoviário sem portaria específica; BR-319 mantém Portarias 5.455/2022 + 13/2025 como específicas.
+- Precedência garantida em `applyRestrictionPrecedence` (ingestão) e propagada ao motor: específica > baseline > NAO_AVALIAVEL.
+- Validação empírica no motor: 20 t bloqueia só na BR-319 (17 t sazonal); 50 t passa nos trechos baseline; 58 t bloqueia em todos os trechos rodoviários pelo teto de 57 t.
+- Busca de portarias por rodovia (Firecrawl, dentro do rate limit): nenhuma restrição permanente específica encontrada para BR-364/BR-153/BR-010/BR-316/BR-365/BR-050/SP-330; Portaria DIOP/PRF nº 26/2026 cobre apenas feriados e veículos excedentes — registrada como contexto, não como regra de trecho.
+- Dashboard: linha de restrição mostra "PBTC X t — baseline federal" quando a origem é o baseline, vs. portaria específica na BR-319.
+- Testes: 25/25 ingestion (incluindo precedência e bloqueio duro 57 t), suíte monorepo verde, C01–C20 20/20.
+
+### Matriz de cobertura PBTC por rodovia
+
+| Rodovia/trecho | Limite efetivo | Origem | Status |
+|---|---|---|---|
+| BR-319 km 250,7–679,3 | 17 t nov–mai / 23 t jun–out + proibição noturna | Portaria DNIT 5.455/2022 | CONFIRMADO específico |
+| BR-319 km 1–679,3 | 45 t dez–jun | Portaria DNIT 13/2025 | CONFIRMADO específico |
+| BR-364 RO/MT/GO | 57 t | Baseline CONTRAN 882/2021 | CONFIRMADO baseline |
+| BR-365/BR-050 MG | 57 t | Baseline CONTRAN 882/2021 | CONFIRMADO baseline |
+| BR-316/BR-010 PA, BR-010 MA | 57 t | Baseline CONTRAN 882/2021 | CONFIRMADO baseline |
+| BR-153 TO/GO, BR-153/BR-050 MG | 57 t | Baseline CONTRAN 882/2021 | CONFIRMADO baseline |
+| SP-330 SP | 57 t | Baseline CONTRAN 882/2021 | CONFIRMADO baseline |
+| Feriados nacionais (contexto) | restrição só para excedentes de dimensão/peso | Portaria DIOP/PRF 26/2026 | NAO_CONFIRMADO operacional — não bloqueia |
