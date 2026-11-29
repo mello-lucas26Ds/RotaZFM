@@ -27,7 +27,7 @@ const FLUVIAL_ROUTE: LngLat[] = [
   [-60.0217, -3.1190], [-58.4444, -3.1429], [-56.7356, -2.6286], [-55.5180, -1.9175], [-54.7083, -2.4426], [-51.7, -2.0], [-48.5044, -1.4558], [-47.4935, -5.5260], [-48.3343, -10.1840], [-48.9530, -16.3281], [-48.2772, -18.9186], [-47.8103, -21.1775], [-46.6333, -23.5505],
 ];
 
-const CRITICAL_BR319: LngLat[] = [[-63.0200, -7.5060], [-63.25, -8.05], [-63.9039, -8.7612]];
+const CRITICAL_BR319: LngLat[] = [[-60.3690, -3.7680], [-61.55, -5.15], [-63.0200, -7.5060]];
 
 function linesFeatureCollection(selectedRouteId: string, snapshot: DecisionSnapshot | null) {
   const statusByRoute = new Map((snapshot?.routes ?? []).map((route) => [route.route_id, route.status]));
@@ -83,6 +83,8 @@ export default function CorredorGeoMap({ snapshot, selectedRouteId }: { snapshot
   const [webglFailed, setWebglFailed] = useState(false);
   const lines = useMemo(() => linesFeatureCollection(selectedRouteId, snapshot), [selectedRouteId, snapshot]);
   const hubs = useMemo(() => hubsFeatureCollection(snapshot), [snapshot]);
+  const initialDataRef = useRef<{ lines: typeof lines; hubs: typeof hubs } | null>(null);
+  if (!initialDataRef.current) initialDataRef.current = { lines, hubs };
 
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
@@ -96,9 +98,9 @@ export default function CorredorGeoMap({ snapshot, selectedRouteId }: { snapshot
       });
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
       map.on('load', () => {
-        map.addSource('rotazfm-lines', { type: 'geojson', data: lines });
+        map.addSource('rotazfm-lines', { type: 'geojson', data: initialDataRef.current!.lines });
         map.addSource('rotazfm-critical', { type: 'geojson', data: { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { name: 'BR-319 crítico km 250,7–679,3' }, geometry: { type: 'LineString', coordinates: CRITICAL_BR319 } }] } });
-        map.addSource('rotazfm-hubs', { type: 'geojson', data: hubs });
+        map.addSource('rotazfm-hubs', { type: 'geojson', data: initialDataRef.current!.hubs });
         map.addLayer({ id: 'route-casing', type: 'line', source: 'rotazfm-lines', paint: { 'line-color': '#020617', 'line-width': ['case', ['==', ['get', 'selected'], 1], 8, 5], 'line-opacity': 0.82 } });
         map.addLayer({ id: 'route-lines', type: 'line', source: 'rotazfm-lines', paint: { 'line-color': ['case', ['==', ['get', 'selected'], 1], '#22d3ee', '#64748b'], 'line-width': ['case', ['==', ['get', 'selected'], 1], 4.4, 2.4], 'line-opacity': ['case', ['==', ['get', 'selected'], 1], 0.96, 0.48] } });
         map.addLayer({ id: 'br319-critical', type: 'line', source: 'rotazfm-critical', paint: { 'line-color': '#fb923c', 'line-width': 5, 'line-opacity': 0.82, 'line-dasharray': [1.8, 1.2] } });
@@ -110,7 +112,7 @@ export default function CorredorGeoMap({ snapshot, selectedRouteId }: { snapshot
       setWebglFailed(true);
     }
     return () => { mapRef.current?.remove(); mapRef.current = null; };
-  }, [hubs, lines]);
+  }, []);
 
   useEffect(() => {
     const map = mapRef.current;
