@@ -1,80 +1,86 @@
 [
   {
-    "geocode": 1301704,
-    "municipality": "Humaitá",
-    "status": "ok",
-    "days": 5
-  },
-  {
     "geocode": 1100205,
     "municipality": "Porto Velho",
-    "status": "ok",
+    "status": "cache",
     "days": 5
   },
   {
-    "geocode": 5107602,
-    "municipality": "Rondonópolis",
-    "status": "ok",
-    "days": 5
-  },
-  {
-    "geocode": 5218805,
-    "municipality": "Rio Verde",
-    "status": "ok",
-    "days": 5
-  },
-  {
-    "geocode": 3170206,
-    "municipality": "Uberlândia",
-    "status": "ok",
-    "days": 5
-  },
-  {
-    "geocode": 3543402,
-    "municipality": "Ribeirão Preto",
-    "status": "ok",
-    "days": 5
-  },
-  {
-    "geocode": 3509502,
-    "municipality": "Campinas",
-    "status": "ok",
+    "geocode": 1301704,
+    "municipality": "Humaitá",
+    "status": "cache",
     "days": 5
   },
   {
     "geocode": 1301902,
     "municipality": "Itacoatiara",
+    "status": "cache",
+    "days": 5
+  },
+  {
+    "geocode": 1302603,
+    "municipality": "Manaus",
     "status": "ok",
     "days": 5
   },
   {
     "geocode": 1501402,
     "municipality": "Belém",
-    "status": "ok",
-    "days": 5
-  },
-  {
-    "geocode": 2105302,
-    "municipality": "Imperatriz",
-    "status": "ok",
+    "status": "cache",
     "days": 5
   },
   {
     "geocode": 1702109,
     "municipality": "Araguaína",
-    "status": "ok",
+    "status": "cache",
     "days": 5
   },
   {
-    "geocode": 5208707,
-    "municipality": "Goiânia",
-    "status": "ok",
+    "geocode": 2105302,
+    "municipality": "Imperatriz",
+    "status": "cache",
     "days": 5
   },
   {
     "geocode": 3170107,
     "municipality": "Uberaba",
-    "status": "ok",
+    "status": "cache",
+    "days": 5
+  },
+  {
+    "geocode": 3170206,
+    "municipality": "Uberlândia",
+    "status": "cache",
+    "days": 5
+  },
+  {
+    "geocode": 3509502,
+    "municipality": "Campinas",
+    "status": "cache",
+    "days": 5
+  },
+  {
+    "geocode": 3543402,
+    "municipality": "Ribeirão Preto",
+    "status": "cache",
+    "days": 5
+  },
+  {
+    "geocode": 5107602,
+    "municipality": "Rondonópolis",
+    "status": "cache",
+    "days": 5
+  },
+  {
+    "geocode": 5208707,
+    "municipality": "Goiânia",
+    "status": "cache",
+    "days": 5
+  },
+  {
+    "geocode": 5218805,
+    "municipality": "Rio Verde",
+    "status": "cache",
     "days": 5
   }
 ]

@@ -200,3 +200,11 @@ Validação de cada amostra: payload bruto salvo antes da normalização (RF-003
 - UI autenticada evita corrida do token em `sessionStorage`; a linha de restrição expõe o PBTC vigente.
 
 Validação local após correções: lint/test/build passaram e matriz C01–C20 passou 20/20.
+
+## 13. Firecrawl implementado no coletor INMET e refresh automatizado (29/11/2026)
+
+- `collect_inmet` passou a executar scrape real via Firecrawl (`/v2/scrape`, formato markdown) para os 14 geocódigos IBGE representativos dos segmentos, com parse do JSON embrulhado em fence markdown, remoção recursiva de ícones base64 e cache por `collected_at` do próprio dia.
+- Validação pontual em produção de fluxo: após remover o cache de Manaus (1302603), o coletor recriou o payload real (`[ok] INMET Manaus (1302603) coletado via Firecrawl`) respeitando o rate limit persistido; os demais 13 geocódigos usaram cache do dia sem nova requisição.
+- Teste direto da chave: `POST api.firecrawl.dev/v2/scrape` no endpoint INMET retornou 200 com previsão real de 29/11/2026 ("Muitas nuvens com pancadas de chuva e trovoadas isoladas").
+- Arquitetura de refresh: como a Vercel serverless não executa o coletor Python nem persiste arquivos, o refresh diário roda em `.github/workflows/daily-data-refresh.yml` (07:00 America/Manaus ou manual via `workflow_dispatch`), commita `data/raw_payloads` + `data/fixtures/real` em `main` quando há mudança e o push dispara redeploy na Vercel. Requer o secret `FIRECRAWL_API_KEY` em Settings → Secrets and variables → Actions do repositório (o token de automação não tem permissão de administração para criá-lo).
+- `FIRECRAWL_API_KEY` também foi configurada como env var sensível na Vercel (production/preview/development) para qualquer futuro uso serverless; hoje o caminho efetivo de atualização é o workflow acima.

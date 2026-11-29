@@ -110,7 +110,8 @@ def build_rain() -> dict:
         if path.name == 'manifest.json':
             continue
         item = load_json(path)
-        raw_by_geo[int(item['geocode'])] = item
+        item['geocode'] = int(item['geocode'])
+        raw_by_geo[item['geocode']] = item
 
     observations = []
     gaps = []
