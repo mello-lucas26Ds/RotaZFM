@@ -420,7 +420,7 @@ test('domain: evidência fora da vigência do embarque não sustenta score nem b
 
 test('domain: par origem/destino sem rota no catálogo retorna ROUTE_NOT_FOUND', () => {
   assert.throws(
-    () => makeSnapshot({ query: { ...makeQuery(), origem: 'BELEM' } }),
+    () => makeSnapshot({ query: { ...makeQuery(), origem: 'FORTALEZA' } }),
     (error) => error?.code === 'ROUTE_NOT_FOUND',
   );
 });

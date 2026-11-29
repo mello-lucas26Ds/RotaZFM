@@ -193,7 +193,7 @@ Esta seção registra a validação documental feita para os trechos críticos d
 ### Conclusões operacionais
 
 - O trecho florestal BR-319 está documentado como crítico e majoritariamente não pavimentado: RIMA indica km 250,7-656,4 (405,7 km) como Trecho do Meio; notícias DNIT de 2026 confirmam pavimentação pontual no Lote C km 198,2-218,2 e manutenção/conservação ampla, sem eliminar o trecho não pavimentado.
-- O trecho fluvial Manaus-Belém/Barcarena está documentado e possui: SGB/SAH com estações em Itacoatiara, Parintins, Óbidos, Almeirim e Careiro; leitura específica de Santarém/Breves ficou como lacuna.
+- O trecho fluvial Manaus–Santarém está documentado e possui: SGB/SAH com estações em Itacoatiara, Parintins, Óbidos, Almeirim e Careiro; leitura específica de Santarém/Breves ficou como lacuna.
 - PBTC na BR-319 exige regra sazonal e conservadora: Portaria 5.455/2022 prevê 17 t nov-mai e 23 t jun-out para km 250,7-679,3, proibição noturna 18h-06h e exceções AET; Portaria 13/2025 prevê proibição acima de 45 t dez-jun para km 1,0-679,3. A consolidação vigente deve ser confirmada antes de tratar como regra única.
 - Firecrawl/Alexandria podem ajudar a filtrar notícias por rota/trecho e descobrir fontes, mas não entram como fonte primária de dimensão do IAV sem normalização e confirmação oficial. Nenhuma chamada paga foi feita nesta etapa; custo registrado: R$0.
 

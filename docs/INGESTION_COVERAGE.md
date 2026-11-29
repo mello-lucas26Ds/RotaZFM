@@ -121,7 +121,7 @@ Tendência: **NAO_AVALIAVEL** (tráfego, qualidade e restrição ausentes; níve
 
 | Dimensão | Fixture | Status |
 |---|---|---|
-| chuva | `rain.fixture.json` | PARCIAL (Belém confirmado; Santa Maria do Pará, Paragominas sem cobertura) |
+| chuva | `rain.fixture.json` | PARCIAL (Santarém confirmado; Santa Maria do Pará, Paragominas sem cobertura) |
 | trafego | `traffic.fixture.json` | PARCIAL (duas rodovias federais, linhas não extraídas) |
 | qualidade | `road_quality.fixture.json` | PARCIAL (dataset ICM pendente) |
 | restricao | `weight_restrictions.fixture.json` | PARCIAL (AET 10/2026 PA localizado; portarias específicas pendentes) |
@@ -210,7 +210,7 @@ Conclusão: **nenhum segmento das duas rotas produz IAV numérico com as fixture
 
 1. **Tráfego (todas as rotas):** nenhuma fixture tem VMD/valor por segmento. O dataset PNCT existe, mas as linhas por UF/rodovia/km não foram extraídas; SP-330 está fora do escopo DNIT; trechos multimodal/hidroviário não têm fonte de tráfego própria. Sem valor, a dimensão é obrigatória e o trecho vira `NAO_AVALIAVEL`.
 2. **Qualidade da via (todas as rotas):** apenas `r1-s2` tem fato de superfície confirmado; ICM numérico é nulo em todos os registros. SP-330 e o fluvial estão `INDISPONIVEL`; o proxy de navegabilidade para `r2-s1` não foi definido.
-3. **Chuva (maioria dos segmentos):** só 9 municípios têm observação INMET. Cobertura ausente para Rondônia (exceto Porto Velho), MT, GO, MG, SP, PA (exceto Belém), MA e TO. Além disso `precipitation_mm` é `null` em todas as observações.
+3. **Chuva (maioria dos segmentos):** só 9 municípios têm observação INMET. Cobertura ausente para Rondônia (exceto Porto Velho), MT, GO, MG, SP, PA (exceto Santarém), MA e TO. Além disso `precipitation_mm` é `null` em todas as observações.
 4. **Nível do rio (hidro/multimodal):** faltam estações Santarém e Breves no `r2-s1`, leitura operacional de Manaus para `r1-s1` e, principalmente, **limiares de navegabilidade** (calado/nível mínimo) — sem eles o nível bruto não vira score.
 5. **Restrição de peso/PBTC:** vigência consolidada das Portarias 5.455/2022 e 13/2025 em `r1-s2` está `CONFLITANTE`; PBTC numérico das demais rodovias federais não foi extraído das portarias/AET; trechos multimodal/hidroviário e SP-330 sem fonte.
 6. **Frescor:** `freshness_hours = 96` nas fixtures de chuva e nível do rio excede o limite de 24 h da RF-005; é preciso decidir se o valor representa janela de validade aceitável ou defasagem, e alinhar com a regra antes da Etapa 5.
@@ -223,7 +223,7 @@ Sem inventar dados; cada item abaixo é fixture ou fallback documentado, não va
 1. **Tráfego:** extrair do PNCT linhas por segmento para BR-364/BR-365/BR-050/BR-153/BR-010/BR-316/BR-319 (com `vmd_estimated` ou equivalente, `unit`, `effective_from`, `freshness_hours`); definir fonte estadual para SP-330 (DER-SP/ARTESP) ou fallback datado explícito; definir proxy documentado para tráfego fluvial (`r2-s1`) e travessia multimodal (`r1-s1`) ou aceitar `NAO_AVALIAVEL` declarado.
 2. **Qualidade:** extrair ICM por segmento dos CSVs DNIT (`levantamentos_pavimentada_2026_10.csv`, `levantamentos_nao_pavimentada_2026_10.csv`) para as rodovias federais; resolver fonte de SP-330; decidir formalmente se `r2-s1` usa proxy de navegabilidade ou dimensão N/A.
 3. **Chuva:** ampliar `rain.fixture.json` com geocódigos INMET dos municípios restantes dos 14 segmentos (ou declarar segmento sem cobertura como `NAO_AVALIAVEL`); decidir política para `precipitation_mm` nulo.
-4. **Nível do rio:** obter/registrar limiares de navegabilidade Manaus–Belém (calado, nível mínimo por estação) em fonte oficial; cobrir Santarém e Breves ou marcá-los `INDISPONIVEL` com fallback de última leitura válida dentro do frescor.
+4. **Nível do rio:** obter/registrar limiares de navegabilidade Manaus–Santarém (calado, nível mínimo por estação) em fonte oficial; cobrir Santarém e Breves ou marcá-los `INDISPONIVEL` com fallback de última leitura válida dentro do frescor.
 5. **Restrição:** confirmar vigência consolidada Portaria 5.455/2022 × 13/2025 com fonte oficial (Lucas/DNIT) e registrar PBTC por segmento/UF a partir das portarias/AET; definir tratamento de PBTC para multimodal/hidroviário.
 6. **Frescor:** alinhar `freshness_hours` das fixtures à regra de 24 h ou registrar exceção documentada em `docs/DECISIONS.md`.
 7. **Cenários C01–C20:** recalibrar `tests/e2e/scenarios.json` depois dos itens acima; hoje os alvos numéricos são de fixture e não têm lastro de normalizadores.

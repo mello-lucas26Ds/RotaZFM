@@ -434,7 +434,7 @@
       "category": "route_not_found",
       "surface": "api",
       "input": {
-        "origem": "BELEM",
+        "origem": "FORTALEZA",
         "destino": "SAO_PAULO",
         "data_embarque": "2026-11-25",
         "carga": {

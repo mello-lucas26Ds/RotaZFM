@@ -192,8 +192,8 @@
     }
   ],
   "validation_notes": [
-    "r1-s2-floresta-br319 documentado como trecho crítico com aproximadamente 400 km sem asfalto; RIMA DNIT indica segmento não pavimentado km 250,7-656,4 (405,7 km) e notícias DNIT de 2026 confirmam obras/pavimentação parcial no Lote C km 198,2-218,2.",
-    "r2-s1-fluvial-amazonas documentado como trecho hidroviário crítico Manaus-Belém/Barcarena; estações SACE/SGB monitoram Itacoatiara, Parintins, Óbidos, Almeirim e Careiro.",
+    "r1-s2-floresta-br319 documentado como trecho crítico com trecho não pavimentado configurável (~200–300 km); RIMA DNIT indica segmento não pavimentado km 250,7-656,4 (405,7 km) e notícias DNIT de 2026 confirmam obras/pavimentação parcial no Lote C km 198,2-218,2.",
+    "r2-s1-fluvial-amazonas documentado como trecho hidroviário crítico Manaus–Santarém/Barcarena; estações SACE/SGB monitoram Itacoatiara, Parintins, Óbidos, Almeirim e Careiro.",
     "PBTC/restrições BR-319 exigem tratamento sazonal e conservador por sobreposição de portarias; ver weight_restrictions.fixture.json."
   ]
 }

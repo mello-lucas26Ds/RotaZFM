@@ -363,13 +363,15 @@ def strict_hit(text: str) -> list[str]:
     patterns = {
         'seca': r'\bseca\b', 'Amazônia': r'\bamaz[oô]nia\b', 'nível do rio': r'n[íi]vel do rio',
         'BR-319': r'\bbr[- ]319\b', 'Manaus–Porto Velho': r'manaus.{0,20}porto velho',
+        'BR-163': r'\bbr[- ]163\b', 'Santarém': r'\bsantar[eé]m\b', 'Cuiabá': r'\bcuiab[aá]\b',
+        'MS-306': r'\bms[- ]306\b', 'BR-158': r'\bbr[- ]158\b', 'SP-310': r'\bsp[- ]310\b',
         'ZFM': r'\bzfm\b', 'balsa': r'\bbalsa\b', 'interdição': r'\binterdi[cç][aã]o\b',
     }
     lower = text.lower()
     return [name for name, pattern in patterns.items() if re.search(pattern, lower, re.I)]
 
 
-AMAZON_LOGISTICS_TERMS = re.compile(r'\b(amazonas|manaus|porto velho|rio negro|rio amazonas|solim[oõ]es|careiro|itacoatiara|[óo]bidos|santar[eé]m|bel[eé]m|barcarena|rond[oô]nia)\b|\bbr[- ]319\b', re.I)
+AMAZON_LOGISTICS_TERMS = re.compile(r'\b(amazonas|manaus|porto velho|rio negro|rio amazonas|solim[oõ]es|careiro|itacoatiara|[óo]bidos|santar[eé]m|rond[oô]nia|cuiab[aá]|sinop|itaituba|rondon[oó]polis|chapad[aã]o do sul|costa rica|cassil[aâ]ndia|aparecida do taboado|s[aã]o jos[eé] do rio preto|araraquara|campinas)\b|\bbr[- ](319|364|163|158)\b|\bms[- ]306\b|\bsp[- ](310|320|348)\b', re.I)
 HYDRO_DROUGHT_TERMS = re.compile(r'(seca|estiagem|vazante).{0,120}(amazonas|amaz[oô]nia|rio negro|rio amazonas|rios)|(?:amazonas|amaz[oô]nia|rio negro|rio amazonas|rios).{0,120}(seca|estiagem|vazante)', re.I | re.S)
 
 
@@ -383,6 +385,14 @@ def matched_segments(hits: list[str], text: str) -> list[str]:
         out.update(['r1-s1-balsa-inicial','r2-s1-fluvial-amazonas'])
     if ('nível do rio' in hits and amazon_context) or ('seca' in hits and HYDRO_DROUGHT_TERMS.search(text)):
         out.add('r2-s1-fluvial-amazonas')
+    if any(h in hits for h in ['BR-163', 'Santarém']):
+        out.update(['r2-s1-fluvial-amazonas', 'r2-s2-santarem-cuiaba-br163'])
+    if 'Cuiabá' in hits:
+        out.update(['r1-s4-cuiaba-alto-taquari', 'r2-s3-cuiaba-alto-taquari'])
+    if any(h in hits for h in ['MS-306', 'BR-158']):
+        out.update(['r1-s5-ms306-br158', 'r2-s4-ms306-br158'])
+    if 'SP-310' in hits:
+        out.update(['r1-s6-sp320-sp348', 'r2-s5-sp320-sp348'])
     return sorted(out)
 
 

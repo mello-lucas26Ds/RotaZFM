@@ -4,7 +4,7 @@ Status: baseline histórico de 09/11/2026. Decisões vigentes a partir de 23/11/
 
 1. Resumo executivo
 
-O RotaZFM é um apoio à decisão de escoamento para empresas do Polo Industrial de Manaus (PIM). Para uma data de embarque, ele avalia se duas rotas têm condições físicas e regulatórias de funcionar: a fluvial (Manaus–Belém) e a rodoviária (Manaus–BR-319–Porto Velho–São Paulo). A avaliação é um índice determinístico, o IAV (Índice de Antecipação de Viabilidade), calculado sobre cinco dimensões de evidência pública. O resultado aparece em um dashboard para gestores e é exposto a agentes de IA por um servidor MCP hospedado na Cloudflare.
+O RotaZFM é um apoio à decisão de escoamento para empresas do Polo Industrial de Manaus (PIM). Para uma data de embarque, ele avalia se duas rotas têm condições físicas e regulatórias de funcionar: a fluvial (Manaus–Santarém, balsa + BR-163) e a rodoviária (Manaus–BR-319–Porto Velho–São Paulo). A avaliação é um índice determinístico, o IAV (Índice de Antecipação de Viabilidade), calculado sobre cinco dimensões de evidência pública. O resultado aparece em um dashboard para gestores e é exposto a agentes de IA por um servidor MCP hospedado na Cloudflare.
 
 Trilha: Logística & Automação (Hack Brasil 2026).
 
@@ -133,7 +133,7 @@ Não existe API pública de tarifa de frete por rota. As fontes disponíveis sã
 
 Fonte	Uso	Limitação
 Pisos mínimos de frete rodoviário (ANTT)	Linha de base por km e eixo para o trecho rodoviário	Piso regulatório, não preço de mercado
-Dissertações da UFAM sobre frete fluvial (Manaus–Porto Velho, Manaus–Belém, 2015 a 2017)	Estrutura de custo e valores de referência para o trecho fluvial	Dados antigos, de uma empresa; precisam de atualização
+Dissertações da UFAM sobre frete fluvial (Manaus–Porto Velho, Manaus–Santarém, 2015 a 2017)	Estrutura de custo e valores de referência para o trecho fluvial	Dados antigos, de uma empresa; precisam de atualização
 Cotações reais de usuários ou parceiros	Calibração futura	Não disponível no MVP
 7.3 Regras
 Tabela premissas_custo, com: modal, custo por t·km, consumo, velocidade média, fonte, data e responsável.

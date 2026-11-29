@@ -192,6 +192,46 @@ test('simulação PBTC 12k–25k kg: bloqueio sazonal BR-319 correto nas duas ja
   assert.equal(run(25000, '2026-07-15'), true, '25t bloqueia em jun-out (>23t)');
 });
 
+test('matriz PBTC completas: 12t jun–out passa; 25t nov–mai bloqueia', () => {
+  const fixtureFiles = loadFixtureFiles(REAL_DIR);
+  const run = (peso, data) => {
+    const query = { origem: 'MANAUS', destino: 'SAO_PAULO', data_embarque: data, carga: { tipo: 'SECA', peso_bruto_total_kg: peso, quantidade_caminhoes: 1 } };
+    const input = buildDecisionInput({ query, fixtureFiles });
+    const snap = createDecisionSnapshot({ query, catalog: input.catalog, facts: input.facts, blockers: input.blockers, relatedNews: input.relatedNews, referenceDate: data });
+    return snap.blockers.some((b) => b.segment_id === 'r1-s2-floresta-br319');
+  };
+  assert.equal(run(12000, '2026-07-15'), false, '12t passa em jun-out');
+  assert.equal(run(25000, '2026-11-30'), true, '25t bloqueia em nov-mai');
+  assert.equal(run(10000, '2026-11-30'), false, '10t passa em nov-mai');
+  assert.equal(run(15000, '2026-11-30'), false, '15t passa em nov-mai (<17t)');
+  assert.equal(run(30000, '2026-07-15'), true, '30t bloqueia em jun-out (>23t)');
+});
+
+test('paridade ampliada: limite PBTC, vigência, frescor e ETA idênticos no trecho compartilhado', () => {
+  const data = '2026-11-30';
+  const query = { origem: 'MANAUS', destino: 'SAO_PAULO', data_embarque: data, carga: { tipo: 'SECA', peso_bruto_total_kg: 20000, quantidade_caminhoes: 1 } };
+  const fixtureFiles = loadFixtureFiles(REAL_DIR);
+  const input = buildDecisionInput({ query, fixtureFiles });
+  const snapshot = createDecisionSnapshot({ query, catalog: input.catalog, facts: input.facts, blockers: input.blockers, relatedNews: input.relatedNews, referenceDate: data });
+  const pairs = [
+    ['r1-s4-cuiaba-alto-taquari', 'r2-s3-cuiaba-alto-taquari'],
+    ['r1-s5-ms306-br158', 'r2-s4-ms306-br158'],
+    ['r1-s6-sp320-sp348', 'r2-s5-sp320-sp348'],
+  ];
+  const r1 = snapshot.routes.find((r) => r.route_id === 'rota-1-br-319');
+  const r2 = snapshot.routes.find((r) => r.route_id === 'rota-2-fluvial-brasilia');
+  for (const [id1, id2] of pairs) {
+    const a = r1.segments.find((seg) => seg.segment_id === id1);
+    const b = r2.segments.find((seg) => seg.segment_id === id2);
+    assert.ok(a && b, `segmento ausente ${id1}/${id2}`);
+    assert.equal(a.eta_hours, b.eta_hours, `ETA divergente em ${id1}/${id2}`);
+    const factsA = input.facts.filter((f) => f.segment_id === id1);
+    const factsB = input.facts.filter((f) => f.segment_id === id2);
+    const sig = (f) => [f.dimension, f.score ?? null, f.confirmation_status ?? f.status ?? '', f.effective_from ?? '', f.effective_until ?? '', f.last_valid_at ?? '', f.limit_tonnes ?? f.value?.limit_tonnes ?? ''].join('|');
+    assert.deepEqual(factsA.map(sig).sort(), factsB.map(sig).sort(), `fatos (limite/vigência/frescor) divergentes em ${id1}/${id2}`);
+  }
+});
+
 test('paridade: trecho Cuiabá→SP tem fatos idênticos nas duas rotas', () => {
   const fixtureFiles = loadFixtureFiles(REAL_DIR);
   const query = { origem: 'MANAUS', destino: 'SAO_PAULO', data_embarque: '2026-11-30', carga: { tipo: 'SECA', peso_bruto_total_kg: 10000, quantidade_caminhoes: 1 } };

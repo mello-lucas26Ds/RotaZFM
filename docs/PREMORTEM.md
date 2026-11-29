@@ -188,7 +188,7 @@ Pivotar não significa abandonar. Significa reduzir a promessa.
 
 - Se a validação documental for insuficiente: chamar o produto de **protótipo de apoio à decisão** e validar com caso retrospectivo + fontes públicas.
 - Se SACE 2023 não existir: escolher outro evento com dado disponível ou validar só com dado atual e documentar limitação.
-- Se BR-319 não for verificável: reduzir o MVP para Manaus–Belém fluvial e Manaus–Porto Velho–São Paulo rodoviário, com trechos explícitos.
+- Se BR-319 não for verificável: reduzir o MVP para Manaus–Santarém fluvial e Manaus–Porto Velho–São Paulo rodoviário, com trechos explícitos.
 - Se MCP na Cloudflare falhar: manter MCP local + túnel e documentar fallback; não perder o dashboard por causa disso.
 - Se AIHOT atrasar: abandonar base e construir estrutura própria mínima.
 

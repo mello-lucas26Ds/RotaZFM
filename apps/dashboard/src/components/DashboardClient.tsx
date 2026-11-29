@@ -156,6 +156,11 @@ export default function DashboardClient() {
             <label className="text-xs text-slate-400">
               Peso kg
               <input className="mt-1 w-full rounded-xl border border-cyan-300/10 bg-slate-950/55 px-3 py-2 text-sm text-slate-100 number" inputMode="numeric" value={weight} onChange={(event) => setWeight(event.target.value.replace(/\D/g, '').slice(0, 5))} />
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {['10000','15000','20000','30000'].map((preset) => (
+                  <button key={preset} type="button" onClick={() => setWeight(preset)} className={`rounded-full border px-2.5 py-1 text-[11px] transition ${weight === preset ? 'border-cyan-300/60 bg-cyan-300/15 text-cyan-100' : 'border-slate-600/40 bg-slate-950/40 text-slate-400 hover:border-cyan-300/30'}`}>{Number(preset).toLocaleString('pt-BR')} kg</button>
+                ))}
+              </div>
             </label>
             <label className="text-xs text-slate-400">
               Carga

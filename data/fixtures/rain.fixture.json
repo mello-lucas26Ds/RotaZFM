@@ -21,7 +21,7 @@
         "Santarém": 1506807,
         "Almeirim": 1500503,
         "Óbidos": 1505106,
-        "Belém": 1501402
+        "Santarém": 1506807
       },
       "fallback": "Scraping INMET via Firecrawl somente se endpoint direto falhar; registrar custo/limite antes de chamar API paga."
     }
@@ -340,7 +340,7 @@
       "last_valid_at": "2026-11-23T00:00:00-04:00"
     },
     {
-      "municipality": "Belém",
+      "municipality": "Santarém",
       "geocode": 1501402,
       "route_id": "rota-2-fluvial-brasilia",
       "segment_id": "r2-s2-santarem-cuiaba-br163",
@@ -364,7 +364,7 @@
       "last_valid_at": "2026-11-23T00:00:00-04:00"
     },
     {
-      "municipality": "Belém",
+      "municipality": "Santarém",
       "geocode": 1501402,
       "route_id": "rota-2-fluvial-brasilia",
       "segment_id": "r2-s2-santarem-cuiaba-br163",
