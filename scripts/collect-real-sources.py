@@ -106,8 +106,15 @@ def firecrawl_scrape(url: str, source: str) -> bytes | None:
 
 def collect_artesp() -> None:
     target = RAW / 'artesp' / 'contagem_dia_2026.csv.gz'
-    if cached(target):
-        print('[cache] ARTESP contagem diária reutilizada')
+    meta_path = RAW / 'artesp' / 'contagem_dia_2026.meta.json'
+    collected_on = None
+    if meta_path.exists():
+        try:
+            collected_on = json.loads(meta_path.read_text()).get('collected_on')
+        except Exception:
+            collected_on = None
+    if cached(target) and collected_on == TODAY:
+        print('[cache] ARTESP contagem diária do dia reutilizada')
         return
     target.parent.mkdir(parents=True, exist_ok=True)
     # Descoberta via API CKAN evita hardcode de recurso que pode mudar de ID.
@@ -127,20 +134,33 @@ def collect_artesp() -> None:
     data = direct_bytes(resource_url, 'artesp', timeout=90)
     if data:
         target.write_bytes(gzip.compress(data))
+        meta_path.write_text(json.dumps({'collected_on': TODAY, 'source_url': resource_url}, ensure_ascii=False, indent=2) + '\n')
         print('[ok] ARTESP cacheado')
 
 
 def collect_ana() -> None:
     out = RAW / 'ana'
-    marker = out / f'boletim-{TODAY}.pdf'
-    if cached(marker):
-        print('[cache] boletim ANA do dia reutilizado')
+    meta_path = out / 'ana-boletim-latest.meta.json'
+    collected_on = None
+    if meta_path.exists():
+        try:
+            collected_on = json.loads(meta_path.read_text()).get('collected_on')
+        except Exception:
+            collected_on = None
+    if cached(out / 'ana-boletim-latest.json') and collected_on == TODAY:
+        print('[cache] extração ANA do dia reutilizada')
         return
     # extract-ana-boletim.py já implementa download/listagem gov.br e grava o boletim real;
     # aqui apenas respeitamos cache/rate limit antes de delegar a extração existente.
     if not allow_request('ana'):
         return
-    subprocess.run([sys.executable, str(ROOT / 'scripts' / 'extract-ana-boletim.py')], check=False, cwd=ROOT)
+    subprocess.run([
+        sys.executable,
+        str(ROOT / 'scripts' / 'extract-ana-boletim.py'),
+        '--output', str(out / 'ana-boletim-latest.json'),
+        '--fixture', str(ROOT / 'data' / 'fixtures' / 'real' / 'river_level.fixture.json'),
+    ], check=False, cwd=ROOT)
+    meta_path.write_text(json.dumps({'collected_on': TODAY}, ensure_ascii=False, indent=2) + '\n')
 
 
 def collect_inmet() -> None:
