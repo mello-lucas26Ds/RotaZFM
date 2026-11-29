@@ -365,6 +365,7 @@ def strict_hit(text: str) -> list[str]:
         'BR-319': r'\bbr[- ]319\b', 'Manaus–Porto Velho': r'manaus.{0,20}porto velho',
         'BR-163': r'\bbr[- ]163\b', 'Santarém': r'\bsantar[eé]m\b', 'Cuiabá': r'\bcuiab[aá]\b',
         'MS-306': r'\bms[- ]306\b', 'BR-158': r'\bbr[- ]158\b', 'SP-310': r'\bsp[- ]310\b',
+        'SP-320': r'\bsp[- ]320\b', 'SP-348': r'\bsp[- ]348\b',
         'ZFM': r'\bzfm\b', 'balsa': r'\bbalsa\b', 'interdição': r'\binterdi[cç][aã]o\b',
     }
     lower = text.lower()
@@ -375,8 +376,14 @@ AMAZON_LOGISTICS_TERMS = re.compile(r'\b(amazonas|manaus|porto velho|rio negro|r
 HYDRO_DROUGHT_TERMS = re.compile(r'(seca|estiagem|vazante).{0,120}(amazonas|amaz[oô]nia|rio negro|rio amazonas|rios)|(?:amazonas|amaz[oô]nia|rio negro|rio amazonas|rios).{0,120}(seca|estiagem|vazante)', re.I | re.S)
 
 
+LOGISTICS_CONTEXT = re.compile(r'(rodovia|trecho|interdi[cç][aã]o|obra|acidente|caminh|balsa|porto|ponte|\bkm\s?\d|tr[âa]nsito|chuva|seca|estiagem|n[íi]vel|bloqueio|pavimenta|asfalto|ped[áa]gio|carreta|frete|transporte|log[íi]stica)', re.I)
+
+
 def matched_segments(hits: list[str], text: str) -> list[str]:
     out = set()
+    municipal_only = {'BR-163', 'Santarém', 'Cuiabá', 'MS-306', 'BR-158', 'SP-310', 'SP-320', 'SP-348'}
+    if not (set(hits) - municipal_only) and not LOGISTICS_CONTEXT.search(text):
+        return []
     amazon_context = bool(AMAZON_LOGISTICS_TERMS.search(text))
     strong_br319 = any(h in hits for h in ['BR-319', 'Manaus–Porto Velho'])
     if strong_br319 or ('interdição' in hits and re.search(r'br[- ]319|manaus|porto velho|amazonas', text, re.I)):
@@ -391,7 +398,7 @@ def matched_segments(hits: list[str], text: str) -> list[str]:
         out.update(['r1-s4-cuiaba-alto-taquari', 'r2-s3-cuiaba-alto-taquari'])
     if any(h in hits for h in ['MS-306', 'BR-158']):
         out.update(['r1-s5-ms306-br158', 'r2-s4-ms306-br158'])
-    if 'SP-310' in hits:
+    if any(h in hits for h in ['SP-310', 'SP-320', 'SP-348']):
         out.update(['r1-s6-sp320-sp348', 'r2-s5-sp320-sp348'])
     return sorted(out)
 

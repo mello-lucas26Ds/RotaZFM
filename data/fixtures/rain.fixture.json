@@ -20,8 +20,7 @@
         "Parintins": 1303403,
         "Santarém": 1506807,
         "Almeirim": 1500503,
-        "Óbidos": 1505106,
-        "Santarém": 1506807
+        "Óbidos": 1505106
       },
       "fallback": "Scraping INMET via Firecrawl somente se endpoint direto falhar; registrar custo/limite antes de chamar API paga."
     }
@@ -341,7 +340,7 @@
     },
     {
       "municipality": "Santarém",
-      "geocode": 1501402,
+      "geocode": 1506807,
       "route_id": "rota-2-fluvial-brasilia",
       "segment_id": "r2-s2-santarem-cuiaba-br163",
       "period_date": "2026-11-23",
@@ -365,7 +364,7 @@
     },
     {
       "municipality": "Santarém",
-      "geocode": 1501402,
+      "geocode": 1506807,
       "route_id": "rota-2-fluvial-brasilia",
       "segment_id": "r2-s2-santarem-cuiaba-br163",
       "period_date": "2026-11-23",

@@ -1,7 +1,7 @@
 {
   "fixture_version": "2026-11-29",
   "fixture_kind": "related_news",
-  "created_at": "2026-11-29T18:30:23-04:00",
+  "created_at": "2026-11-29T18:34:54-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -21,7 +21,7 @@
       "source": "G1 RSS",
       "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/11/29/cirio-de-nossa-senhora-da-conceicao-reune-70-mil-fieis-sob-calor-e-fumaca-em-santarem.ghtml",
       "published_at": "2026-11-29T15:58:57+00:00",
-      "collected_at": "2026-11-29T18:30:23-04:00",
+      "collected_at": "2026-11-29T18:34:54-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas",
         "r2-s2-santarem-cuiaba-br163"
@@ -31,64 +31,7 @@
       "keywords": [
         "Santarém"
       ],
-      "freshness_hours": 6.52
-    },
-    {
-      "id": "g1-2026-11-29-22",
-      "title": "Cinco apostas de MT acertam 14 dezenas e ganham quase R$ 12 mil na Lotofácil 3841",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/11/29/cinco-apostas-de-mt-acertam-14-dezenas-e-ganham-quase-r-12-mil-na-lotofacil-3841.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/11/29/cinco-apostas-de-mt-acertam-14-dezenas-e-ganham-quase-r-12-mil-na-lotofacil-3841.ghtml",
-      "published_at": "2026-11-29T15:28:15+00:00",
-      "collected_at": "2026-11-29T18:30:23-04:00",
-      "matched_segments": [
-        "r1-s4-cuiaba-alto-taquari",
-        "r2-s3-cuiaba-alto-taquari"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Cuiabá"
-      ],
-      "freshness_hours": 7.04
-    },
-    {
-      "id": "g1-2026-11-29-28",
-      "title": "Apostas de MT ganham R$ 40 mil cada na Mega-Sena 3092 e prêmio sobe para R$ 88 milhões",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/11/29/apostas-de-mt-ganham-r-40-mil-cada-na-mega-sena-3092-e-premio-sobe-para-r-88-milhoes.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/11/29/apostas-de-mt-ganham-r-40-mil-cada-na-mega-sena-3092-e-premio-sobe-para-r-88-milhoes.ghtml",
-      "published_at": "2026-11-29T15:16:02+00:00",
-      "collected_at": "2026-11-29T18:30:23-04:00",
-      "matched_segments": [
-        "r1-s4-cuiaba-alto-taquari",
-        "r2-s3-cuiaba-alto-taquari"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Cuiabá"
-      ],
-      "freshness_hours": 7.24
-    },
-    {
-      "id": "g1-2026-11-29-40",
-      "title": "Bolões levam mais de R$ 82 mil na Quina 7173 em MT",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/11/29/boloes-levam-mais-de-r-82-mil-na-quina-7173-em-mt.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/11/29/boloes-levam-mais-de-r-82-mil-na-quina-7173-em-mt.ghtml",
-      "published_at": "2026-11-29T14:52:21+00:00",
-      "collected_at": "2026-11-29T18:30:23-04:00",
-      "matched_segments": [
-        "r1-s4-cuiaba-alto-taquari",
-        "r2-s3-cuiaba-alto-taquari"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Cuiabá"
-      ],
-      "freshness_hours": 7.63
+      "freshness_hours": 6.6
     },
     {
       "id": "g1-2026-11-29-71",
@@ -97,7 +40,7 @@
       "source": "G1 RSS",
       "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/11/29/motociclista-morre-apos-bater-em-caminhonete-na-mt-208.ghtml",
       "published_at": "2026-11-29T13:44:37+00:00",
-      "collected_at": "2026-11-29T18:30:23-04:00",
+      "collected_at": "2026-11-29T18:34:54-04:00",
       "matched_segments": [
         "r1-s4-cuiaba-alto-taquari",
         "r2-s3-cuiaba-alto-taquari"
@@ -107,7 +50,7 @@
       "keywords": [
         "Cuiabá"
       ],
-      "freshness_hours": 8.76
+      "freshness_hours": 8.84
     },
     {
       "id": "g1-2026-11-29-79",
@@ -116,7 +59,7 @@
       "source": "G1 RSS",
       "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/11/29/homem-e-preso-suspeito-de-dirigir-embriagado-e-fazer-manobras-perigosas-em-monte-alegre.ghtml",
       "published_at": "2026-11-29T13:27:43+00:00",
-      "collected_at": "2026-11-29T18:30:23-04:00",
+      "collected_at": "2026-11-29T18:34:54-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas",
         "r2-s2-santarem-cuiaba-br163"
@@ -126,26 +69,7 @@
       "keywords": [
         "Santarém"
       ],
-      "freshness_hours": 9.04
-    },
-    {
-      "id": "g1-2026-11-29-87",
-      "title": "Homem é preso suspeito de tráfico de drogas após tentar fugir de abordagem policial em Santarém",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/11/29/homem-e-preso-suspeito-de-trafico-de-drogas-apos-tentar-fugir-de-abordagem-policial-em-santarem.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/11/29/homem-e-preso-suspeito-de-trafico-de-drogas-apos-tentar-fugir-de-abordagem-policial-em-santarem.ghtml",
-      "published_at": "2026-11-29T13:20:15+00:00",
-      "collected_at": "2026-11-29T18:30:23-04:00",
-      "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Santarém"
-      ],
-      "freshness_hours": 9.17
+      "freshness_hours": 9.12
     },
     {
       "id": "g1-2026-11-29-90",
@@ -154,7 +78,7 @@
       "source": "G1 RSS",
       "source_url": "https://g1.globo.com/am/amazonas/noticia/2026/11/29/nhamunda-registra-pior-qualidade-do-ar-do-amazonas-neste-domingo-29-indice-varia-entre-ruim-e-pessimo-em-10-municipios.ghtml",
       "published_at": "2026-11-29T13:15:25+00:00",
-      "collected_at": "2026-11-29T18:30:23-04:00",
+      "collected_at": "2026-11-29T18:34:54-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas"
       ],
@@ -164,7 +88,7 @@
         "seca",
         "Amazônia"
       ],
-      "freshness_hours": 9.25
+      "freshness_hours": 9.33
     }
   ]
 }
