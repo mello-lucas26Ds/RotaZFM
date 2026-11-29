@@ -8,7 +8,9 @@ Decision support for freight leaving the Manaus Industrial Pole (PIM/ZFM): for a
 
 ## 3. Demonstration & Live App
 
-<!-- POC VIDEO -->
+<video src="docs/assets/poc.mp4" controls width="100%"></video>
+
+*20s PoC: edit weight without recalculating → Consultar → green/red decision cards with percentiles, river level, ETA tooltip, operational map.*
 
 - **Live dashboard:** https://rotazfm-dashboard.vercel.app
 - Access requires the `DASHBOARD_AUTH_TOKEN` (login screen) — the same token authenticates API calls as `Authorization: Bearer`.
