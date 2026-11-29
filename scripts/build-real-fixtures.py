@@ -214,8 +214,10 @@ def build_traffic() -> dict:
     by_date = defaultdict(list)
     for row in rows:
         by_date[row['DATA']].append(row)
-    complete_dates = [d for d, xs in by_date.items() if len(xs) >= 40]
-    latest_complete = max(complete_dates) if complete_dates else (max(by_date) if by_date else None)
+    # o dia em andamento é parcial: só datas estritamente anteriores a hoje contam como fechadas
+    today = datetime.now(MANAUS).date().isoformat()
+    complete_dates = [d for d, xs in by_date.items() if len(xs) >= 40 and d < today]
+    latest_complete = max(complete_dates) if complete_dates else (max([d for d in by_date if d < today]) if any(d < today for d in by_date) else None)
     evidence = []
     if latest_complete:
         xs = by_date[latest_complete]
