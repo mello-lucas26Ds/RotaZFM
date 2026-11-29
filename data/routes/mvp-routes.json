@@ -106,7 +106,7 @@
           "approx_distance_km": 500,
           "base_speed_kmh": 60,
           "handling_hours": 0,
-          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
+          "eta_note": "Estimativa operacional compartilhada para o mesmo trecho físico SP-330; distância aproximada / velocidade modal-base + manuseio, sem previsão de trânsito."
         }
       ]
     },
@@ -212,10 +212,10 @@
           "road": "SP-330",
           "critical": false,
           "notes": "Passa por Ribeirão Preto e Campinas.",
-          "approx_distance_km": 300,
+          "approx_distance_km": 500,
           "base_speed_kmh": 60,
           "handling_hours": 0,
-          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
+          "eta_note": "Estimativa operacional compartilhada para o mesmo trecho físico SP-330; distância aproximada / velocidade modal-base + manuseio, sem previsão de trânsito."
         }
       ]
     }
