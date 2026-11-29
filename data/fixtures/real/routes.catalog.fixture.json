@@ -1,7 +1,13 @@
 {
   "fixture_version": "2026-11-23",
   "fixture_kind": "route_catalog",
+<<<<<<< HEAD
   "created_at": "2026-11-29T13:58:24-04:00",
+||||||| 82ecdf1
+  "created_at": "2026-11-29T13:41:13-04:00",
+=======
+  "created_at": "2026-11-29T13:59:55-04:00",
+>>>>>>> origin/main
   "created_by": "Maria - validação documental Etapa 1",
   "canonical_source": {
     "path": "data/routes/mvp-routes.json",
