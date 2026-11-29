@@ -376,7 +376,7 @@ AMAZON_LOGISTICS_TERMS = re.compile(r'\b(amazonas|manaus|porto velho|rio negro|r
 HYDRO_DROUGHT_TERMS = re.compile(r'(seca|estiagem|vazante).{0,120}(amazonas|amaz[oô]nia|rio negro|rio amazonas|rios)|(?:amazonas|amaz[oô]nia|rio negro|rio amazonas|rios).{0,120}(seca|estiagem|vazante)', re.I | re.S)
 
 
-LOGISTICS_CONTEXT = re.compile(r'(rodovia|trecho|interdi[cç][aã]o|obra|acidente|caminh|balsa|porto|ponte|\bkm\s?\d|tr[âa]nsito|chuva|seca|estiagem|n[íi]vel|bloqueio|pavimenta|asfalto|ped[áa]gio|carreta|frete|transporte|log[íi]stica)', re.I)
+LOGISTICS_CONTEXT = re.compile(r'(rodovia|trecho|interdi[cç][aã]o|interditad|obra|acidente|caminh|balsa|porto|ponte|\bkm\s?\d|tr[âa]nsito|chuva|seca|estiagem|n[íi]vel|bloqueio|bloquead|pavimenta|asfalto|ped[áa]gio|carreta|frete|transporte|log[íi]stica|desvio|congestionamento|lentid[ãa]o|fila|alagamento|fechad|reforma|pesagem|balan[cç]a|fiscaliza|cratera|rombo|queda de|ve[íi]culo|carga)', re.I)
 
 
 def matched_segments(hits: list[str], text: str) -> list[str]:
