@@ -92,18 +92,15 @@ def build_rain() -> dict:
     segments = {
         'r1-s1-balsa-inicial': ('rota-1-br-319', [1302603]),
         'r1-s2-floresta-br319': ('rota-1-br-319', [1301704]),
-        'r1-s3-rondonia-br364': ('rota-1-br-319', [1100205]),
-        'r1-s4-mato-grosso-br364': ('rota-1-br-319', [5107602]),
-        'r1-s5-goias-br364': ('rota-1-br-319', [5218805]),
-        'r1-s6-minas-br365-br050': ('rota-1-br-319', [3170206]),
-        'r1-s7-sao-paulo-sp330': ('rota-1-br-319', [3543402, 3509502]),
-        'r2-s1-fluvial-amazonas': ('rota-2-fluvial-brasilia', [1301902]),
-        'r2-s2-para-br316-br010': ('rota-2-fluvial-brasilia', [1501402]),
-        'r2-s3-maranhao-br010': ('rota-2-fluvial-brasilia', [2105302]),
-        'r2-s4-tocantins-br153': ('rota-2-fluvial-brasilia', [1702109]),
-        'r2-s5-goias-br153': ('rota-2-fluvial-brasilia', [5208707]),
-        'r2-s6-minas-br153-br050': ('rota-2-fluvial-brasilia', [3170107]),
-        'r2-s7-sao-paulo-sp330': ('rota-2-fluvial-brasilia', [3543402, 3509502]),
+        'r1-s3-portovelho-cuiaba-br364': ('rota-1-br-319', [1100205, 5103403]),
+        'r1-s4-cuiaba-alto-taquari': ('rota-1-br-319', [5107602]),
+        'r1-s5-ms306-br158': ('rota-1-br-319', [5002951]),
+        'r1-s6-sp320-sp348': ('rota-1-br-319', [3549805, 3509502]),
+        'r2-s1-fluvial-amazonas': ('rota-2-fluvial-brasilia', [1506807, 1301902]),
+        'r2-s2-santarem-cuiaba-br163': ('rota-2-fluvial-brasilia', [5107909, 1503606]),
+        'r2-s3-cuiaba-alto-taquari': ('rota-2-fluvial-brasilia', [5107602]),
+        'r2-s4-ms306-br158': ('rota-2-fluvial-brasilia', [5002951]),
+        'r2-s5-sp320-sp348': ('rota-2-fluvial-brasilia', [3549805, 3509502]),
     }
     raw_by_geo = {}
     for path in sorted((RAW / 'inmet').glob('*.json')):
@@ -213,11 +210,11 @@ def build_traffic() -> dict:
     rows = []
     if gz.exists():
         with gzip.open(gz, 'rt', encoding='utf-8', newline='') as f:
-            rows = [r for r in csv.DictReader(f) if r.get('RODOVIA') == 'SP330']
+            rows = [r for r in csv.DictReader(f) if r.get('RODOVIA') in ('SP310', 'SP348')]
     by_date = defaultdict(list)
     for row in rows:
         by_date[row['DATA']].append(row)
-    complete_dates = [d for d, xs in by_date.items() if len(xs) >= 70]
+    complete_dates = [d for d, xs in by_date.items() if len(xs) >= 40]
     latest_complete = max(complete_dates) if complete_dates else (max(by_date) if by_date else None)
     evidence = []
     if latest_complete:
@@ -233,16 +230,16 @@ def build_traffic() -> dict:
         median = totals[len(totals)//2] if totals else 0
         commercial = sum(v['commercial'] for v in station_totals.values())
         total = sum(v['total'] for v in station_totals.values())
-        for route_id, segment_id in [('rota-1-br-319','r1-s7-sao-paulo-sp330'), ('rota-2-fluvial-brasilia','r2-s7-sao-paulo-sp330')]:
+        for route_id, segment_id in [('rota-1-br-319','r1-s6-sp320-sp348'), ('rota-2-fluvial-brasilia','r2-s5-sp320-sp348')]:
             evidence.append({
                 'id': f'artesp-sp330-{latest_complete}-{segment_id}',
                 'route_id': route_id,
                 'segment_id': segment_id,
                 'traffic_status': 'CONFIRMADO',
-                'coverage': 'artesp_contagem_diaria_sp330',
+                'coverage': 'artesp_contagem_diaria_sp310_sp348',
                 'vmd_estimated': None,
                 'unit': 'vehicles/day/counting_point',
-                'value': {'traffic_status': 'CONFIRMADO', 'coverage': 'artesp_contagem_diaria_sp330', 'observed_date': latest_complete, 'counting_points': len(station_totals), 'median_total_per_point': median, 'commercial_vehicle_total_all_points': commercial, 'vehicle_total_all_points': total, 'unit': 'vehicles/day/counting_point', 'score_absence_reason': 'sem_capacidade_ou_baseline_oficial_para_converter_volume_em_congestionamento'},
+                'value': {'traffic_status': 'CONFIRMADO', 'coverage': 'artesp_contagem_diaria_sp310_sp348', 'observed_date': latest_complete, 'counting_points': len(station_totals), 'median_total_per_point': median, 'commercial_vehicle_total_all_points': commercial, 'vehicle_total_all_points': total, 'unit': 'vehicles/day/counting_point', 'score_absence_reason': 'sem_capacidade_ou_baseline_oficial_para_converter_volume_em_congestionamento'},
                 'confirmation_status': 'CONFIRMADO',
                 'source': 'ARTESP dados abertos — contagem diária 2026',
                 'source_url': 'https://dadosabertos.artesp.sp.gov.br/dataset/volume-de-trafego',
@@ -256,8 +253,8 @@ def build_traffic() -> dict:
             })
     gaps = []
     for route_id, segment_ids in {
-        'rota-1-br-319': ['r1-s1-balsa-inicial','r1-s2-floresta-br319','r1-s3-rondonia-br364','r1-s4-mato-grosso-br364','r1-s5-goias-br364','r1-s6-minas-br365-br050'],
-        'rota-2-fluvial-brasilia': ['r2-s1-fluvial-amazonas','r2-s2-para-br316-br010','r2-s3-maranhao-br010','r2-s4-tocantins-br153','r2-s5-goias-br153','r2-s6-minas-br153-br050'],
+        'rota-1-br-319': ['r1-s1-balsa-inicial','r1-s2-floresta-br319','r1-s3-portovelho-cuiaba-br364','r1-s4-cuiaba-alto-taquari','r1-s5-ms306-br158'],
+        'rota-2-fluvial-brasilia': ['r2-s1-fluvial-amazonas','r2-s2-santarem-cuiaba-br163','r2-s3-cuiaba-alto-taquari','r2-s4-ms306-br158'],
     }.items():
         for segment_id in segment_ids:
             gaps.append({'segment_id': segment_id, 'route_id': route_id, 'traffic_status': 'NAO_CONFIRMADO', 'coverage': 'dnit_inalcancavel_ou_modal_sem_fonte', 'vmd_estimated': None, 'unit': 'veh/day', 'fallback': 'ultimo_valor_valido_datado_se_existir; caso contrário NAO_AVALIAVEL', 'source': 'DNIT PNCT dados abertos', 'source_url': 'https://servicos.dnit.gov.br/dadosabertos/dataset/contagem-de-trafego', 'notes': 'servicos.dnit.gov.br deu timeout na matriz de conectividade; Firecrawl falhou com ERR_TUNNEL_CONNECTION_FAILED.'})

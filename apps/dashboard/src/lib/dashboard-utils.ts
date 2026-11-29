@@ -61,7 +61,7 @@ export function statusTone(status?: string) {
 
 export function routeShortName(route?: RouteAssessment) {
   if (!route) return '—';
-  return route.route_id.includes('br-319') ? 'Manaus–Porto Velho–SP' : 'Manaus–Belém–SP';
+  return route.route_id.includes('br-319') ? 'Manaus–Porto Velho–SP' : 'Manaus–Santarém–SP';
 }
 
 export function dimensionEntries(route?: RouteAssessment) {

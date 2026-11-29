@@ -5,11 +5,11 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import { Html, OrbitControls, QuadraticBezierLine } from '@react-three/drei';
 import * as THREE from 'three';
 
-type NodeKey = 'manaus' | 'belem' | 'portoVelho' | 'saoPaulo' | 'panama';
+type NodeKey = 'manaus' | 'santarem' | 'portoVelho' | 'saoPaulo' | 'panama';
 
 const NODES: Record<NodeKey, { label: string; position: [number, number, number]; tone: 'hub' | 'port' | 'warning' }> = {
   manaus: { label: 'Manaus', position: [-0.8, 0.22, -2.4], tone: 'hub' },
-  belem: { label: 'Belém', position: [2.1, 0.18, -2.0], tone: 'port' },
+  santarem: { label: 'Santarém', position: [2.1, 0.18, -2.0], tone: 'port' },
   portoVelho: { label: 'Porto Velho', position: [-1.6, 0.18, 0.1], tone: 'port' },
   saoPaulo: { label: 'São Paulo', position: [0.9, 0.18, 3.2], tone: 'port' },
   panama: { label: 'Panamá', position: [-4.2, 0.18, -2.9], tone: 'warning' },
@@ -103,14 +103,14 @@ function Terrain() {
 function Routes() {
   const br319 = useMemo(() => curveBetween('manaus', 'portoVelho', 0.9), []);
   const br319South = useMemo(() => curveBetween('portoVelho', 'saoPaulo', 1.25), []);
-  const river = useMemo(() => curveBetween('manaus', 'belem', 0.82), []);
-  const belemSouth = useMemo(() => curveBetween('belem', 'saoPaulo', 1.45), []);
+  const river = useMemo(() => curveBetween('manaus', 'santarem', 0.82), []);
+  const santaremSouth = useMemo(() => curveBetween('santarem', 'saoPaulo', 1.45), []);
   const panama = useMemo(() => curveBetween('panama', 'saoPaulo', 1.7), []);
 
   return (
     <group>
       <QuadraticBezierLine {...river} color="#38BDF8" lineWidth={3.2} transparent opacity={0.95} />
-      <QuadraticBezierLine {...belemSouth} color="#0284C7" lineWidth={2.3} transparent opacity={0.78} />
+      <QuadraticBezierLine {...santaremSouth} color="#0284C7" lineWidth={2.3} transparent opacity={0.78} />
       <QuadraticBezierLine {...br319} color="#38BDF8" lineWidth={3} transparent opacity={0.95} />
       <QuadraticBezierLine {...br319South} color="#0284C7" lineWidth={2.3} transparent opacity={0.78} />
       <QuadraticBezierLine {...panama} color="#F97316" lineWidth={2.2} dashed dashScale={7} transparent opacity={0.74} />

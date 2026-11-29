@@ -20,37 +20,19 @@
   {
     "geocode": 1302603,
     "municipality": "Manaus",
+    "status": "cache",
+    "days": 5
+  },
+  {
+    "geocode": 1503606,
+    "municipality": "Itaituba",
     "status": "ok",
     "days": 5
   },
   {
-    "geocode": 1501402,
-    "municipality": "Belém",
-    "status": "cache",
-    "days": 5
-  },
-  {
-    "geocode": 1702109,
-    "municipality": "Araguaína",
-    "status": "cache",
-    "days": 5
-  },
-  {
-    "geocode": 2105302,
-    "municipality": "Imperatriz",
-    "status": "cache",
-    "days": 5
-  },
-  {
-    "geocode": 3170107,
-    "municipality": "Uberaba",
-    "status": "cache",
-    "days": 5
-  },
-  {
-    "geocode": 3170206,
-    "municipality": "Uberlândia",
-    "status": "cache",
+    "geocode": 1506807,
+    "municipality": "Santarém",
+    "status": "ok",
     "days": 5
   },
   {
@@ -60,9 +42,21 @@
     "days": 5
   },
   {
-    "geocode": 3543402,
-    "municipality": "Ribeirão Preto",
-    "status": "cache",
+    "geocode": 3549805,
+    "municipality": "São José do Rio Preto",
+    "status": "ok",
+    "days": 5
+  },
+  {
+    "geocode": 5002951,
+    "municipality": "Chapadão do Sul",
+    "status": "ok",
+    "days": 5
+  },
+  {
+    "geocode": 5103403,
+    "municipality": "Cuiabá",
+    "status": "ok",
     "days": 5
   },
   {
@@ -72,15 +66,9 @@
     "days": 5
   },
   {
-    "geocode": 5208707,
-    "municipality": "Goiânia",
-    "status": "cache",
-    "days": 5
-  },
-  {
-    "geocode": 5218805,
-    "municipality": "Rio Verde",
-    "status": "cache",
+    "geocode": 5107909,
+    "municipality": "Sinop",
+    "status": "ok",
     "days": 5
   }
 ]

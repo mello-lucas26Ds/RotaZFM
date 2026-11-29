@@ -12,19 +12,20 @@ const HUBS: Array<{ id: string; label: string; coordinates: LngLat; kind: 'origi
   { id: 'careiro', label: 'Balsa Manaus–Careiro', coordinates: [-60.3690, -3.7680], kind: 'transfer' },
   { id: 'humaita', label: 'Humaitá', coordinates: [-63.0200, -7.5060], kind: 'critical' },
   { id: 'porto-velho', label: 'Porto Velho', coordinates: [-63.9039, -8.7612], kind: 'hub' },
+  { id: 'santarem', label: 'Santarém', coordinates: [-54.7083, -2.4426], kind: 'transfer' },
+  { id: 'sinop', label: 'Sinop (BR-163)', coordinates: [-55.5050, -11.8640], kind: 'hub' },
   { id: 'cuiaba', label: 'Cuiabá', coordinates: [-56.0967, -15.6010], kind: 'hub' },
-  { id: 'belem', label: 'Belém / Barcarena', coordinates: [-48.5044, -1.4558], kind: 'hub' },
-  { id: 'palmas', label: 'Palmas', coordinates: [-48.3343, -10.1840], kind: 'hub' },
-  { id: 'goiania', label: 'Goiânia', coordinates: [-49.2539, -16.6869], kind: 'hub' },
+  { id: 'rondonopolis', label: 'Rondonópolis', coordinates: [-54.6350, -16.4700], kind: 'hub' },
+  { id: 'rio-preto', label: 'S.J. Rio Preto', coordinates: [-49.3790, -20.8190], kind: 'hub' },
   { id: 'sao-paulo', label: 'São Paulo', coordinates: [-46.6333, -23.5505], kind: 'hub' },
 ];
 
 const BR319_ROUTE: LngLat[] = [
-  [-60.0217, -3.1190], [-60.3690, -3.7680], [-62.0, -5.5], [-63.0200, -7.5060], [-63.9039, -8.7612], [-62.0, -10.88], [-56.0967, -15.6010], [-54.63, -16.47], [-49.2539, -16.6869], [-48.2772, -18.9186], [-47.8103, -21.1775], [-47.0608, -22.9099], [-46.6333, -23.5505],
+  [-60.0217, -3.1190], [-60.3690, -3.7680], [-62.0, -5.5], [-63.0200, -7.5060], [-63.9039, -8.7612], [-62.4, -10.9], [-60.6, -12.7], [-58.4, -14.1], [-56.0967, -15.6010], [-54.6350, -16.4700], [-53.2800, -17.8200], [-53.1280, -18.5430], [-52.6260, -18.7940], [-51.7340, -19.1130], [-51.0940, -20.0860], [-50.9260, -20.2110], [-49.3790, -20.8190], [-48.1770, -21.7940], [-47.0608, -22.9099], [-46.6333, -23.5505],
 ];
 
 const FLUVIAL_ROUTE: LngLat[] = [
-  [-60.0217, -3.1190], [-58.4444, -3.1429], [-56.7356, -2.6286], [-55.5180, -1.9175], [-54.7083, -2.4426], [-51.7, -2.0], [-48.5044, -1.4558], [-47.4935, -5.5260], [-48.3343, -10.1840], [-48.9530, -16.3281], [-48.2772, -18.9186], [-47.8103, -21.1775], [-46.6333, -23.5505],
+  [-60.0217, -3.1190], [-58.4444, -3.1429], [-56.7356, -2.6286], [-55.5180, -1.9175], [-54.7083, -2.4426], [-55.9860, -4.2760], [-55.4200, -7.1500], [-55.5050, -11.8640], [-55.7200, -12.5400], [-55.9040, -13.0530], [-56.0967, -15.6010], [-54.6350, -16.4700], [-53.2800, -17.8200], [-53.1280, -18.5430], [-52.6260, -18.7940], [-51.7340, -19.1130], [-51.0940, -20.0860], [-50.9260, -20.2110], [-49.3790, -20.8190], [-48.1770, -21.7940], [-47.0608, -22.9099], [-46.6333, -23.5505],
 ];
 
 const CRITICAL_BR319: LngLat[] = [[-60.3690, -3.7680], [-61.55, -5.15], [-63.0200, -7.5060]];
@@ -33,7 +34,7 @@ function linesFeatureCollection(selectedRouteId: string, snapshot: DecisionSnaps
   const statusByRoute = new Map((snapshot?.routes ?? []).map((route) => [route.route_id, route.status]));
   const routes = [
     { id: 'rota-1-br-319', name: 'BR-319 / Centro-Oeste', coordinates: BR319_ROUTE },
-    { id: 'rota-2-fluvial-brasilia', name: 'Fluvial Amazonas + Belém–Brasília', coordinates: FLUVIAL_ROUTE },
+    { id: 'rota-2-fluvial-brasilia', name: 'Fluvial Amazonas + Santarém/BR-163', coordinates: FLUVIAL_ROUTE },
   ];
   return {
     type: 'FeatureCollection' as const,
@@ -93,7 +94,7 @@ export default function CorredorGeoMap({ snapshot, selectedRouteId }: { snapshot
       const map = new maplibregl.Map({
         container: containerRef.current,
         style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
-        center: [-56.5, -10.8],
+        center: [-55.5, -11.8],
         zoom: 3.45,
         attributionControl: { compact: true },
       });

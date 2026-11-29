@@ -28,7 +28,7 @@ const HEAT_POINTS: HeatPoint[] = [
 const HEAT_LABELS: Array<[string, number, number]> = [
   ['Manaus', 252, 78],
   ['Porto Velho', 330, 142],
-  ['Belém', 612, 76],
+  ['Santarém', 540, 88],
   ['São Paulo', 530, 232],
 ];
 

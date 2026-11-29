@@ -113,7 +113,7 @@
       "id": "w-restr-dnit-aet-2026-10",
       "route_id": null,
       "segment_id": null,
-      "road": "BR-010/BR-153/BR-050/BR-230/BR-242",
+      "road": "BR-010/MS-306/BR-158/BR-230/BR-242",
       "uf": "PA/TO/MA/GO/MG/RO",
       "km_range": null,
       "restriction_type": "AET_excess_dimensions_or_weight",
@@ -176,77 +176,77 @@
   ],
   "coverage_gaps": [
     {
-      "segment_id": "r1-s3-rondonia-br364",
+      "segment_id": "r1-s3-portovelho-cuiaba-br364",
       "road": "BR-364",
       "uf": "RO",
       "status": "NÃO_ENCONTRADO",
       "fallback": "tabela_estatica_nao_verificada"
     },
     {
-      "segment_id": "r1-s4-mato-grosso-br364",
+      "segment_id": "r1-s4-cuiaba-alto-taquari",
       "road": "BR-364",
       "uf": "MT",
       "status": "NÃO_ENCONTRADO",
       "fallback": "tabela_estatica_nao_verificada"
     },
     {
-      "segment_id": "r1-s5-goias-br364",
+      "segment_id": "r1-s5-ms306-br158",
       "road": "BR-364",
       "uf": "GO",
       "status": "NÃO_ENCONTRADO",
       "fallback": "tabela_estatica_nao_verificada"
     },
     {
-      "segment_id": "r1-s6-minas-br365-br050",
-      "road": "BR-365/BR-050",
+      "segment_id": "r1-s6-sp320-sp348",
+      "road": "MS-306/BR-158",
       "uf": "MG",
       "status": "PARCIAL",
       "fallback": "cruzar AET 10/2026 MG/GO com portarias específicas"
     },
     {
-      "segment_id": "r1-s7-sao-paulo-sp330",
+      "segment_id": "r1-s6-sp320-sp348",
       "road": "SP-330",
       "uf": "SP",
       "status": "NÃO_ENCONTRADO",
       "fallback": "fonte estadual ou tabela não verificada"
     },
     {
-      "segment_id": "r2-s2-para-br316-br010",
-      "road": "BR-316/BR-010",
+      "segment_id": "r2-s2-santarem-cuiaba-br163",
+      "road": "BR-163",
       "uf": "PA",
       "status": "PARCIAL",
       "fallback": "cruzar AET 10/2026 PA com restrições específicas"
     },
     {
-      "segment_id": "r2-s3-maranhao-br010",
+      "segment_id": "r2-s3-cuiaba-alto-taquari",
       "road": "BR-010",
       "uf": "MA",
       "status": "PARCIAL",
       "fallback": "cruzar AET por UF e portarias específicas"
     },
     {
-      "segment_id": "r2-s4-tocantins-br153",
+      "segment_id": "r2-s4-ms306-br158",
       "road": "BR-153",
       "uf": "TO",
       "status": "PARCIAL",
       "fallback": "cruzar AET 10/2026 TO com portarias específicas"
     },
     {
-      "segment_id": "r2-s5-goias-br153",
+      "segment_id": "r2-s5-sp320-sp348",
       "road": "BR-153",
       "uf": "GO",
       "status": "NÃO_ENCONTRADO",
       "fallback": "tabela estática não verificada"
     },
     {
-      "segment_id": "r2-s6-minas-br153-br050",
-      "road": "BR-153/BR-050",
+      "segment_id": "r2-s5-sp320-sp348",
+      "road": "MS-306/BR-158",
       "uf": "MG",
       "status": "PARCIAL",
       "fallback": "cruzar AET 10/2026 MG/GO com portarias específicas"
     },
     {
-      "segment_id": "r2-s7-sao-paulo-sp330",
+      "segment_id": "r2-s5-sp320-sp348",
       "road": "SP-330",
       "uf": "SP",
       "status": "NÃO_ENCONTRADO",

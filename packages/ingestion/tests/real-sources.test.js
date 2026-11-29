@@ -46,7 +46,7 @@ test('coletor ARTESP: CSV diário real alimenta evidência sem score inventado',
   const payload = await fixture('traffic.fixture.json');
   assert.equal(payload.mock, false);
   assert.ok(payload.evidence.length >= 2);
-  assert.ok(payload.evidence.every((row) => row.segment_id.endsWith('sp330')));
+  assert.ok(payload.evidence.every((row) => row.segment_id.endsWith('sp320-sp348')));
   assert.ok(payload.evidence.every((row) => row.value.counting_points > 0));
   assert.ok(payload.evidence.every((row) => row.value.score_absence_reason));
   assert.equal(payload.evidence[0].confirmation_status, 'CONFIRMADO');
@@ -55,7 +55,7 @@ test('coletor ARTESP: CSV diário real alimenta evidência sem score inventado',
 test('fallback DNIT/hidrovia: lacunas explícitas substituem valores fictícios', async () => {
   const payload = await fixture('traffic.fixture.json');
   const gaps = payload.segment_coverage;
-  assert.ok(gaps.length >= 12);
+  assert.ok(gaps.length >= 9);
   assert.ok(gaps.some((row) => row.segment_id === 'r1-s2-floresta-br319' && row.traffic_status === 'NAO_CONFIRMADO'));
   assert.ok(gaps.some((row) => row.segment_id === 'r2-s1-fluvial-amazonas' && row.traffic_status === 'NAO_CONFIRMADO'));
   assert.ok(gaps.every((row) => row.fallback));
@@ -136,7 +136,7 @@ test('baseline federal PBTC cobre todo trecho rodoviário sem portaria específi
   const input = buildDecisionInput({ query, fixtureFiles });
   const restricao = input.facts.filter((fact) => fact.dimension === 'restricao' && Number.isFinite(fact.pbtc_kg));
   const baselineSegments = new Set(restricao.filter((fact) => fact.baseline === true).map((fact) => fact.segment_id));
-  for (const expected of ['r1-s3-rondonia-br364', 'r1-s4-mato-grosso-br364', 'r1-s5-goias-br364', 'r1-s6-minas-br365-br050', 'r1-s7-sao-paulo-sp330', 'r2-s2-para-br316-br010', 'r2-s3-maranhao-br010', 'r2-s4-tocantins-br153', 'r2-s5-goias-br153', 'r2-s6-minas-br153-br050', 'r2-s7-sao-paulo-sp330']) {
+  for (const expected of ['r1-s3-portovelho-cuiaba-br364', 'r1-s4-cuiaba-alto-taquari', 'r1-s5-ms306-br158', 'r1-s6-sp320-sp348', 'r1-s6-sp320-sp348', 'r2-s2-santarem-cuiaba-br163', 'r2-s3-cuiaba-alto-taquari', 'r2-s4-ms306-br158', 'r2-s5-sp320-sp348', 'r2-s5-sp320-sp348', 'r2-s5-sp320-sp348']) {
     assert.ok(baselineSegments.has(expected), `baseline ausente em ${expected}`);
   }
   assert.equal(baselineSegments.has('r1-s2-floresta-br319'), false, 'BR-319 tem portaria específica, não baseline');

@@ -79,7 +79,7 @@ test('ingestion: dimensão obrigatória sem score objetivo vira NAO_AVALIAVEL', 
   }
 
   const route1 = snapshot.routes.find((route) => route.route_id === 'rota-1-br-319');
-  const roadSegment = route1.segments.find((segment) => segment.segment_id === 'r1-s3-rondonia-br364');
+  const roadSegment = route1.segments.find((segment) => segment.segment_id === 'r1-s3-portovelho-cuiaba-br364');
   assert.equal(roadSegment.dimensions.nivel.status, 'NAO_APLICAVEL');
   assert.ok(route1.missing_data.length > 0);
   assert.ok(snapshot.missing_data.some((missing) => missing.dimension === 'trafego'));

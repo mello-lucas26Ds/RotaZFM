@@ -89,7 +89,7 @@ test('C01 domain: consulta válida retorna duas rotas VIAVEL com IAV numérico',
     assert.equal(route.status, 'VIAVEL');
     assert.equal(route.iav, 90);
     assert.ok(route.worst_segment_id);
-    assert.equal(route.segments.length, 7);
+    assert.equal(route.segments.length, catalog.routes.find((item) => item.id === route.route_id).segments.length);
   }
 });
 
@@ -561,7 +561,7 @@ test('domain: evidência preserva effective_from e effective_until', () => {
 test('domain: limiares exatos de IAV não caem por erro de ponto flutuante', () => {
   const routeId = 'rota-1-br-319';
   const exact70Segment = 'r1-s2-floresta-br319';
-  const exact50Segment = 'r1-s3-rondonia-br364';
+  const exact50Segment = 'r1-s3-portovelho-cuiaba-br364';
   const scores70 = [0, 70, 70, 70, 70];
   const scores50 = [0, 50, 50, 50, 50];
   const facts = allFacts({
@@ -628,7 +628,7 @@ test('domain: bloqueador aceita timestamp ISO com espaço', () => {
 test('domain: score abaixo do limiar não sobe por arredondamento', () => {
   const routeId = 'rota-1-br-319';
   const below70Segment = 'r1-s2-floresta-br319';
-  const below50Segment = 'r1-s3-rondonia-br364';
+  const below50Segment = 'r1-s3-portovelho-cuiaba-br364';
   const scores70 = [70.0000000076, 69.9999999231, 70.0000000522, 70.0000000394, 70.0000000059];
   const scores50 = [50.0000000261, 49.9999999391, 50.0000000067, 50.0000000589, 49.9999999717];
 
@@ -670,7 +670,7 @@ test('domain: score abaixo do limiar não sobe por arredondamento', () => {
 test('domain: IAV publicado não contradiz status em limiar', () => {
   const routeId = 'rota-1-br-319';
   const below70Segment = 'r1-s2-floresta-br319';
-  const below50Segment = 'r1-s3-rondonia-br364';
+  const below50Segment = 'r1-s3-portovelho-cuiaba-br364';
   const scores70 = [70, 70, 70, 70, 69.999999999999];
   const scores50 = [50, 50, 50, 50, 49.999999999999];
 
@@ -711,7 +711,7 @@ test('domain: IAV publicado não contradiz status em limiar', () => {
 
 test('domain: fato confirmado sem score não sustenta dimensão', () => {
   const routeId = 'rota-1-br-319';
-  const segmentId = 'r1-s3-rondonia-br364';
+  const segmentId = 'r1-s3-portovelho-cuiaba-br364';
   const facts = allFacts();
   const fact = facts.find(
     (item) =>

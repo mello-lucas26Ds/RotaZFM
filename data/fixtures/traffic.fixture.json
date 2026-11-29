@@ -80,9 +80,9 @@
       "source_url": "https://servicos.dnit.gov.br/dadosabertos/dataset/contagem-de-trafego"
     },
     {
-      "segment_id": "r1-s3-rondonia-br364",
+      "segment_id": "r1-s3-portovelho-cuiaba-br364",
       "route_id": "rota-1-br-319",
-      "road": "BR-364",
+      "road": "BR-364/BR-163",
       "critical": false,
       "traffic_status": "NAO_CONFIRMADO",
       "coverage": "dataset_exists_rows_not_extracted",
@@ -94,9 +94,9 @@
       "source_url": "https://servicos.dnit.gov.br/dadosabertos/dataset/contagem-de-trafego"
     },
     {
-      "segment_id": "r1-s4-mato-grosso-br364",
+      "segment_id": "r1-s4-cuiaba-alto-taquari",
       "route_id": "rota-1-br-319",
-      "road": "BR-364",
+      "road": "BR-364/BR-163",
       "critical": false,
       "traffic_status": "NAO_CONFIRMADO",
       "coverage": "dataset_exists_rows_not_extracted",
@@ -108,9 +108,9 @@
       "source_url": "https://servicos.dnit.gov.br/dadosabertos/dataset/contagem-de-trafego"
     },
     {
-      "segment_id": "r1-s5-goias-br364",
+      "segment_id": "r1-s5-ms306-br158",
       "route_id": "rota-1-br-319",
-      "road": "BR-364",
+      "road": "BR-364/BR-163",
       "critical": false,
       "traffic_status": "NAO_CONFIRMADO",
       "coverage": "dataset_exists_rows_not_extracted",
@@ -122,9 +122,9 @@
       "source_url": "https://servicos.dnit.gov.br/dadosabertos/dataset/contagem-de-trafego"
     },
     {
-      "segment_id": "r1-s6-minas-br365-br050",
+      "segment_id": "r1-s6-sp320-sp348",
       "route_id": "rota-1-br-319",
-      "road": "BR-365/BR-050",
+      "road": "MS-306/BR-158",
       "critical": false,
       "traffic_status": "NAO_CONFIRMADO",
       "coverage": "dataset_exists_rows_not_extracted",
@@ -136,9 +136,9 @@
       "source_url": "https://servicos.dnit.gov.br/dadosabertos/dataset/contagem-de-trafego"
     },
     {
-      "segment_id": "r1-s7-sao-paulo-sp330",
+      "segment_id": "r1-s6-sp320-sp348",
       "route_id": "rota-1-br-319",
-      "road": "SP-330",
+      "road": "SP-320/SP-310/SP-348",
       "critical": false,
       "traffic_status": "NÃO_ENCONTRADO",
       "coverage": "state_road_outside_dnit_pnct_scope",
@@ -164,9 +164,9 @@
       "source_url": "https://servicos.dnit.gov.br/dadosabertos/dataset/contagem-de-trafego"
     },
     {
-      "segment_id": "r2-s2-para-br316-br010",
+      "segment_id": "r2-s2-santarem-cuiaba-br163",
       "route_id": "rota-2-fluvial-brasilia",
-      "road": "BR-316/BR-010",
+      "road": "BR-163",
       "critical": false,
       "traffic_status": "NAO_CONFIRMADO",
       "coverage": "dataset_exists_rows_not_extracted",
@@ -178,9 +178,9 @@
       "source_url": "https://servicos.dnit.gov.br/dadosabertos/dataset/contagem-de-trafego"
     },
     {
-      "segment_id": "r2-s3-maranhao-br010",
+      "segment_id": "r2-s3-cuiaba-alto-taquari",
       "route_id": "rota-2-fluvial-brasilia",
-      "road": "BR-010",
+      "road": "BR-163",
       "critical": false,
       "traffic_status": "NAO_CONFIRMADO",
       "coverage": "dataset_exists_rows_not_extracted",
@@ -192,9 +192,9 @@
       "source_url": "https://servicos.dnit.gov.br/dadosabertos/dataset/contagem-de-trafego"
     },
     {
-      "segment_id": "r2-s4-tocantins-br153",
+      "segment_id": "r2-s4-ms306-br158",
       "route_id": "rota-2-fluvial-brasilia",
-      "road": "BR-153",
+      "road": "BR-163",
       "critical": false,
       "traffic_status": "NAO_CONFIRMADO",
       "coverage": "dataset_exists_rows_not_extracted",
@@ -206,9 +206,9 @@
       "source_url": "https://servicos.dnit.gov.br/dadosabertos/dataset/contagem-de-trafego"
     },
     {
-      "segment_id": "r2-s5-goias-br153",
+      "segment_id": "r2-s5-sp320-sp348",
       "route_id": "rota-2-fluvial-brasilia",
-      "road": "BR-153",
+      "road": "BR-163",
       "critical": false,
       "traffic_status": "NAO_CONFIRMADO",
       "coverage": "dataset_exists_rows_not_extracted",
@@ -220,9 +220,9 @@
       "source_url": "https://servicos.dnit.gov.br/dadosabertos/dataset/contagem-de-trafego"
     },
     {
-      "segment_id": "r2-s6-minas-br153-br050",
+      "segment_id": "r2-s5-sp320-sp348",
       "route_id": "rota-2-fluvial-brasilia",
-      "road": "BR-153/BR-050",
+      "road": "MS-306/BR-158",
       "critical": false,
       "traffic_status": "NAO_CONFIRMADO",
       "coverage": "dataset_exists_rows_not_extracted",
@@ -234,9 +234,9 @@
       "source_url": "https://servicos.dnit.gov.br/dadosabertos/dataset/contagem-de-trafego"
     },
     {
-      "segment_id": "r2-s7-sao-paulo-sp330",
+      "segment_id": "r2-s5-sp320-sp348",
       "route_id": "rota-2-fluvial-brasilia",
-      "road": "SP-330",
+      "road": "SP-320/SP-310/SP-348",
       "critical": false,
       "traffic_status": "NÃO_ENCONTRADO",
       "coverage": "state_road_outside_dnit_pnct_scope",

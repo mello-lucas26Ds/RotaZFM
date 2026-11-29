@@ -33,7 +33,7 @@ export default function KpiCards({ snapshot, fontes }: { snapshot: DecisionSnaps
   const cards = [
     {
       icon: <Ship aria-hidden className="h-4 w-4" />,
-      label: 'IAV Manaus–Belém',
+      label: 'IAV Manaus–Santarém',
       value: formatScore(fluvial?.iav),
       detail: fluvial ? `${routeShortName(fluvial)} · ${fluvial.status}` : 'aguardando consulta',
       alert: fluvial?.status === 'NAO_VIAVEL',

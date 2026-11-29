@@ -179,18 +179,16 @@ def collect_ana() -> None:
 INMET_GEOCODES = {
     1302603: ('Manaus', 'AM', 'rota-1-br-319', 'r1-s1-balsa-inicial'),
     1301704: ('Humaitá', 'AM', 'rota-1-br-319', 'r1-s2-floresta-br319'),
-    1100205: ('Porto Velho', 'RO', 'rota-1-br-319', 'r1-s3-rondonia-br364'),
-    5107602: ('Rondonópolis', 'MT', 'rota-1-br-319', 'r1-s4-mato-grosso-br364'),
-    5218805: ('Rio Verde', 'GO', 'rota-1-br-319', 'r1-s5-goias-br364'),
-    3170206: ('Uberlândia', 'MG', 'rota-1-br-319', 'r1-s6-minas-br365-br050'),
-    3543402: ('Ribeirão Preto', 'SP', 'rota-1-br-319', 'r1-s7-sao-paulo-sp330'),
-    3509502: ('Campinas', 'SP', 'rota-1-br-319', 'r1-s7-sao-paulo-sp330'),
+    1100205: ('Porto Velho', 'RO', 'rota-1-br-319', 'r1-s3-portovelho-cuiaba-br364'),
+    5103403: ('Cuiabá', 'MT', 'rota-1-br-319', 'r1-s3-portovelho-cuiaba-br364'),
+    5107602: ('Rondonópolis', 'MT', 'rota-1-br-319', 'r1-s4-cuiaba-alto-taquari'),
+    5002951: ('Chapadão do Sul', 'MS', 'rota-1-br-319', 'r1-s5-ms306-br158'),
+    3549805: ('São José do Rio Preto', 'SP', 'rota-1-br-319', 'r1-s6-sp320-sp348'),
+    3509502: ('Campinas', 'SP', 'rota-1-br-319', 'r1-s6-sp320-sp348'),
     1301902: ('Itacoatiara', 'AM', 'rota-2-fluvial-brasilia', 'r2-s1-fluvial-amazonas'),
-    1501402: ('Belém', 'PA', 'rota-2-fluvial-brasilia', 'r2-s2-para-br316-br010'),
-    2105302: ('Imperatriz', 'MA', 'rota-2-fluvial-brasilia', 'r2-s3-maranhao-br010'),
-    1702109: ('Araguaína', 'TO', 'rota-2-fluvial-brasilia', 'r2-s4-tocantins-br153'),
-    5208707: ('Goiânia', 'GO', 'rota-2-fluvial-brasilia', 'r2-s5-goias-br153'),
-    3170107: ('Uberaba', 'MG', 'rota-2-fluvial-brasilia', 'r2-s6-minas-br153-br050'),
+    1506807: ('Santarém', 'PA', 'rota-2-fluvial-brasilia', 'r2-s1-fluvial-amazonas'),
+    5107909: ('Sinop', 'MT', 'rota-2-fluvial-brasilia', 'r2-s2-santarem-cuiaba-br163'),
+    1503606: ('Itaituba', 'PA', 'rota-2-fluvial-brasilia', 'r2-s2-santarem-cuiaba-br163'),
 }
 
 
