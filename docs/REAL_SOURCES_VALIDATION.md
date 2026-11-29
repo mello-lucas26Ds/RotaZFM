@@ -187,3 +187,16 @@ Validação de cada amostra: payload bruto salvo antes da normalização (RF-003
 ### Resposta gerencial
 
 **Não integralmente.** O produto já sustenta comparação operacional transparente e provisória, mas não sustenta viabilidade completa porque tráfego/qualidade/PBTC fora da BR-319 não têm cobertura fresca verificada. A recomendação é apresentada com confiança e motivo; quando o IAV está parcial, o banner deixa explícito que não é aprovação completa.
+
+
+## 12. Correções de validação visual/revisão de 29/11/2026
+
+- PBTC da BR-319 passou a ser calculado por data de embarque: 17 t em nov–mai e 23 t em jun–out, sem duplicar bloqueio no motor.
+- Coletores ANA/ARTESP passaram a persistir saída e metadados diários; cache antigo não é mais reutilizado indefinidamente.
+- SP-330 usa a mesma distância/velocidade operacional nas duas rotas.
+- O trecho crítico da BR-319 foi corrigido para o lado Careiro/Manaus–Humaitá; o mapa preserva zoom/centro ao trocar de rota e registra worker MapLibre explicitamente.
+- Radar de notícias passou a exigir vínculo geográfico/logístico explícito; no cache atual sobrou 1 item contextual relevante, e falsos positivos de Minas Gerais/incêndios foram removidos.
+- INMET não usa data futura como publicação: `published_at` fica nulo e `last_valid_at` marca a coleta como proxy de validade.
+- UI autenticada evita corrida do token em `sessionStorage`; a linha de restrição expõe o PBTC vigente.
+
+Validação local após correções: lint/test/build passaram e matriz C01–C20 passou 20/20.
