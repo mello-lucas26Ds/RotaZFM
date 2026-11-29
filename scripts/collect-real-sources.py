@@ -176,17 +176,109 @@ def collect_ana() -> None:
     meta_path.write_text(json.dumps({'collected_on': TODAY, 'boletim_date': boletim_date}, ensure_ascii=False, indent=2) + '\n')
 
 
+INMET_GEOCODES = {
+    1302603: ('Manaus', 'AM', 'rota-1-br-319', 'r1-s1-balsa-inicial'),
+    1301704: ('Humaitá', 'AM', 'rota-1-br-319', 'r1-s2-floresta-br319'),
+    1100205: ('Porto Velho', 'RO', 'rota-1-br-319', 'r1-s3-rondonia-br364'),
+    5107602: ('Rondonópolis', 'MT', 'rota-1-br-319', 'r1-s4-mato-grosso-br364'),
+    5218805: ('Rio Verde', 'GO', 'rota-1-br-319', 'r1-s5-goias-br364'),
+    3170206: ('Uberlândia', 'MG', 'rota-1-br-319', 'r1-s6-minas-br365-br050'),
+    3543402: ('Ribeirão Preto', 'SP', 'rota-1-br-319', 'r1-s7-sao-paulo-sp330'),
+    3509502: ('Campinas', 'SP', 'rota-1-br-319', 'r1-s7-sao-paulo-sp330'),
+    1301902: ('Itacoatiara', 'AM', 'rota-2-fluvial-brasilia', 'r2-s1-fluvial-amazonas'),
+    1501402: ('Belém', 'PA', 'rota-2-fluvial-brasilia', 'r2-s2-para-br316-br010'),
+    2105302: ('Imperatriz', 'MA', 'rota-2-fluvial-brasilia', 'r2-s3-maranhao-br010'),
+    1702109: ('Araguaína', 'TO', 'rota-2-fluvial-brasilia', 'r2-s4-tocantins-br153'),
+    5208707: ('Goiânia', 'GO', 'rota-2-fluvial-brasilia', 'r2-s5-goias-br153'),
+    3170107: ('Uberaba', 'MG', 'rota-2-fluvial-brasilia', 'r2-s6-minas-br153-br050'),
+}
+
+
+def strip_inmet_icons(node):
+    if isinstance(node, dict):
+        return {k: strip_inmet_icons(v) for k, v in node.items() if 'icone' not in k.lower()}
+    if isinstance(node, list):
+        return [strip_inmet_icons(item) for item in node]
+    return node
+
+
+def firecrawl_scrape_json(url: str):
+    """Scrape de endpoint JSON via Firecrawl; retorna (payload_json, metadata) ou (None, None)."""
+    key = os.environ.get('FIRECRAWL_API_KEY')
+    if not key:
+        print('[warn] FIRECRAWL_API_KEY ausente; fallback fica limitado ao cache/último válido', file=sys.stderr)
+        return None, None
+    if not allow_request('firecrawl'):
+        return None, None
+    body = json.dumps({'url': url, 'formats': ['markdown'], 'timeout': 30000}).encode()
+    req = urllib.request.Request('https://api.firecrawl.dev/v2/scrape', data=body, method='POST', headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=90) as response:
+            payload = json.loads(response.read())
+    except Exception as exc:
+        print(f'[warn] Firecrawl falhou para {url}: {exc}', file=sys.stderr)
+        return None, None
+    data = payload.get('data') or {}
+    markdown = data.get('markdown') or ''
+    text = markdown.strip()
+    if text.startswith('```'):
+        text = text.split('\n', 1)[-1]
+        if text.rstrip().endswith('```'):
+            text = text.rstrip()[:-3]
+    try:
+        parsed = json.loads(text)
+    except Exception as exc:
+        print(f'[warn] payload Firecrawl não é JSON parseável para {url}: {exc}', file=sys.stderr)
+        return None, None
+    return parsed, data.get('metadata') or {}
+
+
 def collect_inmet() -> None:
     # INMET direto ficou inalcançável na matriz; a política exige Firecrawl primeiro.
-    # Payloads já coletados por geocódigo são sempre reutilizados antes de qualquer scrape.
-    manifest = RAW / 'inmet' / 'manifest.json'
-    if cached(manifest):
-        manifest_payload = json.loads(manifest.read_text())
-        entries = manifest_payload.get('entries', []) if isinstance(manifest_payload, dict) else manifest_payload
-        if entries and all((RAW / 'inmet' / f"{entry['geocode']}.json").exists() for entry in entries):
-            print('[cache] INMET por geocódigo reutilizado')
-            return
-    print('[warn] INMET depende de FIRECRAWL_API_KEY configurada fora do repositório; sem chave, mantém cache/último válido', file=sys.stderr)
+    # Payloads do próprio dia são sempre reutilizados antes de qualquer scrape.
+    out_dir = RAW / 'inmet'
+    out_dir.mkdir(parents=True, exist_ok=True)
+    entries = []
+    collected_any = False
+    for geocode, (municipality, uf, route_id, segment_id) in sorted(INMET_GEOCODES.items()):
+        path = out_dir / f'{geocode}.json'
+        existing = None
+        if path.exists():
+            try:
+                existing = json.loads(path.read_text())
+            except Exception:
+                existing = None
+        fresh_today = bool(existing) and str(existing.get('collected_at', '')).startswith(TODAY)
+        if fresh_today:
+            entries.append({'geocode': geocode, 'municipality': municipality, 'status': 'cache', 'days': len(next(iter((existing.get('payload') or {'x': {}}).values()), {}))})
+            continue
+        url = f'https://apiprevmet3.inmet.gov.br/previsao/{geocode}'
+        parsed, metadata = firecrawl_scrape_json(url)
+        if not parsed:
+            status = 'fallback_cache' if existing else 'indisponivel'
+            entries.append({'geocode': geocode, 'municipality': municipality, 'status': status, 'days': 0})
+            print(f'[warn] INMET {geocode} sem scrape; mantendo último valor válido' if existing else f'[warn] INMET {geocode} indisponível', file=sys.stderr)
+            continue
+        days = len(next(iter(parsed.values()), {}))
+        record = {
+            'municipality': municipality,
+            'uf': uf,
+            'geocode': str(geocode),
+            'route_id': route_id,
+            'segment_id': segment_id,
+            'source_url': url,
+            'payload': strip_inmet_icons(parsed),
+            'metadata': metadata,
+            'collected_at': datetime.now(TZ).isoformat(),
+        }
+        path.write_text(json.dumps(record, ensure_ascii=False) + '\n')
+        entries.append({'geocode': geocode, 'municipality': municipality, 'status': 'ok', 'days': days})
+        collected_any = True
+        print(f'[ok] INMET {municipality} ({geocode}) coletado via Firecrawl')
+    if collected_any or not (out_dir / 'manifest.json').exists():
+        (out_dir / 'manifest.json').write_text(json.dumps(entries, ensure_ascii=False, indent=2) + '\n')
+    if not collected_any and entries and all(e['status'] == 'cache' for e in entries):
+        print('[cache] INMET por geocódigo reutilizado')
 
 
 def collect_rss() -> None:

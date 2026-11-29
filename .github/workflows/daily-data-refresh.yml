@@ -1,0 +1,47 @@
+name: Atualização diária de dados reais
+
+on:
+  schedule:
+    # 07:00 America/Manaus (UTC-4, sem horário de verão)
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rotazfm-data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependência do extrator ANA
+        run: pip install pymupdf
+
+      - name: Coletar fontes reais e regenerar fixtures
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+        run: |
+          python3 scripts/collect-real-sources.py
+          python3 scripts/build-real-fixtures.py
+
+      - name: Commitar e publicar se houve mudança
+        run: |
+          git config user.name "rotazfm-data-bot"
+          git config user.email "rotazfm-data-bot@users.noreply.github.com"
+          git add data/raw_payloads data/fixtures/real
+          if git diff --cached --quiet; then
+            echo "sem mudanças nos dados; nada a commitar"
+          else
+            git commit -m "chore(data): refresh diário de dados reais"
+            git push
+          fi
