@@ -89,6 +89,7 @@ export default function CorredorGeoMap({ snapshot, selectedRouteId }: { snapshot
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
     try {
+      maplibregl.setWorkerUrl('/maplibre-gl-worker.js');
       const map = new maplibregl.Map({
         container: containerRef.current,
         style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',

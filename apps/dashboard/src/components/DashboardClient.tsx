@@ -34,6 +34,7 @@ export default function DashboardClient() {
   const [tokenDraft, setTokenDraft] = useState('');
   const [authRequired, setAuthRequired] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [storageReady, setStorageReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [shippingDate, setShippingDate] = useState(() => manausDate(1));
   const [weight, setWeight] = useState('10000');
@@ -103,11 +104,12 @@ export default function DashboardClient() {
   useEffect(() => {
     const stored = window.sessionStorage.getItem('rotazfm.dashboard.token');
     if (stored) setToken(stored);
+    setStorageReady(true);
   }, []);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (storageReady) void load();
+  }, [load, storageReady]);
 
   useEffect(() => {
     const winner = snapshot?.routes?.[0];

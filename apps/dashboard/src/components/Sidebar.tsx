@@ -19,12 +19,21 @@ export default function Sidebar({ fontes, live, partial }: { fontes: SourceStatu
 
   useEffect(() => {
     const sections = NAV.map((item) => document.getElementById(item.href.slice(1))).filter((section): section is HTMLElement => Boolean(section));
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible?.target.id) setActiveId(visible.target.id);
-    }, { rootMargin: '-25% 0px -60% 0px', threshold: [0.05, 0.2, 0.6] });
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const updateActive = () => {
+      const threshold = window.innerHeight * 0.35;
+      const current = sections
+        .map((section) => ({ id: section.id, top: section.getBoundingClientRect().top }))
+        .filter((section) => section.top <= threshold)
+        .sort((a, b) => b.top - a.top)[0];
+      setActiveId(current?.id ?? 'command-center');
+    };
+    updateActive();
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive);
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('resize', updateActive);
+    };
   }, []);
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 border-r border-cyan-300/10 bg-[#08101c]/95 px-4 py-5 backdrop-blur lg:flex lg:flex-col">

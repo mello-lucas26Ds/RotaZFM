@@ -68,7 +68,7 @@ export default function RouteTradeoff({ snapshot, selectedRouteId, onSelectRoute
                       <span className="font-semibold text-slate-200">{DIMENSION_LABELS[dimension.key]}</span>
                       <span className="metadata">{(dimension.weight * 100).toFixed(0)}%</span>
                       <span className={`number font-bold ${numericColor(dimension.score)}`}>{formatScore(dimension.score)}</span>
-                      <span className="truncate text-slate-500" title={dimension.source}>{dimension.source ?? dimension.reason ?? 'sem fonte'} · {dimension.freshness_hours != null ? `${dimension.freshness_hours.toFixed(1)}h` : 'sem frescor'}{stale ? ' · stale' : ''}</span>
+                      <span className="truncate text-slate-500" title={dimension.source}>{dimension.source ?? dimension.reason ?? 'sem fonte'} · {dimension.freshness_hours != null ? `${dimension.freshness_hours.toFixed(1)}h` : 'sem frescor'}{dimension.key === 'restricao' && dimension.pbtc_kg ? ` · PBTC ${(dimension.pbtc_kg / 1000).toLocaleString('pt-BR')} t` : ''}{stale ? ' · stale' : ''}</span>
                     </div>
                   );
                 })}
