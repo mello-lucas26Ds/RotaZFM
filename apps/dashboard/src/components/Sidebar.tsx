@@ -28,9 +28,18 @@ export default function Sidebar({ fontes, live, partial }: { fontes: SourceStatu
       setActiveId(current?.id ?? 'command-center');
     };
     updateActive();
+    const updateFromHash = () => {
+      const id = window.location.hash.slice(1);
+      if (sections.some((section) => section.id === id)) setActiveId(id);
+    };
+    updateFromHash();
+    const timers = [window.setTimeout(updateActive, 150), window.setTimeout(updateActive, 700)];
+    window.addEventListener('hashchange', updateFromHash);
     window.addEventListener('scroll', updateActive, { passive: true });
     window.addEventListener('resize', updateActive);
     return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      window.removeEventListener('hashchange', updateFromHash);
       window.removeEventListener('scroll', updateActive);
       window.removeEventListener('resize', updateActive);
     };
