@@ -678,8 +678,11 @@ function assessSegment({ route, segment, factsBySegment, explicitBlockers, loadP
     }
   }
 
+  const segmentBlockerKey = segmentKey(route.id, segment.id);
+  const hasExplicitPbtcBlocker = (explicitBlockers.get(segmentBlockerKey) ?? []).some((blocker) => blocker.type === 'PBTC');
   const restriction = dimensions.restricao;
   if (
+    !hasExplicitPbtcBlocker &&
     restriction.score !== null &&
     isPositiveFinite(restriction.pbtc_kg) &&
     loadProfile.peso_bruto_total_kg > restriction.pbtc_kg
@@ -699,7 +702,6 @@ function assessSegment({ route, segment, factsBySegment, explicitBlockers, loadP
     });
   }
 
-  const segmentBlockerKey = segmentKey(route.id, segment.id);
   for (const blocker of explicitBlockers.get(segmentBlockerKey) ?? []) {
     blockers.push({ ...blocker, confirmed: true });
     evidences.push(evidenceFromBlocker(blocker));

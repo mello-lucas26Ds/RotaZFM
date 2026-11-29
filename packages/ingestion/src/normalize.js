@@ -1,3 +1,4 @@
+import { seasonalPbtcKg } from './restrictions.js';
 const DIMENSION_BY_FIXTURE = Object.freeze({
   rain: 'chuva',
   river_level: 'nivel',
@@ -239,7 +240,7 @@ function extractScore(record) {
   return null;
 }
 
-function factFromCandidate(candidate, segmentIndex) {
+function factFromCandidate(candidate, segmentIndex, query) {
   if (!candidate.routeId || !candidate.segmentId) return null;
   if (!IAV_DIMENSIONS.has(candidate.dimension)) return null;
 
@@ -265,7 +266,12 @@ function factFromCandidate(candidate, segmentIndex) {
 
   const score = extractScore(record);
   if (score !== null) fact.score = score;
-  if (Number.isFinite(record.pbtc_kg) && record.pbtc_kg > 0) fact.pbtc_kg = record.pbtc_kg;
+  const dynamicPbtcKg = candidate.dimension === 'restricao' ? seasonalPbtcKg(record, query?.data_embarque) : null;
+  if (Number.isFinite(dynamicPbtcKg) && dynamicPbtcKg > 0) {
+    fact.pbtc_kg = dynamicPbtcKg;
+  } else if (Number.isFinite(record.pbtc_kg) && record.pbtc_kg > 0) {
+    fact.pbtc_kg = record.pbtc_kg;
+  }
   if (candidate.value && Object.keys(candidate.value).length > 0) fact.value = candidate.value;
 
   copyPresent(fact, record, EVIDENCE_FIELDS);
@@ -280,14 +286,14 @@ function factFromCandidate(candidate, segmentIndex) {
   return fact;
 }
 
-export function normalizeDimensionFixtures(fixtureFiles, segmentIndex) {
+export function normalizeDimensionFixtures(fixtureFiles, segmentIndex, query) {
   const evidences = [];
   const facts = [];
 
   for (const fixtureFile of fixtureFiles) {
     for (const candidate of candidatesFromFixture(fixtureFile, segmentIndex)) {
       evidences.push(baseEvidence(candidate));
-      const fact = factFromCandidate(candidate, segmentIndex);
+      const fact = factFromCandidate(candidate, segmentIndex, query);
       if (fact) facts.push(fact);
     }
   }

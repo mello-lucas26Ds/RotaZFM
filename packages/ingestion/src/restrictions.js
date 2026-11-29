@@ -55,6 +55,16 @@ function copyIfPresent(target, source, fields) {
   return target;
 }
 
+export function seasonalPbtcKg(record, shippingDate) {
+  if (!isPlainObject(record?.rules)) return null;
+  if (!restrictionActiveOn(record, shippingDate)) return null;
+  const month = monthOf(shippingDate);
+  if (month === null) return null;
+  const limits = applicableLimitsTonnes(record.rules, month);
+  if (limits.length === 0) return null;
+  return Math.round(Math.min(...limits) * 1000);
+}
+
 export function buildPbtcBlockers({ payload, query, segmentIndex }) {
   if (!isPlainObject(payload) || payload.dimension !== 'weight_restriction') return [];
   if (!isPlainObject(query?.carga) || !Number.isInteger(query.carga.peso_bruto_total_kg)) return [];

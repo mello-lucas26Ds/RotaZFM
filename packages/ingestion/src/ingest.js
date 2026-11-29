@@ -77,7 +77,7 @@ export function buildDecisionInput({
 
     if (payload.fixture_kind !== 'dimension_evidence') continue;
 
-    const normalized = normalizeDimensionFixtures([fixtureFile], segmentIndex);
+    const normalized = normalizeDimensionFixtures([fixtureFile], segmentIndex, query);
     evidences.push(...normalized.evidences);
     facts.push(...normalized.facts);
 

@@ -2,7 +2,7 @@
   "fixture_version": "2026-11-29",
   "fixture_kind": "dimension_evidence",
   "dimension": "weight_restriction",
-  "created_at": "2026-11-29T12:27:51-04:00",
+  "created_at": "2026-11-29T12:37:34-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "PARCIAL",
@@ -73,8 +73,7 @@
       "source_url": "https://www.gov.br/dnit/pt-br/central-de-conteudos/atos-normativos/tipo/portarias/portaria-no-5-455-2022",
       "fallback_chain": "DNIT/DOU direto → Firecrawl/DOU search → último valor válido datado → NAO_AVALIAVEL",
       "score": 40,
-      "score_method": "severidade_regulatoria_conservadora_v1",
-      "pbtc_kg": 17000
+      "score_method": "severidade_regulatoria_conservadora_v1"
     },
     {
       "id": "w-restr-br319-am-portaria-13-2025",

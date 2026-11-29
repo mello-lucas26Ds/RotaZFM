@@ -71,7 +71,9 @@ test('fallback documental BR-319: qualidade e PBTC usam fontes oficiais datadas'
   assert.match(unpaved.source_url, /gov\.br\/dnit/);
   const pbtc = weight.restrictions.find((row) => row.id === 'w-restr-br319-am-portaria-5455-2022');
   assert.equal(pbtc.score, 40);
-  assert.equal(pbtc.pbtc_kg, 17000);
+  assert.equal(pbtc.pbtc_kg, undefined);
+  assert.equal(pbtc.rules.pbtc_max_t_nov_may, 17);
+  assert.equal(pbtc.rules.pbtc_max_t_jun_oct, 23);
   assert.match(pbtc.source_url, /gov\.br\/dnit/);
 });
 
@@ -96,4 +98,35 @@ test('ingestão real: fixtures reais substituem demo e permanecem determinístic
   assert.ok(first.facts.some((fact) => fact.dimension === 'qualidade' && Number.isFinite(fact.score)));
   assert.equal(first.rawPayloads.every((payload) => !String(payload.source).includes('ana_boletim_river_level')), true);
   assert.equal(first.evidences.every((evidence) => evidence.method !== 'synthetic_demo'), true);
+});
+
+
+test('coletor PBTC: fato usa limite sazonal da data da carga', () => {
+  const fixtureFiles = loadFixtureFiles(REAL_DIR);
+  const make = (data_embarque) => ({
+    origem: 'MANAUS',
+    destino: 'SAO_PAULO',
+    data_embarque,
+    carga: { tipo: 'SECA', peso_bruto_total_kg: 20000, quantidade_caminhoes: 1 },
+  });
+  const winter = buildDecisionInput({ query: make('2026-11-30'), fixtureFiles });
+  const summer = buildDecisionInput({ query: make('2026-07-15'), fixtureFiles });
+  const pick = (input) => input.facts.find((fact) => fact.evidence_id === 'w-restr-br319-am-portaria-5455-2022');
+  assert.equal(pick(winter).pbtc_kg, 17000);
+  assert.equal(pick(summer).pbtc_kg, 23000);
+  assert.equal(winter.blockers.length, 1);
+  assert.equal(summer.blockers.length, 0);
+});
+
+test('notícias reais exigem relação geográfica/logística com o corredor', async () => {
+  const payload = await fixture('related_news.fixture.json');
+  assert.ok(payload.items.length >= 1);
+  assert.equal(payload.items.some((item) => item.title.includes('Matias Barbosa')), false);
+  assert.equal(payload.items.some((item) => item.title.includes('Mosqueiro')), false);
+});
+
+test('INMET não usa data futura da previsão como publicação', async () => {
+  const payload = await fixture('rain.fixture.json');
+  assert.ok(payload.observations.every((row) => row.published_at === null));
+  assert.ok(payload.observations.every((row) => row.last_valid_at));
 });
