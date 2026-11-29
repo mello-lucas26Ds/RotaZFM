@@ -1,0 +1,24 @@
+{
+  "schema": "rotazfm-rate-limit-v1",
+  "limits": {
+    "per_minute": 10,
+    "per_day": 20
+  },
+  "sources": {
+    "g1_rss": {
+      "date": "2026-11-29",
+      "count": 1,
+      "mode": "direct",
+      "updated_at": "2026-11-29T12:17:19-04:00"
+    },
+    "ana": {
+      "date": "2026-11-29",
+      "count": 2,
+      "timestamps": [
+        1795969453.67572,
+        1795969489.4212277
+      ],
+      "updated_at": "2026-11-29T12:24:49.421232-04:00"
+    }
+  }
+}

@@ -11,6 +11,13 @@ export interface DimensionAssessment {
   reason?: string;
   source?: string;
   freshness_hours?: number;
+  source_url?: string;
+  confirmation_status?: string;
+  evidence_id?: string;
+  last_valid_at?: string;
+  effective_from?: string;
+  effective_until?: string | null;
+  pbtc_kg?: number;
 }
 
 export interface Evidence {
@@ -36,6 +43,10 @@ export interface SegmentAssessment {
   road: string | null;
   mode: string;
   critical: boolean;
+  approx_distance_km?: number | null;
+  base_speed_kmh?: number | null;
+  handling_hours?: number;
+  eta_note?: string | null;
   status: RouteStatus;
   iav: number | null;
   dimensions: Partial<Record<DimensionKey, DimensionAssessment>>;

@@ -299,6 +299,7 @@ export function createApiServer(options = {}) {
     windowMs: options.rateLimit?.windowMs ?? DEFAULT_RATE_WINDOW_MS,
   });
   const viability = options.consultarViabilidade ?? consultarViabilidade;
+  const referenceDate = options.referenceDate;
   const nowProvider = typeof options.now === 'function' ? options.now : () => options.now ?? Date.now();
 
   async function handle(request, response) {
@@ -333,7 +334,7 @@ export function createApiServer(options = {}) {
     try {
       if (request.method === 'POST' && path === '/v1/viabilidade') {
         const body = await readJsonBody(request);
-        const query = assertIavQuery(body);
+        const query = assertIavQuery(body, { referenceDate });
         sendJson(response, 200, viability(query));
         return;
       }

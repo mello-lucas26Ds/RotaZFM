@@ -272,6 +272,7 @@ async function main() {
       const server = createApiServer({
         apiKeys: [API_KEY],
         rateLimit: { limit: 60, windowMs: 60_000 },
+        referenceDate: REFERENCE_DATE,
         consultarViabilidade: (query) => snapshotFor(query, fixtureDir),
       });
       const running = await listen(server);

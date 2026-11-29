@@ -207,3 +207,42 @@ Data de abertura: 09/11/2026
 - Validar Firecrawl/Alexandria com fixture e registrar custo/limite de créditos.
 - Definir caso retrospectivo e "resultado ruim" antes de analisar dados.
 - Obter chaves reais de `.env` somente quando a Etapa 2/5 chegar; nunca commitar valores.
+
+## DEC-025 — Conversões determinísticas da etapa de dados reais
+
+- Data: 29/11/2026
+- Decisão: adotar três conversões determinísticas e auditáveis, sempre documentadas no payload: (1) nível do rio = `100 × nível_observado/navigation_threshold_m`, usando o limite do boletim ANA como referência operacional e conservando o pior ponto por segmento; (2) chuva INMET = tabela fixa sobre o campo textual `resumo`, porque o endpoint não publica `precipitation_mm`; (3) qualidade BR-319 não pavimentada = score conservador 20, explicitamente não sendo leitura ICM.
+- Motivo: permitir que dados reais entrem no motor sem LLM e sem valor inventado; toda conversão fica marcada por `score_method` e pode ser substituída por fonte primária melhor.
+- Alternativas descartadas: deixar todas as dimensões sem score por falta de normalização; usar LLM para interpretar previsão; tratar volume de contagem ARTESP como congestionamento.
+- Responsável: dados/backend.
+
+## DEC-026 — Tráfego ARTESP não vira score sem baseline/capacidade
+
+- Data: 29/11/2026
+- Decisão: usar CSV ARTESP como evidência real de volume para SP-330, mas não calcular score de tráfego porque somar pontos de contagem double-counta veículos e não existe baseline/capacidade oficial verificada para converter volume em congestionamento.
+- Motivo: evitar falso rigor e score inventado.
+- Alternativas descartadas: somar todos os pontos como VMD; inferir congestionamento por volume total sem capacidade.
+- Responsável: dados/backend.
+
+## DEC-027 — PBTC BR-319 conservador
+
+- Data: 29/11/2026
+- Decisão: manter a regra conservadora da Portaria 5.455/2022 combinada à 13/2025: menor limite sazonal vigente no trecho, com 17 t como piso conservador em nov–mai e proibição noturna 18h–06h no km 250,7–679,3. Busca Firecrawl/DOU em 29/11/2026 não localizou revogação posterior da 5.455/2022; isso não é prova absoluta de inexistência.
+- Motivo: reduzir risco regulatório; as portarias são complementares e não contraditórias.
+- Alternativas descartadas: usar 45 t como liberação geral; tratar conflito documental como falta total de regra.
+- Responsável: dados/produto.
+
+## DEC-028 — ETA operacional estimada não é medição
+
+- Data: 29/11/2026
+- Decisão: mostrar ETA somente como estimativa operacional (`distância aproximada ÷ velocidade modal-base + manuseio`) com valores versionados em `data/routes/mvp-routes.json`; nunca apresentar como previsão de trânsito, cotação ou promessa de prazo.
+- Motivo: atender comparação de trade-off sem inventar precisão.
+- Alternativas descartadas: ocultar duração; usar ETA de API externa sem integração validada.
+- Responsável: produto/dados.
+
+## DEC-029 — Resposta sobre sustentação do trade-off gerencial
+
+- Data: 29/11/2026
+- Decisão/avaliação: **o produto sustenta uma decisão de trade-off apenas parcialmente; não sustenta decisão de viabilidade completa de forma integral.** O dashboard recomenda deterministicamente a melhor rota disponível por bloqueios, cobertura de evidências e IAV quando existir, mas continua honestamente `NAO_AVALIAVEL` quando faltam dimensões obrigatórias.
+- Gaps materiais: tráfego federal/hidroviário fresco; ICM/DNIT por km indisponível na sessão; qualidade SP-330; PBTC das demais rodovias; fallback Firecrawl em produção depende de `FIRECRAWL_API_KEY` configurada na Vercel; contador/rate limit persistente serverless ainda não tem banco/edge storage.
+- Responsável: produto/backend.

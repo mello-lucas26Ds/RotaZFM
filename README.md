@@ -66,4 +66,4 @@ fontes públicas/fixtures → raw_payloads → evidences/facts/news → IAV por 
 - Implementado: contratos, domínio determinístico, ingestão por fixtures, API, MCP, dashboard e scripts de validação.
 - Perfil de carga: `SECA` ou `CONTEINERIZADA`, com `peso_bruto_total_kg`.
 - Deploy: Vercel somente na etapa final.
-- Fase atual: Etapa 6 — hardening. `npm run load:local` passou 10/10; `npm run scenarios:run` está em 7/20 com gaps documentados em `docs/VALIDATION.md`.
+- Fase atual: Etapa 6 — hardening. `npm run load:local` passou 10/10; `npm run scenarios:run` passou 20/20; dados reais cacheados e limitações estão documentados em `docs/REAL_SOURCES_VALIDATION.md`.

@@ -1,3 +1,6 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
 import { Activity, Flame, Gauge, Map, Newspaper, RadioTower, Route, ShieldCheck } from 'lucide-react';
 import type { SourceStatus } from '@/lib/types';
 import { sourceSummary } from '@/lib/dashboard-utils';
@@ -12,6 +15,37 @@ const NAV = [
 
 export default function Sidebar({ fontes, live, partial }: { fontes: SourceStatus[]; live: boolean; partial: boolean }) {
   const sources = sourceSummary(fontes);
+  const [activeId, setActiveId] = useState('command-center');
+  const clickLockUntilRef = useRef(0);
+
+  useEffect(() => {
+    const sections = NAV.map((item) => document.getElementById(item.href.slice(1))).filter((section): section is HTMLElement => Boolean(section));
+    const updateActive = () => {
+      if (Date.now() < clickLockUntilRef.current) return;
+      const threshold = window.innerHeight * 0.35;
+      const current = sections
+        .map((section) => ({ id: section.id, top: section.getBoundingClientRect().top }))
+        .filter((section) => section.top <= threshold)
+        .sort((a, b) => b.top - a.top)[0];
+      setActiveId(current?.id ?? 'command-center');
+    };
+    updateActive();
+    const updateFromHash = () => {
+      const id = window.location.hash.slice(1);
+      if (sections.some((section) => section.id === id)) setActiveId(id);
+    };
+    updateFromHash();
+    const timers = [window.setTimeout(updateActive, 150), window.setTimeout(updateActive, 700)];
+    window.addEventListener('hashchange', updateFromHash);
+    window.addEventListener('scroll', updateActive, { passive: true });
+    window.addEventListener('resize', updateActive);
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+      window.removeEventListener('hashchange', updateFromHash);
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('resize', updateActive);
+    };
+  }, []);
   return (
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 border-r border-cyan-300/10 bg-[#08101c]/95 px-4 py-5 backdrop-blur lg:flex lg:flex-col">
       <div className="flex items-center gap-3 px-1">
@@ -27,18 +61,23 @@ export default function Sidebar({ fontes, live, partial }: { fontes: SourceStatu
       <nav className="mt-8 space-y-1" aria-label="Navegação principal">
         {NAV.map((item) => {
           const Icon = item.icon;
+          const active = activeId === item.href.slice(1);
           return (
             <a
               key={item.label}
               href={item.href}
-              aria-current={item.active ? 'page' : undefined}
+              onClick={() => {
+                clickLockUntilRef.current = Date.now() + 1400;
+                setActiveId(item.href.slice(1));
+              }}
+              aria-current={active ? 'page' : undefined}
               className={`group flex items-center gap-3 rounded-xl border-l-2 px-3 py-2.5 text-sm transition ${
-                item.active
+                active
                   ? 'border-cyan-400 bg-gradient-to-r from-cyan-400/15 to-transparent text-cyan-100'
                   : 'border-transparent text-slate-400 hover:bg-white/[0.035] hover:text-slate-100'
               }`}
             >
-              <Icon aria-hidden className={`h-4 w-4 ${item.active ? 'text-cyan-300' : 'text-slate-500 group-hover:text-cyan-200'}`} />
+              <Icon aria-hidden className={`h-4 w-4 ${active ? 'text-cyan-300' : 'text-slate-500 group-hover:text-cyan-200'}`} />
               {item.label}
             </a>
           );

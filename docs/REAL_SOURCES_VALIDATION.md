@@ -162,3 +162,41 @@ Validação de cada amostra: payload bruto salvo antes da normalização (RF-003
 - A rodada documental original não alterou `apps/`/`packages/`; a atualização de 24/11/2026 adicionou `scripts/extract-ana-boletim.py`, fixture `data/fixtures/ana_boletim_river_level.fixture.json`, fallback de probe e remoção da dependência de credencial ANA.
 - Nenhuma chamada paga, nenhuma leitura de `.env`/segredos, nenhum deploy.
 - Nenhum score, limiar ou endpoint foi inventado; itens não verificados estão marcados `BLOQUEADO` com motivo.
+
+## 11. Execução real de 29/11/2026
+
+### Coletas efetivamente realizadas
+
+- **ANA gov.br:** boletim `2026-11-27` baixado e parseado por PyMuPDF. Manaus 15,86 m vs limite 17,38 m; Itacoatiara 2,98 m vs 3,77 m; Óbidos 0,54 m vs 1,11 m; Santarém 1,30 m vs 1,11 m. Saída real em `data/raw_payloads/ana/ana-boletim-latest.json` e snapshot normalizado em `data/fixtures/real/river_level.fixture.json`.
+- **INMET:** previsões reais de 14 municípios representativos cacheadas em `data/raw_payloads/inmet/*.json`; normalização textual determinística em `data/fixtures/real/rain.fixture.json`.
+- **ARTESP:** CSV diário 2026 real compactado em `data/raw_payloads/artesp/contagem_dia_2026.csv.gz`; evidência SP-330 normalizada sem score em `data/fixtures/real/traffic.fixture.json` por falta de baseline/capacidade.
+- **RSS G1:** RSS real do dia em `data/raw_payloads/news/g1-2026-11-29.xml`; itens filtrados por palavras exatas em `data/fixtures/real/related_news.fixture.json`. G1 Amazonas específico respondeu vazio; RSS geral foi fallback documentado.
+- **Portarias/RIMA:** evidências documentais oficiais previamente verificadas foram convertidas para snapshots reais datados, com cadeia de fallback explícita. Busca Firecrawl em 29/11/2026 não localizou revogação posterior da Portaria 5.455/2022.
+
+### Cadeias de fallback adotadas
+
+| Dimensão | Primário | Fallback 1 | Fallback 2 | Estado honesto final |
+|---|---|---|---|---|
+| Nível | ANA gov.br boletim PDF | último boletim válido datado | SACE/SGB/Firecrawl quando disponível | real datado; stale se >24h |
+| Chuva | INMET API | Firecrawl scrape do endpoint | última previsão válida | real atual por cache |
+| Tráfego | DNIT PNCT / ARTESP | Firecrawl/dados abertos | último valor datado | ARTESP evidência sem score; demais `NAO_AVALIAVEL` |
+| Qualidade | DNIT ICM por km | Firecrawl | valor documental datado | BR-319 real documental; demais lacuna |
+| Restrição | DNIT/DOU | Firecrawl/DOU search | último valor válido | regra conservadora BR-319 |
+| Notícias | RSS público | Firecrawl Search | sem itens | contexto, nunca blocker sem confirmação |
+
+### Resposta gerencial
+
+**Não integralmente.** O produto já sustenta comparação operacional transparente e provisória, mas não sustenta viabilidade completa porque tráfego/qualidade/PBTC fora da BR-319 não têm cobertura fresca verificada. A recomendação é apresentada com confiança e motivo; quando o IAV está parcial, o banner deixa explícito que não é aprovação completa.
+
+
+## 12. Correções de validação visual/revisão de 29/11/2026
+
+- PBTC da BR-319 passou a ser calculado por data de embarque: 17 t em nov–mai e 23 t em jun–out, sem duplicar bloqueio no motor.
+- Coletores ANA/ARTESP passaram a persistir saída e metadados diários; cache antigo não é mais reutilizado indefinidamente.
+- SP-330 usa a mesma distância/velocidade operacional nas duas rotas.
+- O trecho crítico da BR-319 foi corrigido para o lado Careiro/Manaus–Humaitá; o mapa preserva zoom/centro ao trocar de rota e registra worker MapLibre explicitamente.
+- Radar de notícias passou a exigir vínculo geográfico/logístico explícito; no cache atual sobrou 1 item contextual relevante, e falsos positivos de Minas Gerais/incêndios foram removidos.
+- INMET não usa data futura como publicação: `published_at` fica nulo e `last_valid_at` marca a coleta como proxy de validade.
+- UI autenticada evita corrida do token em `sessionStorage`; a linha de restrição expõe o PBTC vigente.
+
+Validação local após correções: lint/test/build passaram e matriz C01–C20 passou 20/20.

@@ -433,7 +433,7 @@ function evaluateDimension(facts, shippingDate) {
 function dimensionResult(dimension, evaluation, weight = IAV_WEIGHTS[dimension]) {
 
   if (!evaluation.ok) {
-    return {
+    const result = {
       dimension,
       weight,
       score: null,
@@ -441,6 +441,19 @@ function dimensionResult(dimension, evaluation, weight = IAV_WEIGHTS[dimension])
       status: 'NAO_AVALIAVEL',
       reason: evaluation.reason,
     };
+    const regulatoryFact = (evaluation.facts ?? []).filter((fact) => isPositiveFinite(fact.pbtc_kg)).sort(compareFacts)[0];
+    if (regulatoryFact) {
+      result.pbtc_kg = regulatoryFact.pbtc_kg;
+      result.confirmation_status = regulatoryFact.confirmation_status;
+      result.freshness_hours = regulatoryFact.freshness_hours;
+      result.source = regulatoryFact.source;
+      result.source_url = regulatoryFact.source_url;
+      result.evidence_id = regulatoryFact.evidence_id;
+      result.last_valid_at = regulatoryFact.last_valid_at;
+      result.effective_from = regulatoryFact.effective_from;
+      result.effective_until = regulatoryFact.effective_until;
+    }
+    return result;
   }
 
   const fact = evaluation.fact;
@@ -678,8 +691,11 @@ function assessSegment({ route, segment, factsBySegment, explicitBlockers, loadP
     }
   }
 
+  const segmentBlockerKey = segmentKey(route.id, segment.id);
+  const hasExplicitPbtcBlocker = (explicitBlockers.get(segmentBlockerKey) ?? []).some((blocker) => blocker.type === 'PBTC');
   const restriction = dimensions.restricao;
   if (
+    !hasExplicitPbtcBlocker &&
     restriction.score !== null &&
     isPositiveFinite(restriction.pbtc_kg) &&
     loadProfile.peso_bruto_total_kg > restriction.pbtc_kg
@@ -699,7 +715,6 @@ function assessSegment({ route, segment, factsBySegment, explicitBlockers, loadP
     });
   }
 
-  const segmentBlockerKey = segmentKey(route.id, segment.id);
   for (const blocker of explicitBlockers.get(segmentBlockerKey) ?? []) {
     blockers.push({ ...blocker, confirmed: true });
     evidences.push(evidenceFromBlocker(blocker));
@@ -751,6 +766,10 @@ function assessSegment({ route, segment, factsBySegment, explicitBlockers, loadP
     road: segment.road,
     mode: segment.mode,
     critical: segment.critical === true,
+    approx_distance_km: segment.approx_distance_km ?? null,
+    base_speed_kmh: segment.base_speed_kmh ?? null,
+    handling_hours: segment.handling_hours ?? 0,
+    eta_note: segment.eta_note ?? null,
     status,
     iav,
     rule_version: ruleVersion,
