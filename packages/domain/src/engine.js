@@ -275,6 +275,8 @@ function normalizeFact(rawFact, index) {
     fact.pbtc_kg = rawFact.pbtc_kg;
   }
 
+  if (rawFact.baseline === true) fact.baseline = true;
+
   if (rawFact.value !== undefined) {
     if (rawFact.value !== null && !isPlainObject(rawFact.value)) {
       fail(`facts[${index}].value deve ser objeto`, 'INVALID_FACT');
@@ -452,6 +454,7 @@ function dimensionResult(dimension, evaluation, weight = IAV_WEIGHTS[dimension])
       result.last_valid_at = regulatoryFact.last_valid_at;
       result.effective_from = regulatoryFact.effective_from;
       result.effective_until = regulatoryFact.effective_until;
+      if (regulatoryFact.baseline === true) result.baseline = true;
     }
     return result;
   }
@@ -474,6 +477,7 @@ function dimensionResult(dimension, evaluation, weight = IAV_WEIGHTS[dimension])
   };
 
   if (fact.pbtc_kg !== undefined) result.pbtc_kg = fact.pbtc_kg;
+  if (fact.baseline === true) result.baseline = true;
 
   return result;
 }

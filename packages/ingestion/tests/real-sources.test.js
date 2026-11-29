@@ -130,3 +130,47 @@ test('INMET não usa data futura da previsão como publicação', async () => {
   assert.ok(payload.observations.every((row) => row.published_at === null));
   assert.ok(payload.observations.every((row) => row.last_valid_at));
 });
+
+test('baseline federal PBTC cobre todo trecho rodoviário sem portaria específica', () => {
+  const fixtureFiles = loadFixtureFiles(REAL_DIR);
+  const input = buildDecisionInput({ query, fixtureFiles });
+  const restricao = input.facts.filter((fact) => fact.dimension === 'restricao' && Number.isFinite(fact.pbtc_kg));
+  const baselineSegments = new Set(restricao.filter((fact) => fact.baseline === true).map((fact) => fact.segment_id));
+  for (const expected of ['r1-s3-rondonia-br364', 'r1-s4-mato-grosso-br364', 'r1-s5-goias-br364', 'r1-s6-minas-br365-br050', 'r1-s7-sao-paulo-sp330', 'r2-s2-para-br316-br010', 'r2-s3-maranhao-br010', 'r2-s4-tocantins-br153', 'r2-s5-goias-br153', 'r2-s6-minas-br153-br050', 'r2-s7-sao-paulo-sp330']) {
+    assert.ok(baselineSegments.has(expected), `baseline ausente em ${expected}`);
+  }
+  assert.equal(baselineSegments.has('r1-s2-floresta-br319'), false, 'BR-319 tem portaria específica, não baseline');
+  const baselineFacts = restricao.filter((fact) => fact.baseline === true);
+  assert.ok(baselineFacts.every((fact) => fact.pbtc_kg === 57000), 'teto federal sem AET é 57 t');
+  assert.ok(baselineFacts.every((fact) => fact.confirmation_status === 'CONFIRMADO'));
+  assert.ok(baselineFacts.every((fact) => String(fact.source).includes('CONTRAN')));
+});
+
+test('precedência: portaria específica sobrepõe baseline federal no mesmo trecho', async () => {
+  const { applyRestrictionPrecedence } = await import('../src/normalize.js');
+  const base = { dimension: 'restricao', route_id: 'rota-1-br-319', segment_id: 'r1-s2-floresta-br319', baseline: true, pbtc_kg: 57000 };
+  const specific = { dimension: 'restricao', route_id: 'rota-1-br-319', segment_id: 'r1-s2-floresta-br319', pbtc_kg: 17000 };
+  const out = applyRestrictionPrecedence([base, specific]);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].pbtc_kg, 17000);
+  const onlyBaseline = applyRestrictionPrecedence([base]);
+  assert.equal(onlyBaseline.length, 1, 'baseline permanece quando não há específica');
+});
+
+test('bloqueio duro: 58 t trava no baseline federal de 57 t nos trechos rodoviários', async () => {
+  const { createDecisionSnapshot } = await import('../../domain/src/engine.js');
+  const fixtureFiles = loadFixtureFiles(REAL_DIR);
+  const heavyQuery = { origem: 'MANAUS', destino: 'SAO_PAULO', data_embarque: '2026-11-30', carga: { tipo: 'SECA', peso_bruto_total_kg: 58000, quantidade_caminhoes: 1 } };
+  const input = buildDecisionInput({ query: heavyQuery, fixtureFiles });
+  const snap = createDecisionSnapshot({ query: heavyQuery, catalog: input.catalog, facts: input.facts, blockers: input.blockers, relatedNews: input.relatedNews, referenceDate: '2026-11-29' });
+  const segmentsWithBaselineBlocker = snap.routes.flatMap((route) => route.segments).filter(
+    (segment) => (segment.blockers ?? []).some((blocker) => blocker.type === 'PBTC' && blocker.pbtc_kg === 57000),
+  );
+  assert.ok(segmentsWithBaselineBlocker.length >= 5, `esperava bloqueios baseline em trechos rodoviários, obteve ${segmentsWithBaselineBlocker.length}`);
+  const moderate = buildDecisionInput({ query, fixtureFiles });
+  const snapModerate = createDecisionSnapshot({ query, catalog: moderate.catalog, facts: moderate.facts, blockers: moderate.blockers, relatedNews: moderate.relatedNews, referenceDate: '2026-11-29' });
+  const moderateBaselineBlockers = snapModerate.routes.flatMap((route) => route.segments).filter(
+    (segment) => (segment.blockers ?? []).some((blocker) => blocker.type === 'PBTC' && blocker.pbtc_kg === 57000),
+  );
+  assert.equal(moderateBaselineBlockers.length, 0, '10 t não pode bloquear no baseline de 57 t');
+});

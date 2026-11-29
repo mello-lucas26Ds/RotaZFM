@@ -67,7 +67,7 @@ export default function RouteTradeoff({ snapshot, selectedRouteId, onSelectRoute
                     <div key={dimension.key} className="grid grid-cols-[120px_42px_64px_minmax(0,1fr)] items-center gap-2 rounded-xl bg-slate-950/30 px-3 py-2 text-xs">
                       <span className="font-semibold text-slate-200">{DIMENSION_LABELS[dimension.key]}</span>
                       <span className="metadata">{(dimension.weight * 100).toFixed(0)}%</span>
-                      <span className={`number font-bold ${numericColor(dimension.score)}`}>{formatScore(dimension.score)}{dimension.key === 'restricao' && dimension.pbtc_kg ? <span className="block text-[9px] font-semibold text-orange-200">PBTC {(dimension.pbtc_kg / 1000).toLocaleString('pt-BR')} t</span> : null}</span>
+                      <span className={`number font-bold ${numericColor(dimension.score)}`}>{formatScore(dimension.score)}{dimension.key === 'restricao' && dimension.pbtc_kg ? <span className="block text-[9px] font-semibold text-orange-200">PBTC {(dimension.pbtc_kg / 1000).toLocaleString('pt-BR')} t{dimension.baseline ? ' — baseline federal' : ''}</span> : null}</span>
                       <span className="truncate text-slate-500" title={dimension.source}>{dimension.source ?? dimension.reason ?? 'sem fonte'} · {dimension.freshness_hours != null ? `${dimension.freshness_hours.toFixed(1)}h` : 'sem frescor'}{stale ? ' · stale' : ''}</span>
                     </div>
                   );
