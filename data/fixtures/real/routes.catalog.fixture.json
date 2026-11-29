@@ -1,7 +1,7 @@
 {
   "fixture_version": "2026-11-29",
   "fixture_kind": "route_catalog",
-  "created_at": "2026-11-29T18:11:46-04:00",
+  "created_at": "2026-11-29T18:18:09-04:00",
   "created_by": "Maria - validação documental Etapa 1",
   "canonical_source": {
     "path": "data/routes/mvp-routes.json",
@@ -47,7 +47,9 @@
           "handling_hours": 0,
           "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito.",
           "unpaved_km": 250,
-          "unpaved_km_note": "Faixa configurável ~200–300 km; bases cartográficas podem estar defasadas — nunca fixar os ~400 km antigos como verdade."
+          "unpaved_km_note": "Faixa configurável ~200–300 km; bases cartográficas podem estar defasadas — nunca fixar os ~400 km antigos como verdade.",
+          "rain_speed_kmh": 12,
+          "rain_speed_note": "Velocidade configurável em período de chuvas (~2–3 dias no trecho); faixa operacional aproximada, não medição."
         },
         {
           "id": "r1-s3-portovelho-cuiaba-br364",

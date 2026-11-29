@@ -2,7 +2,7 @@
 
 import { AlertTriangle, Clock3, Scale, ShieldAlert } from 'lucide-react';
 import type { DecisionSnapshot } from '@/lib/types';
-import { compareTradeoffs, summarizeRoute } from '@/lib/tradeoff';
+import { compareTradeoffs, indicationPercentile, summarizeRoute } from '@/lib/tradeoff';
 import { DIMENSION_LABELS, formatDateTime, formatHours, formatKm, formatScore, routeShortName, statusLabel, statusTone } from '@/lib/dashboard-utils';
 
 const toneClasses: Record<string, string> = {
@@ -31,15 +31,20 @@ export default function RouteTradeoff({ snapshot, selectedRouteId, onSelectRoute
         {[left, right].map((item) => {
           const route = item.route;
           const selected = route.route_id === selectedRouteId;
+          const isWinner = comparison.winner?.route.route_id === route.route_id;
+          const percentile = indicationPercentile(item, [left, right]);
           const worst = route.segments.find((segment) => segment.segment_id === route.worst_segment_id) ?? route.segments.find((segment) => segment.critical);
           return (
-            <button key={route.route_id} type="button" onClick={() => onSelectRoute(route.route_id)} aria-pressed={selected} className={`bento-card p-4 text-left transition ${selected ? 'ring-2 ring-cyan-300/70' : 'hover:border-cyan-300/30'}`}>
+            <button key={route.route_id} type="button" onClick={() => onSelectRoute(route.route_id)} aria-pressed={selected} className={`bento-card p-4 text-left transition ${isWinner ? 'border-emerald-300/40 ring-2 ring-emerald-300/50' : comparison.winner ? 'border-red-300/30 ring-1 ring-red-400/30' : selected ? 'ring-2 ring-cyan-300/70' : 'hover:border-cyan-300/30'}`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <h2 id="tradeoff-title" className="card-title">{routeShortName(route)}</h2>
                   <p className="metadata mt-1">{route.name}</p>
                 </div>
-                <span className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${toneClasses[statusTone(route.status)]}`}>{statusLabel(route.status)}</span>
+                <div className="flex flex-col items-end gap-1">
+                  <span className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${toneClasses[statusTone(route.status)]}`}>{statusLabel(route.status)}</span>
+                  <span className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${isWinner ? 'border-emerald-300/40 bg-emerald-400/15 text-emerald-100' : 'border-red-300/30 bg-red-400/10 text-red-100'}`}>indicação {percentile}%{isWinner ? ' · recomendada' : ''}</span>
+                </div>
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">

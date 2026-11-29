@@ -78,6 +78,21 @@ export function summarizeRoute(route: RouteAssessment): TradeoffRoute {
   };
 }
 
+export function indicationPercentile(item: TradeoffRoute, all: TradeoffRoute[]): number {
+  // percentil determinístico de indicação: parte de 100 e desconta bloqueios duros,
+  // lacunas críticas, cobertura ausente e ETA relativa — mesmos insumos do comparativo.
+  let score = 100;
+  score -= item.hardBlockerCount * 60;
+  score -= item.criticalMissingCount * 15;
+  score -= Math.round((100 - item.coveragePct) * 0.3);
+  const etas = all.map((other) => other.etaHours).filter((value): value is number => typeof value === 'number');
+  if (item.etaHours !== null && etas.length > 1) {
+    const best = Math.min(...etas);
+    if (best > 0) score -= Math.round(((item.etaHours - best) / best) * 20);
+  }
+  return Math.max(0, Math.min(100, score));
+}
+
 export function compareTradeoffs(left: TradeoffRoute, right: TradeoffRoute) {
   const candidates = [left, right];
   const withoutBlockers = candidates.filter((item) => item.hardBlockerCount === 0);
