@@ -7,6 +7,7 @@ import KpiCards from './KpiCards';
 import { DimensionPanel, EvolutionPanel } from './AnalyticsPanels';
 import MapCard from './MapCard';
 import RoutesTable from './RoutesTable';
+import RouteTradeoff from './RouteTradeoff';
 import NewsRadar from './NewsRadar';
 import type { DecisionSnapshot, NewsItem, SourceStatus } from '@/lib/types';
 import { hasLiveData, isPartial } from '@/lib/dashboard-utils';
@@ -37,6 +38,7 @@ export default function DashboardClient() {
   const [shippingDate, setShippingDate] = useState(() => manausDate(1));
   const [weight, setWeight] = useState('10000');
   const [loadType, setLoadType] = useState('SECA');
+  const [selectedRouteId, setSelectedRouteId] = useState('rota-1-br-319');
 
   const headers = useCallback((extra: HeadersInit = {}) => ({
     ...extra,
@@ -99,8 +101,18 @@ export default function DashboardClient() {
   }, [headers, loadType, shippingDate, weight]);
 
   useEffect(() => {
+    const stored = window.sessionStorage.getItem('rotazfm.dashboard.token');
+    if (stored) setToken(stored);
+  }, []);
+
+  useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    const winner = snapshot?.routes?.[0];
+    if (winner && !snapshot.routes.some((route) => route.route_id === selectedRouteId)) setSelectedRouteId(winner.route_id);
+  }, [selectedRouteId, snapshot]);
 
   const live = useMemo(() => hasLiveData(snapshot), [snapshot]);
   const partial = useMemo(() => isPartial(snapshot), [snapshot]);
@@ -110,6 +122,7 @@ export default function DashboardClient() {
     const clean = tokenDraft.trim();
     if (!clean) return;
     setToken(clean);
+    window.sessionStorage.setItem('rotazfm.dashboard.token', clean);
     setTokenDraft('');
   }
 
@@ -171,12 +184,13 @@ export default function DashboardClient() {
         )}
 
         <section id="fontes" aria-label="Indicadores e fontes"><KpiCards snapshot={snapshot} fontes={fontes} /></section>
+        <RouteTradeoff snapshot={snapshot} selectedRouteId={selectedRouteId} onSelectRoute={setSelectedRouteId} />
         <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-12">
           <EvolutionPanel snapshot={snapshot} />
           <DimensionPanel snapshot={snapshot} />
         </div>
         <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-12">
-          <MapCard />
+          <MapCard snapshot={snapshot} selectedRouteId={selectedRouteId} />
           <RoutesTable snapshot={snapshot} />
           <NewsRadar noticias={noticias} />
         </div>

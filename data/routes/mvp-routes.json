@@ -18,7 +18,11 @@
           "to": "Careiro da Várzea (AM)",
           "road": null,
           "critical": true,
-          "notes": "Cruza os rios Negro e Solimões; início da BR-319."
+          "notes": "Cruza os rios Negro e Solimões; início da BR-319.",
+          "approx_distance_km": 50,
+          "base_speed_kmh": 15,
+          "handling_hours": 4,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
         },
         {
           "id": "r1-s2-floresta-br319",
@@ -28,7 +32,11 @@
           "to": "Porto Velho (RO)",
           "road": "BR-319",
           "critical": true,
-          "notes": "Passa por Careiro (Castanho) e Humaitá (AM); trecho crítico com ~400 km sem asfalto."
+          "notes": "Passa por Careiro (Castanho) e Humaitá (AM); trecho crítico com ~400 km sem asfalto.",
+          "approx_distance_km": 900,
+          "base_speed_kmh": 35,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
         },
         {
           "id": "r1-s3-rondonia-br364",
@@ -38,7 +46,11 @@
           "to": "Vilhena (RO)",
           "road": "BR-364",
           "critical": false,
-          "notes": "Passa por Ariquemes, Ji-Paraná e Cacoal."
+          "notes": "Passa por Ariquemes, Ji-Paraná e Cacoal.",
+          "approx_distance_km": 700,
+          "base_speed_kmh": 55,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
         },
         {
           "id": "r1-s4-mato-grosso-br364",
@@ -48,7 +60,11 @@
           "to": "Rondonópolis (MT)",
           "road": "BR-364",
           "critical": false,
-          "notes": "Passa por Comodoro, Cáceres, Cuiabá e Rondonópolis."
+          "notes": "Passa por Comodoro, Cáceres, Cuiabá e Rondonópolis.",
+          "approx_distance_km": 600,
+          "base_speed_kmh": 65,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
         },
         {
           "id": "r1-s5-goias-br364",
@@ -58,7 +74,11 @@
           "to": "São Simão (GO)",
           "road": "BR-364",
           "critical": false,
-          "notes": "Passa por Jataí e Rio Verde."
+          "notes": "Passa por Jataí e Rio Verde.",
+          "approx_distance_km": 500,
+          "base_speed_kmh": 65,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
         },
         {
           "id": "r1-s6-minas-br365-br050",
@@ -68,7 +88,11 @@
           "to": "Uberaba (MG)",
           "road": "BR-365/BR-050",
           "critical": false,
-          "notes": "Passa por Ituiutaba e Uberlândia; em Uberlândia entra na BR-050."
+          "notes": "Passa por Ituiutaba e Uberlândia; em Uberlândia entra na BR-050.",
+          "approx_distance_km": 600,
+          "base_speed_kmh": 70,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
         },
         {
           "id": "r1-s7-sao-paulo-sp330",
@@ -78,7 +102,11 @@
           "to": "São Paulo (SP)",
           "road": "SP-330",
           "critical": false,
-          "notes": "Passa por Ituverava, Ribeirão Preto, Araraquara e Campinas."
+          "notes": "Passa por Ituverava, Ribeirão Preto, Araraquara e Campinas.",
+          "approx_distance_km": 500,
+          "base_speed_kmh": 60,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
         }
       ]
     },
@@ -99,7 +127,11 @@
           "to": "Belém / Barcarena (PA)",
           "road": null,
           "critical": true,
-          "notes": "Passa por Itacoatiara, Parintins, Óbidos, Santarém, Almeirim e Breves."
+          "notes": "Passa por Itacoatiara, Parintins, Óbidos, Santarém, Almeirim e Breves.",
+          "approx_distance_km": 1500,
+          "base_speed_kmh": 18,
+          "handling_hours": 12,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
         },
         {
           "id": "r2-s2-para-br316-br010",
@@ -109,7 +141,11 @@
           "to": "Ulianópolis (PA)",
           "road": "BR-316/BR-010",
           "critical": false,
-          "notes": "Passa por Santa Maria do Pará e Paragominas."
+          "notes": "Passa por Santa Maria do Pará e Paragominas.",
+          "approx_distance_km": 600,
+          "base_speed_kmh": 55,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
         },
         {
           "id": "r2-s3-maranhao-br010",
@@ -119,7 +155,11 @@
           "to": "Estreito (MA)",
           "road": "BR-010",
           "critical": false,
-          "notes": "Passa por Açailândia e Imperatriz."
+          "notes": "Passa por Açailândia e Imperatriz.",
+          "approx_distance_km": 450,
+          "base_speed_kmh": 55,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
         },
         {
           "id": "r2-s4-tocantins-br153",
@@ -129,7 +169,11 @@
           "to": "Gurupi (TO)",
           "road": "BR-153",
           "critical": false,
-          "notes": "Passa por Araguaína, Guaraí, Paraíso do Tocantins e Gurupi."
+          "notes": "Passa por Araguaína, Guaraí, Paraíso do Tocantins e Gurupi.",
+          "approx_distance_km": 650,
+          "base_speed_kmh": 55,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
         },
         {
           "id": "r2-s5-goias-br153",
@@ -139,7 +183,11 @@
           "to": "Itumbiara (GO)",
           "road": "BR-153",
           "critical": false,
-          "notes": "Passa por Porangatu, Uruaçu, Anápolis, Goiânia e Itumbiara."
+          "notes": "Passa por Porangatu, Uruaçu, Anápolis, Goiânia e Itumbiara.",
+          "approx_distance_km": 450,
+          "base_speed_kmh": 55,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
         },
         {
           "id": "r2-s6-minas-br153-br050",
@@ -149,7 +197,11 @@
           "to": "Uberaba (MG)",
           "road": "BR-153/BR-050",
           "critical": false,
-          "notes": "Passa por Prata e Uberlândia; em Uberlândia entra na BR-050."
+          "notes": "Passa por Prata e Uberlândia; em Uberlândia entra na BR-050.",
+          "approx_distance_km": 450,
+          "base_speed_kmh": 60,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
         },
         {
           "id": "r2-s7-sao-paulo-sp330",
@@ -159,7 +211,11 @@
           "to": "São Paulo (SP)",
           "road": "SP-330",
           "critical": false,
-          "notes": "Passa por Ribeirão Preto e Campinas."
+          "notes": "Passa por Ribeirão Preto e Campinas.",
+          "approx_distance_km": 300,
+          "base_speed_kmh": 60,
+          "handling_hours": 0,
+          "eta_note": "Estimativa operacional: distância aproximada / velocidade modal-base + manuseio; não é cotação de custo nem previsão de trânsito."
         }
       ]
     }

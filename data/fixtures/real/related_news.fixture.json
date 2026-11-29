@@ -1,0 +1,183 @@
+{
+  "fixture_version": "2026-11-29",
+  "fixture_kind": "related_news",
+  "created_at": "2026-11-29T12:27:51-04:00",
+  "created_by": "scripts/build-real-fixtures.py",
+  "mock": false,
+  "source_status": "CONFIRMADO",
+  "sources": [
+    {
+      "name": "G1 RSS geral",
+      "source_url": "https://g1.globo.com/rss/g1/",
+      "status": "CONFIRMADO",
+      "notes": "RSS estadual Amazonas respondeu vazio; RSS geral usado como fallback gratuito."
+    }
+  ],
+  "items": [
+    {
+      "id": "g1-2026-11-29-3",
+      "title": "Você viu? Rio Branco seco, apagão, PCC domina Roraima, operação contra o garimpo ilegal e mais",
+      "url": "https://g1.globo.com/rr/roraima/noticia/2026/11/29/voce-viu-rio-branco-seco-apagao-pcc-domina-roraima-operacao-contra-o-garimpo-ilegal-e-mais.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/rr/roraima/noticia/2026/11/29/voce-viu-rio-branco-seco-apagao-pcc-domina-roraima-operacao-contra-o-garimpo-ilegal-e-mais.ghtml",
+      "published_at": "2026-11-29T16:05:14+00:00",
+      "collected_at": "2026-11-29T12:27:51-04:00",
+      "matched_segments": [
+        "r1-s1-balsa-inicial",
+        "r2-s1-fluvial-amazonas"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "seca",
+        "balsa"
+      ],
+      "freshness_hours": 0.38
+    },
+    {
+      "id": "g1-2026-11-29-24",
+      "title": "Assista ao Amazônia Agro deste domingo, 29 de novembro de 2026.",
+      "url": "https://g1.globo.com/am/amazonas/playlist/assista-ao-amazonia-agro-deste-domingo-29-de-novembro-de-2026.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/am/amazonas/playlist/assista-ao-amazonia-agro-deste-domingo-29-de-novembro-de-2026.ghtml",
+      "published_at": "2026-11-29T15:24:35+00:00",
+      "collected_at": "2026-11-29T12:27:51-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Amazônia"
+      ],
+      "freshness_hours": 1.05
+    },
+    {
+      "id": "g1-2026-11-29-34",
+      "title": "Debaixo d’água, Matias Barbosa decreta situação de emergência; VÍDEO",
+      "url": "https://g1.globo.com/mg/zona-da-mata/noticia/2026/11/29/debaixo-dagua-matias-barbosa-decreta-situacao-de-emergencia-video.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/mg/zona-da-mata/noticia/2026/11/29/debaixo-dagua-matias-barbosa-decreta-situacao-de-emergencia-video.ghtml",
+      "published_at": "2026-11-29T15:04:49+00:00",
+      "collected_at": "2026-11-29T12:27:51-04:00",
+      "matched_segments": [
+        "r1-s2-floresta-br319"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "interdição"
+      ],
+      "freshness_hours": 1.38
+    },
+    {
+      "id": "g1-2026-11-29-37",
+      "title": "Sob chuva, reclamações e tensões, Maria Bethânia se impõe em festival no Rio em show com canções de Roberto Carlos e duetos com Vanessa da Mata",
+      "url": "https://g1.globo.com/pop-arte/musica/blog/mauro-ferreira/post/2026/11/29/sob-chuva-reclamacoes-e-tensoes-maria-bethania-se-impoe-em-festival-no-rio-em-show-com-cancoes-de-roberto-carlos-e-duetos-com-vanessa-da-mata.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pop-arte/musica/blog/mauro-ferreira/post/2026/11/29/sob-chuva-reclamacoes-e-tensoes-maria-bethania-se-impoe-em-festival-no-rio-em-show-com-cancoes-de-roberto-carlos-e-duetos-com-vanessa-da-mata.ghtml",
+      "published_at": "2026-11-29T15:01:06+00:00",
+      "collected_at": "2026-11-29T12:27:51-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "seca"
+      ],
+      "freshness_hours": 1.45
+    },
+    {
+      "id": "g1-2026-11-29-57",
+      "title": "Pesca, danças e oferendas aos espíritos: entenda o ritual Yaokwa, que dura sete meses em MT e pode virar Patrimônio da Humanidade",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/11/29/pesca-dancas-e-oferendas-aos-espiritos-entenda-o-ritual-yaokwa-que-dura-sete-meses-em-mt-e-pode-virar-patrimonio-da-humanidade.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/11/29/pesca-dancas-e-oferendas-aos-espiritos-entenda-o-ritual-yaokwa-que-dura-sete-meses-em-mt-e-pode-virar-patrimonio-da-humanidade.ghtml",
+      "published_at": "2026-11-29T14:15:44+00:00",
+      "collected_at": "2026-11-29T12:27:51-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "seca"
+      ],
+      "freshness_hours": 2.2
+    },
+    {
+      "id": "g1-2026-11-29-67",
+      "title": "IBGE prorroga inscrições de concurso com 58 vagas para o Amapá; veja como fazer",
+      "url": "https://g1.globo.com/ap/amapa/noticia/2026/11/29/ibge-prorroga-inscricoes-de-concurso-com-58-vagas-para-o-amapa-veja-como-fazer.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/ap/amapa/noticia/2026/11/29/ibge-prorroga-inscricoes-de-concurso-com-58-vagas-para-o-amapa-veja-como-fazer.ghtml",
+      "published_at": "2026-11-29T13:56:05+00:00",
+      "collected_at": "2026-11-29T12:27:51-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Amazônia"
+      ],
+      "freshness_hours": 2.53
+    },
+    {
+      "id": "g1-2026-11-29-76",
+      "title": "Quatro pessoas são presas suspeitas de provocar incêndios criminosos em Mosqueiro, distrito de Belém",
+      "url": "https://g1.globo.com/pa/para/noticia/2026/11/29/quatro-pessoas-sao-presas-suspeitas-de-provocar-incendios-criminosos-em-mosqueiro-distrit-de-belem.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/para/noticia/2026/11/29/quatro-pessoas-sao-presas-suspeitas-de-provocar-incendios-criminosos-em-mosqueiro-distrit-de-belem.ghtml",
+      "published_at": "2026-11-29T13:33:19+00:00",
+      "collected_at": "2026-11-29T12:27:51-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "seca"
+      ],
+      "freshness_hours": 2.91
+    },
+    {
+      "id": "g1-2026-11-29-90",
+      "title": "Nhamundá registra pior qualidade do ar do Amazonas neste domingo (29); índice varia entre ruim e péssimo em 10 municípios",
+      "url": "https://g1.globo.com/am/amazonas/noticia/2026/11/29/nhamunda-registra-pior-qualidade-do-ar-do-amazonas-neste-domingo-29-indice-varia-entre-ruim-e-pessimo-em-10-municipios.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/am/amazonas/noticia/2026/11/29/nhamunda-registra-pior-qualidade-do-ar-do-amazonas-neste-domingo-29-indice-varia-entre-ruim-e-pessimo-em-10-municipios.ghtml",
+      "published_at": "2026-11-29T13:15:25+00:00",
+      "collected_at": "2026-11-29T12:27:51-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "seca",
+        "Amazônia"
+      ],
+      "freshness_hours": 3.21
+    },
+    {
+      "id": "g1-2026-11-29-92",
+      "title": "Operação identifica mais de 15 focos de queimadas em Belém; incêndios podem ter origem criminosa",
+      "url": "https://g1.globo.com/pa/para/noticia/2026/11/29/operacao-identifica-mais-de-15-focos-de-queimadas-em-belem-incendios-podem-ter-origem-criminosa.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/para/noticia/2026/11/29/operacao-identifica-mais-de-15-focos-de-queimadas-em-belem-incendios-podem-ter-origem-criminosa.ghtml",
+      "published_at": "2026-11-29T13:14:10+00:00",
+      "collected_at": "2026-11-29T12:27:51-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "seca"
+      ],
+      "freshness_hours": 3.23
+    }
+  ]
+}

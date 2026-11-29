@@ -1,17 +1,15 @@
 import { createHash } from 'node:crypto';
 import { buildDecisionInput } from '@rotazfm/ingestion';
 import catalogJson from '../../../../data/routes/mvp-routes.json';
-import anaBoletim from '../../../../data/fixtures/ana_boletim_river_level.fixture.json';
-import rain from '../../../../data/fixtures/rain.fixture.json';
-import relatedNews from '../../../../data/fixtures/related_news.fixture.json';
-import riverLevel from '../../../../data/fixtures/river_level.fixture.json';
-import roadQuality from '../../../../data/fixtures/road_quality.fixture.json';
-import routesCatalog from '../../../../data/fixtures/routes.catalog.fixture.json';
-import traffic from '../../../../data/fixtures/traffic.fixture.json';
-import weightRestrictions from '../../../../data/fixtures/weight_restrictions.fixture.json';
+import rain from '../../../../data/fixtures/real/rain.fixture.json';
+import relatedNews from '../../../../data/fixtures/real/related_news.fixture.json';
+import riverLevel from '../../../../data/fixtures/real/river_level.fixture.json';
+import roadQuality from '../../../../data/fixtures/real/road_quality.fixture.json';
+import routesCatalog from '../../../../data/fixtures/real/routes.catalog.fixture.json';
+import traffic from '../../../../data/fixtures/real/traffic.fixture.json';
+import weightRestrictions from '../../../../data/fixtures/real/weight_restrictions.fixture.json';
 
 const FIXTURES = [
-  ['ana_boletim_river_level.fixture.json', anaBoletim],
   ['rain.fixture.json', rain],
   ['related_news.fixture.json', relatedNews],
   ['river_level.fixture.json', riverLevel],

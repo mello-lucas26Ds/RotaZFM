@@ -1,0 +1,80 @@
+[
+  {
+    "geocode": 1301704,
+    "municipality": "Humaitá",
+    "status": "ok",
+    "days": 5
+  },
+  {
+    "geocode": 1100205,
+    "municipality": "Porto Velho",
+    "status": "ok",
+    "days": 5
+  },
+  {
+    "geocode": 5107602,
+    "municipality": "Rondonópolis",
+    "status": "ok",
+    "days": 5
+  },
+  {
+    "geocode": 5218805,
+    "municipality": "Rio Verde",
+    "status": "ok",
+    "days": 5
+  },
+  {
+    "geocode": 3170206,
+    "municipality": "Uberlândia",
+    "status": "ok",
+    "days": 5
+  },
+  {
+    "geocode": 3543402,
+    "municipality": "Ribeirão Preto",
+    "status": "ok",
+    "days": 5
+  },
+  {
+    "geocode": 3509502,
+    "municipality": "Campinas",
+    "status": "ok",
+    "days": 5
+  },
+  {
+    "geocode": 1301902,
+    "municipality": "Itacoatiara",
+    "status": "ok",
+    "days": 5
+  },
+  {
+    "geocode": 1501402,
+    "municipality": "Belém",
+    "status": "ok",
+    "days": 5
+  },
+  {
+    "geocode": 2105302,
+    "municipality": "Imperatriz",
+    "status": "ok",
+    "days": 5
+  },
+  {
+    "geocode": 1702109,
+    "municipality": "Araguaína",
+    "status": "ok",
+    "days": 5
+  },
+  {
+    "geocode": 5208707,
+    "municipality": "Goiânia",
+    "status": "ok",
+    "days": 5
+  },
+  {
+    "geocode": 3170107,
+    "municipality": "Uberaba",
+    "status": "ok",
+    "days": 5
+  }
+]

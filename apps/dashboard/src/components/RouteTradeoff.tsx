@@ -1,0 +1,94 @@
+'use client';
+
+import { AlertTriangle, Clock3, Scale, ShieldAlert } from 'lucide-react';
+import type { DecisionSnapshot } from '@/lib/types';
+import { compareTradeoffs, summarizeRoute } from '@/lib/tradeoff';
+import { DIMENSION_LABELS, formatDateTime, formatHours, formatKm, formatScore, routeShortName, statusLabel, statusTone } from '@/lib/dashboard-utils';
+
+const toneClasses: Record<string, string> = {
+  success: 'border-emerald-300/20 bg-emerald-400/10 text-emerald-100',
+  warning: 'border-orange-300/20 bg-orange-400/10 text-orange-100',
+  danger: 'border-red-300/20 bg-red-400/10 text-red-100',
+  neutral: 'border-cyan-300/10 bg-cyan-400/5 text-slate-200',
+};
+
+export default function RouteTradeoff({ snapshot, selectedRouteId, onSelectRoute }: { snapshot: DecisionSnapshot | null; selectedRouteId?: string; onSelectRoute: (routeId: string) => void }) {
+  if (!snapshot || snapshot.routes.length < 2) return null;
+  const [left, right] = snapshot.routes.map(summarizeRoute);
+  const comparison = compareTradeoffs(left, right);
+
+  return (
+    <section id="tradeoff" className="mt-4" aria-labelledby="tradeoff-title">
+      <div className="bento-card-alert mb-4 flex flex-col gap-2 p-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <div className="flex items-center gap-2 text-sm font-bold text-orange-100"><Scale className="h-4 w-4" aria-hidden /> Rota recomendada: {comparison.winner ? routeShortName(comparison.winner.route) : 'nenhuma'}</div>
+          <p className="mt-1 text-xs text-orange-100/75">motivo: {comparison.reason} · confiança {comparison.confidence}. {left.route.iav === null || right.route.iav === null ? 'IAV parcial: recomendação operacional provisória, não viabilidade completa.' : ''}</p>
+        </div>
+        <div className="text-[11px] uppercase tracking-[0.18em] text-orange-200/70">Comparativo determinístico do snapshot</div>
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        {[left, right].map((item) => {
+          const route = item.route;
+          const selected = route.route_id === selectedRouteId;
+          const worst = route.segments.find((segment) => segment.segment_id === route.worst_segment_id) ?? route.segments.find((segment) => segment.critical);
+          return (
+            <button key={route.route_id} type="button" onClick={() => onSelectRoute(route.route_id)} aria-pressed={selected} className={`bento-card p-4 text-left transition ${selected ? 'ring-2 ring-cyan-300/70' : 'hover:border-cyan-300/30'}`}>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 id="tradeoff-title" className="card-title">{routeShortName(route)}</h2>
+                  <p className="metadata mt-1">{route.name}</p>
+                </div>
+                <span className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${toneClasses[statusTone(route.status)]}`}>{statusLabel(route.status)}</span>
+              </div>
+
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div className="rounded-2xl bg-slate-950/45 p-3"><div className="metadata">IAV</div><div className="number mt-1 text-3xl font-bold text-cyan-100">{formatScore(route.iav)}</div>{route.iav === null && <div className="text-[10px] text-orange-200">IAV parcial</div>}</div>
+                <div className="rounded-2xl bg-slate-950/45 p-3"><div className="metadata">Distância</div><div className="number mt-1 text-xl font-bold">{formatKm(route.approx_distance_km)}</div></div>
+                <div className="rounded-2xl bg-slate-950/45 p-3"><div className="metadata">ETA estimada</div><div className="number mt-1 flex items-center gap-1 text-xl font-bold"><Clock3 className="h-4 w-4 text-cyan-300" aria-hidden />{formatHours(item.etaHours)}</div></div>
+                <div className="rounded-2xl bg-slate-950/45 p-3"><div className="metadata">Cobertura real</div><div className="number mt-1 text-xl font-bold">{item.coveragePct}%</div><div className="text-[10px] text-slate-500">{item.scoredCount}/{item.applicableCount} dimensões</div></div>
+              </div>
+
+              <div className="mt-3 rounded-2xl border border-cyan-300/10 bg-slate-950/35 p-3">
+                <div className="metadata">Pior trecho / gargalo</div>
+                <div className="mt-1 text-sm font-semibold text-slate-100">{worst?.name ?? '—'}</div>
+                <div className="mt-1 flex flex-wrap gap-2 text-xs text-slate-400">
+                  <span>{worst?.from ?? '—'} → {worst?.to ?? '—'}</span>
+                  <span className={item.criticalMissingCount ? 'text-orange-200' : 'text-emerald-200'}>{item.criticalMissingCount} lacuna(s) crítica(s)</span>
+                  <span className={item.hardBlockerCount ? 'text-red-200' : 'text-emerald-200'}><ShieldAlert className="mr-1 inline h-3.5 w-3.5" aria-hidden />{item.hardBlockerCount} bloqueio(s) PBTC</span>
+                </div>
+                <div className="mt-1 text-[10px] text-slate-500">{item.etaMethod}</div>
+              </div>
+
+              <div className="mt-3 space-y-2">
+                {item.dimensions.map((dimension) => {
+                  const stale = typeof dimension.freshness_hours === 'number' && dimension.freshness_hours > 24;
+                  return (
+                    <div key={dimension.key} className="grid grid-cols-[120px_42px_44px_1fr] items-center gap-2 rounded-xl bg-slate-950/30 px-3 py-2 text-xs">
+                      <span className="font-semibold text-slate-200">{DIMENSION_LABELS[dimension.key]}</span>
+                      <span className="metadata">{(dimension.weight * 100).toFixed(0)}%</span>
+                      <span className={`number font-bold ${numericColor(dimension.score)}`}>{formatScore(dimension.score)}</span>
+                      <span className="truncate text-slate-500" title={dimension.source}>{dimension.source ?? dimension.reason ?? 'sem fonte'} · {dimension.freshness_hours != null ? `${dimension.freshness_hours.toFixed(1)}h` : 'sem frescor'}{stale ? ' · stale' : ''}</span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {route.segments.some((segment) => (segment.blockers?.length ?? 0) > 0) && (
+                <div className="mt-3 rounded-xl border border-red-300/20 bg-red-400/10 p-3 text-xs text-red-100"><AlertTriangle className="mr-1 inline h-3.5 w-3.5" aria-hidden />Bloqueio duro ativo em um ou mais trechos; red override no motor.</div>
+              )}
+              <div className="mt-3 text-[10px] text-slate-500">Fontes/datetime detalhados por evidência abaixo e na tabela de rotas; última consulta {formatDateTime(snapshot.query.data_embarque)}.</div>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function numericColor(score: number | null) {
+  if (score == null) return 'text-slate-500';
+  if (score >= 70) return 'text-emerald-200';
+  if (score >= 50) return 'text-orange-200';
+  return 'text-red-200';
+}
