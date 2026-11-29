@@ -292,6 +292,11 @@ def copy_quality_and_weight() -> None:
 
 # Tabela extraída do PDF oficial da Resolução CONTRAN nº 882/2021 (DOU 24/12/2021, Seção 1, p. 153),
 # Art. 6º, inciso I — raw payload em data/raw_payloads/contran/resolucao-882-2021.pdf.
+# Data em que o PDF oficial foi efetivamente baixado e verificado contra o DOU.
+# Não avançar sem nova verificação real da fonte — a validity stamp é documental,
+# no mesmo padrão das portarias DNIT já existentes no fixture.
+BASELINE_VERIFIED_AT = '2026-11-29T00:00:00-04:00'
+
 PBTC_BASELINE_RULES = {
     'pbt_veiculo_nao_articulado_t': 29.0,
     'pbtc_carreta_curta_t': 45.0,
@@ -330,14 +335,14 @@ def build_pbtc_baseline(existing: list) -> list:
                 'restriction_type': 'PBTC_federal_baseline',
                 'legal_instrument': 'Resolução CONTRAN nº 882/2021, Art. 6º',
                 'published_at': '2021-12-24T00:00:00-03:00',
-                'collected_at': NOW,
+                'collected_at': BASELINE_VERIFIED_AT,
                 'method': 'documental_snapshot',
                 'content_hash': content_hash,
                 'confirmation_status': 'CONFIRMADO',
                 'effective_from': '2021-12-24',
                 'effective_until': None,
                 'freshness_hours': None,
-                'last_valid_at': NOW,
+                'last_valid_at': BASELINE_VERIFIED_AT,
                 'pbtc_kg': 57000,
                 'baseline': True,
                 'rules': dict(PBTC_BASELINE_RULES),
