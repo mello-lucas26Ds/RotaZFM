@@ -2,13 +2,7 @@
   "fixture_version": "2026-11-29",
   "fixture_kind": "dimension_evidence",
   "dimension": "traffic",
-<<<<<<< HEAD
-  "created_at": "2026-11-29T13:58:24-04:00",
-||||||| 82ecdf1
-  "created_at": "2026-11-29T13:41:13-04:00",
-=======
-  "created_at": "2026-11-29T13:59:55-04:00",
->>>>>>> origin/main
+  "created_at": "2026-11-29T14:08:27-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "PARCIAL",
@@ -49,13 +43,7 @@
       "source": "ARTESP dados abertos — contagem diária 2026",
       "source_url": "https://dadosabertos.artesp.sp.gov.br/dataset/volume-de-trafego",
       "published_at": "2026-11-28T23:59:00-03:00",
-<<<<<<< HEAD
-      "collected_at": "2026-11-29T13:58:24-04:00",
-||||||| 82ecdf1
-      "collected_at": "2026-11-29T13:41:13-04:00",
-=======
-      "collected_at": "2026-11-29T13:59:55-04:00",
->>>>>>> origin/main
+      "collected_at": "2026-11-29T14:08:27-04:00",
       "method": "artesp_csv_direct_gzip_cache",
       "content_hash": "sha256:8d6ad95ba1e1ca61b8e7a6b9e6d9c1133d919a5bbe331999e6a3679708e832dc",
       "effective_from": "2026-11-28",
@@ -85,13 +73,7 @@
       "source": "ARTESP dados abertos — contagem diária 2026",
       "source_url": "https://dadosabertos.artesp.sp.gov.br/dataset/volume-de-trafego",
       "published_at": "2026-11-28T23:59:00-03:00",
-<<<<<<< HEAD
-      "collected_at": "2026-11-29T13:58:24-04:00",
-||||||| 82ecdf1
-      "collected_at": "2026-11-29T13:41:13-04:00",
-=======
-      "collected_at": "2026-11-29T13:59:55-04:00",
->>>>>>> origin/main
+      "collected_at": "2026-11-29T14:08:27-04:00",
       "method": "artesp_csv_direct_gzip_cache",
       "content_hash": "sha256:8d6ad95ba1e1ca61b8e7a6b9e6d9c1133d919a5bbe331999e6a3679708e832dc",
       "effective_from": "2026-11-28",

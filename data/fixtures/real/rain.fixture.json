@@ -2,13 +2,7 @@
   "fixture_version": "2026-11-29",
   "fixture_kind": "dimension_evidence",
   "dimension": "rain",
-<<<<<<< HEAD
-  "created_at": "2026-11-29T13:58:24-04:00",
-||||||| 82ecdf1
-  "created_at": "2026-11-29T13:41:13-04:00",
-=======
-  "created_at": "2026-11-29T13:59:55-04:00",
->>>>>>> origin/main
+  "created_at": "2026-11-29T14:08:27-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
