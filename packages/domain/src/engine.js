@@ -433,7 +433,7 @@ function evaluateDimension(facts, shippingDate) {
 function dimensionResult(dimension, evaluation, weight = IAV_WEIGHTS[dimension]) {
 
   if (!evaluation.ok) {
-    return {
+    const result = {
       dimension,
       weight,
       score: null,
@@ -441,6 +441,19 @@ function dimensionResult(dimension, evaluation, weight = IAV_WEIGHTS[dimension])
       status: 'NAO_AVALIAVEL',
       reason: evaluation.reason,
     };
+    const regulatoryFact = (evaluation.facts ?? []).filter((fact) => isPositiveFinite(fact.pbtc_kg)).sort(compareFacts)[0];
+    if (regulatoryFact) {
+      result.pbtc_kg = regulatoryFact.pbtc_kg;
+      result.confirmation_status = regulatoryFact.confirmation_status;
+      result.freshness_hours = regulatoryFact.freshness_hours;
+      result.source = regulatoryFact.source;
+      result.source_url = regulatoryFact.source_url;
+      result.evidence_id = regulatoryFact.evidence_id;
+      result.last_valid_at = regulatoryFact.last_valid_at;
+      result.effective_from = regulatoryFact.effective_from;
+      result.effective_until = regulatoryFact.effective_until;
+    }
+    return result;
   }
 
   const fact = evaluation.fact;
