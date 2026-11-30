@@ -2,25 +2,25 @@
   {
     "geocode": 1100205,
     "municipality": "Porto Velho",
-    "status": "cache",
+    "status": "ok",
     "days": 5
   },
   {
     "geocode": 1301704,
     "municipality": "Humaitá",
-    "status": "cache",
+    "status": "ok",
     "days": 5
   },
   {
     "geocode": 1301902,
     "municipality": "Itacoatiara",
-    "status": "cache",
+    "status": "ok",
     "days": 5
   },
   {
     "geocode": 1302603,
     "municipality": "Manaus",
-    "status": "cache",
+    "status": "ok",
     "days": 5
   },
   {
@@ -38,7 +38,7 @@
   {
     "geocode": 3509502,
     "municipality": "Campinas",
-    "status": "cache",
+    "status": "ok",
     "days": 5
   },
   {
@@ -62,7 +62,7 @@
   {
     "geocode": 5107602,
     "municipality": "Rondonópolis",
-    "status": "cache",
+    "status": "ok",
     "days": 5
   },
   {
