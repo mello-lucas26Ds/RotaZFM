@@ -33,7 +33,7 @@ export default function DashboardClient() {
   const [token, setToken] = useState('');
   const [tokenDraft, setTokenDraft] = useState('');
   const [authRequired, setAuthRequired] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [storageReady, setStorageReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [shippingDate, setShippingDate] = useState(() => manausDate(1));
@@ -50,7 +50,27 @@ export default function DashboardClient() {
     ...(token ? { authorization: `Bearer ${token}` } : {}),
   }), [token]);
 
-  const load = useCallback(async () => {
+  // Estático: fontes e notícias não dependem dos inputs — carrega no mount e na troca de token.
+  const loadStatic = useCallback(async () => {
+    try {
+      const [sourcesResponse, newsResponse] = await Promise.all([
+        fetch('/api/v1/fontes', { headers: headers(), cache: 'no-store' }),
+        fetch('/api/v1/noticias', { headers: headers(), cache: 'no-store' }),
+      ]);
+      if (sourcesResponse.status === 401 || newsResponse.status === 401) {
+        setAuthRequired(true);
+        return;
+      }
+      const [sourcesBody, newsBody] = await Promise.all([readJson(sourcesResponse), readJson(newsResponse)]);
+      if (sourcesResponse.ok) setFontes(sourcesBody?.fontes ?? []);
+      if (newsResponse.ok) setNoticias(newsBody?.noticias ?? []);
+    } catch {
+      // fontes/notícias são contexto — falha aqui não bloqueia a consulta
+    }
+  }, [headers]);
+
+  // Trava Consultar: o motor IAV só roda no submit do formulário — nunca no mount nem na edição dos inputs.
+  const consultar = useCallback(async () => {
     setLoading(true);
     setError(null);
     const draft = draftRef.current;
@@ -66,23 +86,15 @@ export default function DashboardClient() {
     };
 
     try {
-      const [viabilityResponse, sourcesResponse, newsResponse] = await Promise.all([
-        fetch('/api/v1/viabilidade', {
-          method: 'POST',
-          headers: headers({ 'content-type': 'application/json' }),
-          body: JSON.stringify(query),
-          cache: 'no-store',
-        }),
-        fetch('/api/v1/fontes', { headers: headers(), cache: 'no-store' }),
-        fetch('/api/v1/noticias', { headers: headers(), cache: 'no-store' }),
-      ]);
-      const [viabilityBody, sourcesBody, newsBody] = await Promise.all([
-        readJson(viabilityResponse),
-        readJson(sourcesResponse),
-        readJson(newsResponse),
-      ]);
+      const viabilityResponse = await fetch('/api/v1/viabilidade', {
+        method: 'POST',
+        headers: headers({ 'content-type': 'application/json' }),
+        body: JSON.stringify(query),
+        cache: 'no-store',
+      });
+      const viabilityBody = await readJson(viabilityResponse);
 
-      if (viabilityResponse.status === 401 || sourcesResponse.status === 401 || newsResponse.status === 401) {
+      if (viabilityResponse.status === 401) {
         setAuthRequired(true);
         setSnapshot(null);
         setError('Informe o token do dashboard para consultar o motor IAV.');
@@ -91,15 +103,10 @@ export default function DashboardClient() {
       if (!viabilityResponse.ok) {
         throw new Error(viabilityBody?.error?.message ?? 'Não foi possível consultar a viabilidade.');
       }
-      if (!sourcesResponse.ok || !newsResponse.ok) {
-        throw new Error('Viabilidade carregada, mas fontes/notícias ficaram indisponíveis.');
-      }
 
       setAuthRequired(false);
       setSnapshot(viabilityBody);
       setApplied({ date: draft.shippingDate, weightKg: Number(draft.weight), loadType: draft.loadType });
-      setFontes(sourcesBody?.fontes ?? []);
-      setNoticias(newsBody?.noticias ?? []);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Erro inesperado ao carregar o command center.');
     } finally {
@@ -114,13 +121,15 @@ export default function DashboardClient() {
   }, []);
 
   useEffect(() => {
-    if (storageReady) void load();
-  }, [load, storageReady]);
+    if (storageReady) void loadStatic();
+  }, [loadStatic, storageReady]);
 
+  // Rota vencedora (primeira sem bloqueio duro, senão a primeira) vira a ativa no mapa a cada nova consulta.
   useEffect(() => {
-    const winner = snapshot?.routes?.[0];
-    if (winner && !snapshot.routes.some((route) => route.route_id === selectedRouteId)) setSelectedRouteId(winner.route_id);
-  }, [selectedRouteId, snapshot]);
+    if (!snapshot?.routes?.length) return;
+    const winner = snapshot.routes.find((route) => !route.segments.some((segment) => (segment.blockers?.length ?? 0) > 0)) ?? snapshot.routes[0];
+    setSelectedRouteId(winner.route_id);
+  }, [snapshot]);
 
   const live = useMemo(() => hasLiveData(snapshot), [snapshot]);
   const partial = useMemo(() => isPartial(snapshot), [snapshot]);
@@ -150,7 +159,7 @@ export default function DashboardClient() {
             </p>
           </div>
 
-          <form className="bento-card grid gap-3 p-3 sm:grid-cols-[140px_130px_120px_auto]" onSubmit={(event) => { event.preventDefault(); void load(); }} aria-label="Consultar viabilidade">
+          <form className="bento-card grid gap-3 p-3 sm:grid-cols-[140px_130px_120px_auto]" onSubmit={(event) => { event.preventDefault(); void consultar(); }} aria-label="Consultar viabilidade">
             <label className="text-xs text-slate-400">
               Embarque
               <input className="mt-1 w-full rounded-xl border border-cyan-300/10 bg-slate-950/55 px-3 py-2 text-sm text-slate-100" type="date" value={shippingDate} onChange={(event) => setShippingDate(event.target.value)} />

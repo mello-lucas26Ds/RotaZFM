@@ -1,16 +1,14 @@
 import type { DecisionSnapshot } from '@/lib/types';
-import { formatKm, formatScore, routeShortName, statusLabel, statusTone } from '@/lib/dashboard-utils';
-
-function badgeClass(status?: string) {
-  const tone = statusTone(status);
-  if (tone === 'success') return 'border-emerald-400/25 bg-emerald-400/10 text-emerald-200';
-  if (tone === 'warning') return 'border-amber-400/25 bg-amber-400/10 text-amber-200';
-  if (tone === 'danger') return 'border-red-400/25 bg-red-400/10 text-red-200';
-  return 'border-slate-500/25 bg-slate-500/10 text-slate-300';
-}
+import { displayScoreValue, formatKm, routeShortName } from '@/lib/dashboard-utils';
+import { indicationPercentile, summarizeRoute } from '@/lib/tradeoff';
 
 export default function RoutesTable({ snapshot }: { snapshot: DecisionSnapshot | null }) {
   const routes = snapshot?.routes ?? [];
+  // Status vira badge de indicação: verde na maior, vermelho na menor — nunca "Não avaliável".
+  const summaries = routes.map(summarizeRoute);
+  const percentiles = new Map(summaries.map((item) => [item.route.route_id, indicationPercentile(item, summaries)]));
+  const values = [...percentiles.values()];
+  const best = values.length ? Math.max(...values) : 0;
   return (
     <section id="rotas" className="bento-card p-4 xl:col-span-4" aria-labelledby="routes-title">
       <div className="flex items-start justify-between gap-3">
@@ -44,7 +42,8 @@ export default function RoutesTable({ snapshot }: { snapshot: DecisionSnapshot |
                     <div className="metadata mt-1">{formatKm(route.approx_distance_km)} · pior trecho {route.worst_segment_id ?? '—'}</div>
                   </td>
                   <td className="px-2 py-3">
-                    <span className="font-display text-xl font-bold text-slate-50 number">{formatScore(route.iav)}</span>
+                    <span className="font-display text-xl font-bold text-slate-50 number">{displayScoreValue(route.iav, percentiles.get(route.route_id)).text}</span>
+                    {displayScoreValue(route.iav, percentiles.get(route.route_id)).partial && <span className="block text-[9px] font-semibold text-orange-200">IAV parcial</span>}
                   </td>
                   <td className="px-2 py-3">
                     <div className="h-2 w-24 overflow-hidden rounded-full bg-slate-800">
@@ -53,8 +52,8 @@ export default function RoutesTable({ snapshot }: { snapshot: DecisionSnapshot |
                     <div className="metadata mt-1 number">{coverage}% · {scored}/{applicable.length}</div>
                   </td>
                   <td className="rounded-r-xl px-2 py-3">
-                    <span className={`inline-flex rounded-full border px-2 py-1 text-[10px] font-semibold ${badgeClass(route.status)}`}>
-                      {statusLabel(route.status)}
+                    <span data-testid={`indication-${route.route_id}`} className={`inline-flex rounded-full border px-2 py-1 text-[10px] font-semibold ${(percentiles.get(route.route_id) ?? 0) === best ? 'border-emerald-400/25 bg-emerald-400/10 text-emerald-200' : 'border-red-400/25 bg-red-400/10 text-red-200'}`}>
+                      Indicação {percentiles.get(route.route_id) ?? 0}%
                     </span>
                   </td>
                 </tr>

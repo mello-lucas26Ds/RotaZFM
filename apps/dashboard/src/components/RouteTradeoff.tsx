@@ -3,7 +3,7 @@
 import { AlertTriangle, Clock3, Scale, ShieldAlert } from 'lucide-react';
 import type { DecisionSnapshot } from '@/lib/types';
 import { compareTradeoffs, indicationPercentile, summarizeRoute } from '@/lib/tradeoff';
-import { DIMENSION_LABELS, formatDateTime, formatHours, formatKm, formatScore, routeShortName, statusLabel, statusTone } from '@/lib/dashboard-utils';
+import { DIMENSION_LABELS, displayScoreValue, formatDateTime, formatHours, formatKm, formatScore, riverCaveat, routeShortName, statusLabel, statusTone } from '@/lib/dashboard-utils';
 
 const toneClasses: Record<string, string> = {
   success: 'border-emerald-300/20 bg-emerald-400/10 text-emerald-100',
@@ -48,10 +48,10 @@ export default function RouteTradeoff({ snapshot, selectedRouteId, onSelectRoute
               </div>
 
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="rounded-2xl bg-slate-950/45 p-3"><div className="metadata">IAV</div><div className="number mt-1 text-3xl font-bold text-cyan-100">{formatScore(route.iav)}</div>{route.iav === null && <div className="text-[10px] text-orange-200">IAV parcial</div>}</div>
+                <div className="rounded-2xl bg-slate-950/45 p-3"><div className="metadata">IAV</div><div className="number mt-1 text-3xl font-bold text-cyan-100" data-testid={`iav-display-${route.route_id}`}>{displayScoreValue(route.iav, percentile).text}</div>{displayScoreValue(route.iav, percentile).partial && <div className="text-[10px] text-orange-200">IAV parcial · percentil de indicação</div>}</div>
                 <div className="rounded-2xl bg-slate-950/45 p-3"><div className="metadata">Distância</div><div className="number mt-1 text-xl font-bold">{formatKm(route.approx_distance_km)}</div></div>
                 <div className="rounded-2xl bg-slate-950/45 p-3"><div className="metadata flex items-center gap-1">ETA estimada <span className="inline-flex h-3.5 w-3.5 cursor-help items-center justify-center rounded-full border border-cyan-300/30 text-[8px] text-cyan-300" title="Estimated Time of Arrival — método: distância aproximada ÷ velocidade modal-base + manuseio, por trecho; faixa min–max reflete condição seca vs. chuva; valores aproximados, não é cotação nem previsão de trânsito">i</span></div><div className="number mt-1 flex items-center gap-1 text-xl font-bold"><Clock3 className="h-4 w-4 text-cyan-300" aria-hidden />{formatHours(item.etaHours)}{typeof item.route.eta_min_hours === 'number' && item.route.eta_min_hours !== item.route.eta_max_hours ? <span className="ml-1 text-xs font-normal text-slate-400">até {formatHours(item.route.eta_max_hours ?? null)}</span> : null}</div></div>
-                <div className="rounded-2xl bg-slate-950/45 p-3"><div className="metadata">Cobertura real</div><div className="number mt-1 text-xl font-bold">{item.coveragePct}%</div><div className="text-[10px] text-slate-500">{item.scoredCount}/{item.applicableCount} dimensões</div></div>
+                <div className="rounded-2xl bg-slate-950/45 p-3"><div className="metadata flex items-center gap-1">Cobertura real</div><div className="number mt-1 text-xl font-bold">{item.coveragePct}%</div><div className="flex items-center gap-1 text-[10px] text-slate-500">{item.scoredCount}/{item.applicableCount} dimensões <span className="inline-flex h-3.5 w-3.5 cursor-help items-center justify-center rounded-full border border-cyan-300/30 text-[8px] text-cyan-300" title="O total é dimensões aplicáveis × segmentos da rota — por isso difere entre rotas (ex.: 25 vs 21). Trechos fluviais avaliam 5 dimensões (inclui nível do rio) e rodoviários 4. O numerador conta as dimensões confirmadas com score; o restante permanece pendente/NAO_AVALIAVEL, nunca inventado.">i</span></div></div>
               </div>
 
               <div className="mt-3 rounded-2xl border border-cyan-300/10 bg-slate-950/35 p-3">
@@ -68,12 +68,19 @@ export default function RouteTradeoff({ snapshot, selectedRouteId, onSelectRoute
               <div className="mt-3 space-y-2">
                 {item.dimensions.map((dimension) => {
                   const stale = typeof dimension.freshness_hours === 'number' && dimension.freshness_hours > 24;
+                  const river = dimension.key === 'nivel' ? riverCaveat(dimension.effective_from) : null;
+                  const riverTone = river?.tone === 'success' ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-200' : river?.tone === 'warning' ? 'border-amber-400/30 bg-amber-400/10 text-amber-200' : 'border-red-400/30 bg-red-400/10 text-red-200';
                   return (
                     <div key={dimension.key} className="grid grid-cols-[120px_42px_64px_minmax(0,1fr)] items-center gap-2 rounded-xl bg-slate-950/30 px-3 py-2 text-xs">
                       <span className="font-semibold text-slate-200">{DIMENSION_LABELS[dimension.key]}</span>
                       <span className="metadata">{(dimension.weight * 100).toFixed(0)}%</span>
                       <span className={`number font-bold ${numericColor(dimension.score)}`}>{formatScore(dimension.score)}{dimension.key === 'restricao' && dimension.pbtc_kg ? <span className="block text-[9px] font-semibold text-orange-200">PBTC {(dimension.pbtc_kg / 1000).toLocaleString('pt-BR')} t{dimension.baseline ? ' — baseline federal' : ''}</span> : null}</span>
-                      <span className="truncate text-slate-500" title={dimension.source}>{dimension.source ?? dimension.reason ?? 'sem fonte'} · {dimension.freshness_hours != null ? `${dimension.freshness_hours.toFixed(1)}h` : 'sem frescor'}{stale ? ' · stale' : ''}</span>
+                      <span className="truncate text-slate-500" title={dimension.source}>
+                        {river ? (
+                          <span data-testid="river-caveat" className={`mr-1 inline-flex rounded-full border px-1.5 py-0.5 text-[9px] font-semibold ${riverTone}`}>{river.text}</span>
+                        ) : null}
+                        {dimension.source ?? dimension.reason ?? 'sem fonte'} · {dimension.freshness_hours != null ? `${dimension.freshness_hours.toFixed(1)}h` : 'sem frescor'}{stale ? ' · stale' : ''}
+                      </span>
                     </div>
                   );
                 })}

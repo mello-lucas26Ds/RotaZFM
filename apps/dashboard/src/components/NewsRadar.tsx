@@ -1,6 +1,6 @@
 import { ExternalLink, Radio } from 'lucide-react';
 import type { NewsItem } from '@/lib/types';
-import { formatDateTime, statusLabel } from '@/lib/dashboard-utils';
+import { filterTodayNews, formatDateTime, manausToday, statusLabel } from '@/lib/dashboard-utils';
 
 function semanticTags(item: NewsItem) {
   const tags = [statusLabel(item.confirmation_status)];
@@ -12,6 +12,9 @@ function semanticTags(item: NewsItem) {
 }
 
 export default function NewsRadar({ noticias }: { noticias: NewsItem[] }) {
+  const today = manausToday();
+  const todays = filterTodayNews(noticias, today);
+  
   return (
     <section id="radar-noticias" className="bento-card p-4 xl:col-span-4" aria-labelledby="news-title">
       <div className="flex items-start justify-between gap-3">
@@ -22,11 +25,11 @@ export default function NewsRadar({ noticias }: { noticias: NewsItem[] }) {
           </h2>
           <p className="metadata mt-1">Contexto semântico; notícia não confirmada nunca vira bloqueio.</p>
         </div>
-        <span className="metadata number">{noticias.length} itens</span>
+        <span className="metadata number">{todays.length} itens hoje</span>
       </div>
 
       <div className="mt-4 max-h-[320px] space-y-3 overflow-y-auto pr-1">
-        {noticias.map((item) => (
+        {todays.map((item) => (
           <article key={item.evidence_id} className="rounded-2xl border border-cyan-300/10 bg-slate-950/28 p-3 transition hover:border-cyan-300/25">
             <div className="flex flex-wrap gap-1.5">
               {semanticTags(item).map((tag) => (
@@ -47,9 +50,9 @@ export default function NewsRadar({ noticias }: { noticias: NewsItem[] }) {
             </div>
           </article>
         ))}
-        {noticias.length === 0 && (
+        {todays.length === 0 && (
           <div className="rounded-2xl border border-dashed border-slate-700 p-6 text-center text-sm text-slate-400">
-            Nenhuma notícia contextual carregada.
+            Sem notícias publicadas hoje{noticias.length > 0 ? ` — ${noticias.length} item(ns) de outros dias fora do filtro estrito` : ''}.
           </div>
         )}
       </div>

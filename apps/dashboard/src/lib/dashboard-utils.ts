@@ -130,3 +130,51 @@ export function deriveSeries(snapshot?: DecisionSnapshot | null) {
   });
   return { labels, series };
 }
+
+// Percentil de indicação no lugar do "—": quando o IAV é null mas existe percentil,
+// exibe o percentil com selo de parcial; "—" só quando nem percentil existe.
+export function displayScoreValue(iav: number | null | undefined, percentile?: number | null) {
+  if (Number.isFinite(iav)) return { text: String(Math.round(iav as number)), partial: false };
+  if (Number.isFinite(percentile)) return { text: `${Math.round(percentile as number)}%`, partial: true };
+  return { text: '—', partial: false };
+}
+
+export function newsDay(item: { published_at?: string | null; collected_at?: string | null }) {
+  return (item.published_at ?? item.collected_at ?? '').slice(0, 10);
+}
+
+// Filtro estrito do radar: só itens publicados/coletados na data da consulta — sem fallback d-1.
+export function filterTodayNews<T extends { published_at?: string | null; collected_at?: string | null }>(noticias: T[], today: string) {
+  return noticias.filter((item) => newsDay(item) === today);
+}
+
+export function manausToday() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Manaus', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+
+// Idade real do boletim do rio em horas, a partir da data observada (effective_from) até agora.
+export function riverAgeHours(effectiveFrom?: string | null, now: Date = new Date()) {
+  if (!effectiveFrom) return null;
+  const base = Date.parse(`${effectiveFrom.slice(0, 10)}T12:00:00-04:00`);
+  if (Number.isNaN(base)) return null;
+  return Math.max(0, (now.getTime() - base) / 3_600_000);
+}
+
+export function riverFreshnessTone(ageHours: number | null) {
+  if (ageHours === null) return 'neutral';
+  if (ageHours <= 24) return 'success';
+  if (ageHours <= 72) return 'warning';
+  return 'danger';
+}
+
+export function riverCaveat(effectiveFrom?: string | null, now: Date = new Date()) {
+  if (!effectiveFrom) return null;
+  const [year, month, day] = effectiveFrom.slice(0, 10).split('-');
+  const ageHours = riverAgeHours(effectiveFrom, now);
+  const days = ageHours === null ? null : Math.floor(ageHours / 24);
+  return {
+    text: `Boletim ANA de ${day}/${month} — último disponível${days !== null && days > 0 ? ` (há ${days} dia${days > 1 ? 's' : ''})` : ' (hoje)'}`,
+    tone: riverFreshnessTone(ageHours),
+    ageHours,
+  };
+}

@@ -40,7 +40,7 @@ function linesFeatureCollection(selectedRouteId: string, snapshot: DecisionSnaps
     type: 'FeatureCollection' as const,
     features: routes.map((route) => ({
       type: 'Feature' as const,
-      properties: { route_id: route.id, name: route.name, status: statusByRoute.get(route.id) ?? 'NAO_AVALIAVEL', selected: route.id === selectedRouteId ? 1 : 0 },
+      properties: { route_id: route.id, name: route.name, status: statusByRoute.get(route.id) ?? 'NAO_AVALIAVEL', selected: snapshot && route.id === selectedRouteId ? 1 : 0 },
       geometry: { type: 'LineString' as const, coordinates: route.coordinates },
     })),
   };

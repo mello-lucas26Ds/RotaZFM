@@ -3,7 +3,8 @@
 import { motion } from 'framer-motion';
 import { AlertTriangle, Database, Gauge, Ship, Timer, Truck } from 'lucide-react';
 import type { DecisionSnapshot, SourceStatus } from '@/lib/types';
-import { criticalAlertCount, formatHours, formatScore, freshnessHours, routeShortName, sourceSummary } from '@/lib/dashboard-utils';
+import { criticalAlertCount, displayScoreValue, formatHours, freshnessHours, routeShortName, sourceSummary } from '@/lib/dashboard-utils';
+import { percentileForRoute } from '@/lib/tradeoff';
 
 function KpiCard({ icon, label, value, detail, alert = false, index }: { icon: React.ReactNode; label: string; value: string; detail: string; alert?: boolean; index: number }) {
   return (
@@ -46,20 +47,27 @@ function etaDetail(snapshot: DecisionSnapshot | null) {
 export default function KpiCards({ snapshot, fontes }: { snapshot: DecisionSnapshot | null; fontes: SourceStatus[] }) {
   const br319 = snapshot?.routes.find((route) => route.route_id.includes('br-319'));
   const fluvial = snapshot?.routes.find((route) => !route.route_id.includes('br-319'));
+  const allRoutes = snapshot?.routes ?? [];
+  const scoreOf = (route: typeof br319) => {
+    if (!route) return { text: '—', partial: false };
+    return displayScoreValue(route.iav, percentileForRoute(route, allRoutes));
+  };
+  const fluvialScore = scoreOf(fluvial);
+  const br319Score = scoreOf(br319);
   const sources = sourceSummary(fontes);
   const cards = [
     {
       icon: <Ship aria-hidden className="h-4 w-4" />,
       label: 'IAV Manaus–Santarém',
-      value: formatScore(fluvial?.iav),
-      detail: fluvial ? `${routeShortName(fluvial)} · ${fluvial.status}` : 'aguardando consulta',
+      value: fluvialScore.text,
+      detail: fluvial ? `${routeShortName(fluvial)} · ${fluvial.status}${fluvialScore.partial ? ' · IAV parcial' : ''}` : 'aguardando consulta',
       alert: fluvial?.status === 'NAO_VIAVEL',
     },
     {
       icon: <Truck aria-hidden className="h-4 w-4" />,
       label: 'IAV BR-319 + SP',
-      value: formatScore(br319?.iav),
-      detail: br319 ? `${routeShortName(br319)} · ${br319.status}` : 'aguardando consulta',
+      value: br319Score.text,
+      detail: br319 ? `${routeShortName(br319)} · ${br319.status}${br319Score.partial ? ' · IAV parcial' : ''}` : 'aguardando consulta',
       alert: br319?.status === 'NAO_VIAVEL' || br319?.status === 'NAO_AVALIAVEL',
     },
     {

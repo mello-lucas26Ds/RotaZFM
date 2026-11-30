@@ -33,7 +33,7 @@ export default function MapCard({ snapshot, selectedRouteId }: { snapshot: Decis
           </button>
         </div>
       </div>
-      {mode === 'geo' ? <CorredorGeoMap snapshot={snapshot} selectedRouteId={selectedRouteId} /> : <LogisticsHeatmap />}
+      {mode === 'geo' ? <CorredorGeoMap snapshot={snapshot} selectedRouteId={selectedRouteId} /> : <LogisticsHeatmap snapshot={snapshot} />}
     </section>
   );
 }

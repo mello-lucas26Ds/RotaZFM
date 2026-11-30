@@ -93,6 +93,12 @@ export function indicationPercentile(item: TradeoffRoute, all: TradeoffRoute[]):
   return Math.max(0, Math.min(100, score));
 }
 
+export function percentileForRoute(route: RouteAssessment, allRoutes: RouteAssessment[]): number {
+  const summaries = allRoutes.map(summarizeRoute);
+  const item = summaries.find((summary) => summary.route.route_id === route.route_id) ?? summarizeRoute(route);
+  return indicationPercentile(item, summaries);
+}
+
 export function compareTradeoffs(left: TradeoffRoute, right: TradeoffRoute) {
   const candidates = [left, right];
   const withoutBlockers = candidates.filter((item) => item.hardBlockerCount === 0);
