@@ -264,3 +264,79 @@ test('paridade: trecho Cuiabá→SP tem fatos idênticos nas duas rotas', () => 
     assert.deepEqual(fa, fb, `fatos divergem entre ${a} e ${b}`);
   }
 });
+
+test('matriz PBTC exaustiva: 12/14/16/17/18/20/23/25 mil kg × nov–mai vs jun–out', () => {
+  const fixtureFiles = loadFixtureFiles(REAL_DIR);
+  const run = (peso, data) => {
+    const query = { origem: 'MANAUS', destino: 'SAO_PAULO', data_embarque: data, carga: { tipo: 'SECA', peso_bruto_total_kg: peso, quantidade_caminhoes: 1 } };
+    const input = buildDecisionInput({ query, fixtureFiles });
+    const snap = createDecisionSnapshot({ query, catalog: input.catalog, facts: input.facts, blockers: input.blockers, relatedNews: input.relatedNews, referenceDate: data });
+    return snap.blockers.some((b) => b.segment_id === 'r1-s2-floresta-br319');
+  };
+  // BR-319: 17 t nov–mai / 23 t jun–out (Port. 5.455/2022) — menor limite aplicável vence
+  const novMai = '2026-11-30';
+  const junOut = '2026-07-15';
+  const esperado = [
+    [12000, false, false],
+    [14000, false, false],
+    [16000, false, false],
+    [17000, false, false], // no limite exato passa: peso <= limite não bloqueia
+    [18000, true, false],  // excede 17t em nov–mai, passa em jun–out (<23t)
+    [20000, true, false],
+    [23000, true, false],  // no limite 23t de jun–out passa
+    [25000, true, true],   // excede as duas janelas
+  ];
+  for (const [peso, novMaiBloqueia, junOutBloqueia] of esperado) {
+    assert.equal(run(peso, novMai), novMaiBloqueia, `${peso} kg em nov–mai`);
+    assert.equal(run(peso, junOut), junOutBloqueia, `${peso} kg em jun–out`);
+  }
+});
+
+test('excedente pondera na restrição: score cai proporcionalmente ao excesso de peso', () => {
+  const fixtureFiles = loadFixtureFiles(REAL_DIR);
+  const make = (peso) => {
+    const query = { origem: 'MANAUS', destino: 'SAO_PAULO', data_embarque: '2026-11-30', carga: { tipo: 'SECA', peso_bruto_total_kg: peso, quantidade_caminhoes: 1 } };
+    return buildDecisionInput({ query, fixtureFiles });
+  };
+  const dentro = make(10000);
+  const fora = make(25000);
+  const restricao = (input) => input.facts.filter((fact) => fact.dimension === 'restricao' && Number.isFinite(fact.pbtc_kg) && fact.pbtc_kg < 25000 && Number.isFinite(fact.score));
+  const dentroScores = new Map(restricao(dentro).map((fact) => [`${fact.route_id}/${fact.segment_id}`, fact.score]));
+  const foraScores = restricao(fora);
+  assert.ok(foraScores.length > 0);
+  for (const fact of foraScores) {
+    const base = dentroScores.get(`${fact.route_id}/${fact.segment_id}`);
+    if (base === undefined) continue;
+    assert.ok(fact.score <= base, `score com excesso (${fact.score}) não pode ser maior que sem excesso (${base})`);
+    assert.equal(typeof fact.weight_excess_penalty, 'number', 'penalidade registrada no fato');
+  }
+});
+
+test('rio: data além da vigência usa último boletim válido, nunca FORA_DE_VIGENCIA havendo boletim', () => {
+  const fixtureFiles = loadFixtureFiles(REAL_DIR);
+  // 02/12 está além do effective_until do boletim de 27/11 (+2 dias = 29/11)
+  const data = '2026-12-02';
+  const query = { origem: 'MANAUS', destino: 'SAO_PAULO', data_embarque: data, carga: { tipo: 'SECA', peso_bruto_total_kg: 10000, quantidade_caminhoes: 1 } };
+  const input = buildDecisionInput({ query, fixtureFiles });
+  const snap = createDecisionSnapshot({ query, catalog: input.catalog, facts: input.facts, blockers: input.blockers, relatedNews: input.relatedNews, referenceDate: data });
+  const niveis = snap.routes.flatMap((route) => route.segments).map((segment) => segment.dimensions?.nivel).filter((dim) => dim && dim.status !== 'NAO_APLICAVEL');
+  assert.ok(niveis.length >= 2, 'trechos fluviais avaliam nível');
+  for (const dim of niveis) {
+    assert.notEqual(dim.reason, 'FORA_DE_VIGENCIA', 'havendo boletim no histórico nunca é FORA_DE_VIGENCIA');
+    assert.ok(Number.isFinite(dim.score), `nível deve ter score do último boletim, obteve ${dim.score} (${dim.reason})`);
+    assert.equal(dim.vigencia_fallback, true, 'ressalva de fallback de vigência marcada');
+  }
+});
+
+test('rio: segunda/sábado/domingo também caem no último boletim válido', () => {
+  const fixtureFiles = loadFixtureFiles(REAL_DIR);
+  for (const data of ['2026-11-28', '2026-11-29', '2026-11-30']) {
+    const query = { origem: 'MANAUS', destino: 'SAO_PAULO', data_embarque: data, carga: { tipo: 'SECA', peso_bruto_total_kg: 10000, quantidade_caminhoes: 1 } };
+    const input = buildDecisionInput({ query, fixtureFiles });
+    const snap = createDecisionSnapshot({ query, catalog: input.catalog, facts: input.facts, blockers: input.blockers, relatedNews: input.relatedNews, referenceDate: data });
+    const nivel = snap.routes.flatMap((route) => route.segments).map((segment) => segment.dimensions?.nivel).find((dim) => dim && dim.status !== 'NAO_APLICAVEL');
+    assert.ok(nivel, `${data}: existe avaliação de nível`);
+    assert.notEqual(nivel.reason, 'FORA_DE_VIGENCIA', `${data}: nunca FORA_DE_VIGENCIA`);
+    assert.ok(Number.isFinite(nivel.score), `${data}: score presente`);
+  }
+});
