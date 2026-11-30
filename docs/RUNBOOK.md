@@ -89,3 +89,7 @@ Em produção (`NODE_ENV=production` ou `VERCEL_ENV=production`), se nenhum toke
 `sk_tester_osboitata2911` é uma credencial pública de demonstração (documentada no README), configurada via env var `DASHBOARD_DEMO_TOKENS` na Vercel — nunca hardcoded. Ela só libera leitura/consulta (`/api/v1/viabilidade`, `/api/v1/fontes`, `/api/v1/noticias`); não existem endpoints de escrita, admin ou ingestão expostos. Rate limit de 60 req/min por chave/IP aplica-se a ela como a qualquer token.
 
 **Como revogar após o hackathon:** remover o valor da env var `DASHBOARD_DEMO_TOKENS` (e/ou `DASHBOARD_AUTH_TOKEN`/`IAV_MCP_API_KEYS` onde também estiver) no painel da Vercel → Deployments → Redeploy. Sem redeploy o valor antigo continua ativo no build anterior.
+
+## Rate limit do dashboard — limitação serverless
+
+O rate limit de 60 req/min por token/IP nas rotas `/api/v1/*` é em memória por instância serverless. Na Vercel, requisições são distribuídas entre múltiplos isolados, então o limite é best-effort: protege contra abuso simples vindo de uma mesma instância, mas não é um limite distribuído rigoroso. Para limite estrito seria necessário store externo (ex.: Upstash) — fora do escopo do MVP, registrado como limitação conhecida.
