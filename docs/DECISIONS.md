@@ -284,3 +284,12 @@ Data de abertura: 09/11/2026
 - **Radar**: filtro estrito por `published_at`/`collected_at` na data da consulta (hoje, Manaus); sem fallback d-1 — dia vazio exibe "Sem notícias publicadas hoje".
 - **Caches verificados (30/11/2026)**: APIs do dashboard são `force-dynamic` (sem cache de CDN obsoleto); workflow diário não usa cache de dependências; dados só ficam velhos se o refresh diário falhar — by design, nada a corrigir.
 - **Dimensões 25 vs 21**: o total é dimensões aplicáveis × segmentos da rota (fluvial avalia 5, rodoviário 4; rotas têm 6 e 5 trechos) — tooltip (i) no card de cobertura documenta.
+
+## DEC-034 — MCP público: Worker Cloudflare como proxy fino da API Vercel (30/11/2026)
+
+- **Arquitetura**: o MCP público é um Cloudflare Worker (`apps/mcp/worker`, nome `rotazfm-mcp`) que NÃO porta o motor IAV. Ele valida Bearer (timing-safe via digest SHA-256 + comparação constant-time), aplica rate limit de 60/min por chave, valida os argumentos da tool e repassa `tools/call consultar_viabilidade` intacto para `https://rotazfm-dashboard.vercel.app/api/v1/viabilidade`, devolvendo o snapshot sem transformação. A Vercel é a fonte única de verdade — zero duplicação de lógica.
+- **Motivo**: portar o motor para o Worker duplicaria o domínio e criaria risco de divergência de resultados entre MCP e dashboard. Proxy fino garante consistência bit-a-bit (teste de consistência na bateria).
+- **Contrato**: mesmo envelope JSON-RPC do MCP local (`initialize`, `ping`, `tools/list`, `tools/call`; erros `-32600/-32601/-32602`, 401/429/405). Resposta inclui `structuredContent` com o snapshot completo.
+- **Limitações aceitas**: transporte POST JSON sem SSE; rate limit em memória por isolado (best-effort, igual ao dashboard); dependência da Vercel — se a Vercel cair, o MCP cai junto (documentado no README).
+- **Credenciais**: chaves via secret `IAV_MCP_API_KEYS` no Worker (nunca no código nem no wrangler.toml); chave demo pública `sk_tester_osboitata2911` incluída — read-only por design, revogável.
+- **Subdomínio**: `rotazfm.workers.dev` criado via API em 30/11/2026; URL pública `https://rotazfm-mcp.rotazfm.workers.dev/mcp`.
