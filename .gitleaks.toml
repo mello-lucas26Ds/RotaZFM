@@ -1,0 +1,21 @@
+title = "RotaZFM gitleaks config"
+
+[extend]
+useDefault = true
+
+# Public demo credential — intentional, documented in README (read-only, rate-limited, revocable via env var)
+[[rules]]
+id = "rotazfm-demo-key"
+description = "Public demo credential — intentional"
+regex = '''sk_tester_osboitata2911'''
+keywords = ["sk_tester_osboitata2911"]
+
+[allowlist]
+description = "RotaZFM intentional allowlist"
+regexes = [
+  '''sk_tester_osboitata2911''',
+]
+paths = [
+  '''README.md''',
+  '''docs/RUNBOOK.md''',
+]

@@ -79,3 +79,13 @@ Variáveis relevantes:
 - DNIT PNCT/ICM deram timeout/`FETCH_ERROR` a partir da VM; fixtures/fallback permanecem e o probe registra warning por fonte.
 - Pesos do IAV são injetáveis por `IAV_WEIGHTS_JSON` na API/MCP e documentados em `docs/pesos.md`; não há runner dedicado de sensibilidade neste PR.
 - Nível do rio usa boletim ANA gov.br/PDF via `scripts/extract-ana-boletim.py`; não há credencial ANA.
+
+## Produção exige DASHBOARD_AUTH_TOKEN
+
+Em produção (`NODE_ENV=production` ou `VERCEL_ENV=production`), se nenhum token estiver configurado (`DASHBOARD_AUTH_TOKEN`, `IAV_MCP_API_KEYS` e `DASHBOARD_DEMO_TOKENS` todos vazios), as rotas `/api/v1/*` recusam requests com `503 DASHBOARD_MISCONFIGURED` — fail-open existe apenas em desenvolvimento local, com aviso no log. Confirmar na Vercel que `DASHBOARD_AUTH_TOKEN` está setada para Production antes de qualquer deploy.
+
+## Chave pública de demo
+
+`sk_tester_osboitata2911` é uma credencial pública de demonstração (documentada no README), configurada via env var `DASHBOARD_DEMO_TOKENS` na Vercel — nunca hardcoded. Ela só libera leitura/consulta (`/api/v1/viabilidade`, `/api/v1/fontes`, `/api/v1/noticias`); não existem endpoints de escrita, admin ou ingestão expostos. Rate limit de 60 req/min por chave/IP aplica-se a ela como a qualquer token.
+
+**Como revogar após o hackathon:** remover o valor da env var `DASHBOARD_DEMO_TOKENS` (e/ou `DASHBOARD_AUTH_TOKEN`/`IAV_MCP_API_KEYS` onde também estiver) no painel da Vercel → Deployments → Redeploy. Sem redeploy o valor antigo continua ativo no build anterior.

@@ -13,8 +13,16 @@ Decision support for freight leaving the Manaus Industrial Pole (PIM/ZFM): for a
 *20s PoC: edit weight without recalculating → Consultar → green/red decision cards with percentiles, river level, ETA tooltip, operational map.*
 
 - **Live dashboard:** https://rotazfm-dashboard.vercel.app
-- Access requires the `DASHBOARD_AUTH_TOKEN` (login screen) — the same token authenticates API calls as `Authorization: Bearer`.
 - Views: command center, route comparison, operational map, news radar, sources.
+
+## Demo access
+
+Live dashboard: https://rotazfm-dashboard.vercel.app
+
+Demo key (read-only, rate-limited): `sk_tester_osboitata2911`
+
+Paste it in the dashboard token field to explore the two corridors.
+This is a public demo credential for evaluation — it can be revoked at any time. It only grants read/consultation access; there are no write, admin or ingestion endpoints exposed.
 
 ## 4. Problem & Scope
 
@@ -78,7 +86,13 @@ npm run build --workspace @rotazfm/dashboard
 
 ## 12. Security & Governance
 
-- Secrets only via environment variables; never printed, committed or exposed.
+- Bearer authentication with timing-safe comparison (SHA-256 fingerprint + `timingSafeEqual`); authentication fail-open is disabled in production (503 when unconfigured).
+- Secrets only via environment variables; `.env` never committed (`.gitignore` + gitleaks scan of full history).
+- Data is 100% public (ANA, INMET, DNIT, RSS news) — no PII collected, stored or displayed, aligned with LGPD.
+- Rate limits: 60 req/min per key/IP on dashboard API routes, 10 req/min and 20 req/day per external source (ANA, INMET, DNIT, Firecrawl), 60 req/min per MCP key.
+- Security headers enforced on every response (nosniff, DENY frame, strict referrer, permissions policy, HSTS).
+- Server-side input validation: weight (integer, bounded range), shipping date (ISO format), cargo type (whitelist) — off-contract values rejected with 400.
+- The public demo key is read-only and revocable at any time.
 - `NAO_AVALIAVEL` is a first-class honest answer — missing, stale or conflicting mandatory evidence is never replaced by invented values.
 - Token rotation: edit the Vercel env vars and **redeploy** — without redeploy the previous token stays live.
 

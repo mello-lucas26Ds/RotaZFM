@@ -15,14 +15,54 @@ function configuredTokens() {
   return [
     process.env.DASHBOARD_AUTH_TOKEN,
     ...(process.env.IAV_MCP_API_KEYS ?? '').split(','),
+    ...(process.env.DASHBOARD_DEMO_TOKENS ?? '').split(','),
   ]
     .map((value) => value?.trim())
     .filter((value): value is string => Boolean(value));
 }
 
+function isProduction() {
+  return process.env.NODE_ENV === 'production' || process.env.VERCEL_ENV === 'production';
+}
+
+const rateLimitBuckets = new Map<string, { count: number; resetAt: number }>();
+const RATE_LIMIT_PER_MINUTE = 60;
+
+function rateLimited(request: NextRequest) {
+  const key =
+    request.headers.get('authorization')?.trim() ||
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    'anonymous';
+  const now = Date.now();
+  const bucket = rateLimitBuckets.get(key);
+  if (!bucket || now >= bucket.resetAt) {
+    rateLimitBuckets.set(key, { count: 1, resetAt: now + 60_000 });
+    return false;
+  }
+  bucket.count += 1;
+  return bucket.count > RATE_LIMIT_PER_MINUTE;
+}
+
 export function authorizeDashboardApi(request: NextRequest) {
   const tokens = configuredTokens();
-  if (tokens.length === 0) return null;
+  if (tokens.length === 0) {
+    if (isProduction()) {
+      console.error('DASHBOARD_AUTH_TOKEN não configurado — recusando request em produção');
+      return NextResponse.json(
+        { error: { code: 'DASHBOARD_MISCONFIGURED', message: 'Autenticação não configurada no servidor' } },
+        { status: 503 },
+      );
+    }
+    console.warn('DASHBOARD_AUTH_TOKEN ausente — acesso livre apenas em desenvolvimento local');
+    return null;
+  }
+
+  if (rateLimited(request)) {
+    return NextResponse.json(
+      { error: { code: 'RATE_LIMITED', message: 'Limite de 60 requisições por minuto excedido' } },
+      { status: 429, headers: { 'retry-after': '60' } },
+    );
+  }
 
   const match = /^Bearer\s+(.+)$/i.exec(request.headers.get('authorization')?.trim() ?? '');
   const provided = match?.[1]?.trim();
