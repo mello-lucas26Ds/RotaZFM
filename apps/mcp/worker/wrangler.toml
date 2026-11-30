@@ -7,3 +7,11 @@ VERCEL_API_URL = "https://rotazfm-dashboard.vercel.app/api/v1/viabilidade"
 
 # Secrets (never commit values):
 #   IAV_MCP_API_KEYS — comma separated bearer keys, set via Cloudflare API or `wrangler secret put`
+
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiter"]

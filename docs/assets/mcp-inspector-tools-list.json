@@ -1,0 +1,58 @@
+{
+  "tools": [
+    {
+      "name": "consultar_viabilidade",
+      "description": "Avalia a viabilidade de rotas do Polo Industrial de Manaus para uma consulta IavQuery e retorna o DecisionSnapshot determinístico do RotaZFM.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "origem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "destino": {
+            "type": "string",
+            "minLength": 1
+          },
+          "data_embarque": {
+            "type": "string",
+            "format": "date"
+          },
+          "carga": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "tipo",
+              "peso_bruto_total_kg"
+            ],
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "enum": [
+                  "SECA",
+                  "CONTEINERIZADA"
+                ]
+              },
+              "peso_bruto_total_kg": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 99999
+              },
+              "quantidade_caminhoes": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "required": [
+          "origem",
+          "destino",
+          "data_embarque",
+          "carga"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

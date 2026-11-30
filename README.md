@@ -85,7 +85,14 @@ Success criterion: you should see the IAV of both routes printed with the five d
 
 ## MCP usage
 
-AI agents consume the same engine through a Model Context Protocol server. Local endpoint: `POST http://localhost:3002/mcp` (start with `npm run dev --workspace @rotazfm/mcp`). A public hosted endpoint is in publication; this section documents the local contract, which is identical.
+AI agents consume the same engine through a Model Context Protocol server, already live on Cloudflare:
+
+```
+POST https://rotazfm-mcp.rotazfm.workers.dev/mcp
+Authorization: Bearer sk_tester_osboitata2911
+```
+
+The public server is a thin Cloudflare Worker proxy: it authenticates, rate limits and forwards `tools/call consultar_viabilidade` to the engine API on Vercel, returning the snapshot untouched. The engine itself is never duplicated, so agents, dashboard and API always read the same answer. For local development the identical contract is served at `POST http://localhost:3002/mcp` (`npm run dev --workspace @rotazfm/mcp`).
 
 Authentication: `Authorization: Bearer <key>` against keys configured in `IAV_MCP_API_KEYS`. The demo key `sk_tester_osboitata2911` is accepted with its own rate limit.
 
@@ -155,7 +162,7 @@ Claude Desktop config:
 {
   "mcpServers": {
     "rotazfm": {
-      "url": "http://localhost:3002/mcp",
+      "url": "https://rotazfm-mcp.rotazfm.workers.dev/mcp",
       "headers": { "Authorization": "Bearer sk_tester_osboitata2911" }
     }
   }
@@ -168,7 +175,7 @@ Cursor config (`.cursor/mcp.json`):
 {
   "mcpServers": {
     "rotazfm": {
-      "url": "http://localhost:3002/mcp",
+      "url": "https://rotazfm-mcp.rotazfm.workers.dev/mcp",
       "headers": { "Authorization": "Bearer sk_tester_osboitata2911" }
     }
   }

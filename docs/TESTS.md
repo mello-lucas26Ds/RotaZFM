@@ -149,3 +149,74 @@ Formato obrigatório por entrada: ID, data/ambiente, comando, esperado vs obtido
 
 - ingestion: simulação PBTC 12k/14k/20k/25k kg × janelas sazonais; paridade Cuiabá→SP; baseline federal com precedência.
 - Cobertura manual/E2E validada em produção: login por token, consulta com 50.000 kg, bloqueio PBTC 17t na BR-319, baseline federal 57t nos demais, mapa GeoJSON Santarém/BR-163.
+
+---
+
+## Bateria MCP Cloudflare (30/11/2026) — URL pública https://rotazfm-mcp.rotazfm.workers.dev/mcp
+
+### MCP-AUTH-01 — 401 sem Bearer
+- Data/ambiente: 30/11/2026 19:05, Cloudflare URL pública
+- Comando: `curl -X POST .../mcp` com envelope `initialize`, sem header Authorization
+- Esperado: 401 | Obtido: HTTP 401
+- Veredito: **PASS**
+
+### MCP-AUTH-02 — 401 com key inválida
+- Data/ambiente: 30/11/2026 19:05, Cloudflare URL pública
+- Comando: mesmo envelope com `Bearer wrong-key`
+- Esperado: 401 | Obtido: HTTP 401
+- Veredito: **PASS**
+
+### MCP-AUTH-03 — 200 com chave demo
+- Data/ambiente: 30/11/2026 19:05, Cloudflare URL pública
+- Comando: `initialize` com `Bearer sk_tester_osboitata2911`
+- Esperado: 200 com protocolVersion e serverInfo
+- Obtido: HTTP 200 `{"protocolVersion":"2025-06-18","serverInfo":{"name":"rotazfm-mcp","version":"1.0.0-cloudflare"}}`
+- Veredito: **PASS**
+
+### MCP-TOOLS-01 — tools/list expõe consultar_viabilidade
+- Data/ambiente: 30/11/2026 19:05, Cloudflare URL pública
+- Comando: `tools/list` autenticado
+- Esperado: schema completo da tool | Obtido: `['consultar_viabilidade']` com inputSchema IavQuery
+- Veredito: **PASS**
+
+### MCP-ERR-01/02/03 — erros de protocolo
+- Data/ambiente: 30/11/2026 19:05, Cloudflare URL pública
+- Comandos: método desconhecido `foo/bar`; tool desconhecida `nope`; params inválidos (data "bad", tipo "X", peso -1)
+- Esperado: -32601 / -32601 / -32602 | Obtido: -32601 / -32601 / -32602 com 3 detalhes de validação
+- Veredito: **PASS**
+
+### MCP-PBTC-01 — 12.000 kg passa nas duas rotas
+- Data/ambiente: 30/11/2026 19:06, Cloudflare URL pública, embarque 01/12 (janela nov–mai, 17t)
+- Comando: `tools/call consultar_viabilidade` com 12.000 kg
+- Esperado: zero bloqueios PBTC | Obtido: blockers=0 nas duas rotas
+- Veredito: **PASS**
+
+### MCP-PBTC-02 — 20.000 kg bloqueia BR-319 em nov–mai
+- Data/ambiente: 30/11/2026 19:06, mesma janela
+- Comando: idem com 20.000 kg
+- Esperado: bloqueio na BR-319, rota fluvial sem bloqueio | Obtido: rota-1 NAO_VIAVEL com 1 blocker (PESO excede 17t), rota-2 sem bloqueio
+- Veredito: **PASS**. Nota de cobertura: a janela jun–out não é consultável em produção porque o contrato limita embarque a hoje+4 dias; o caso 20t jun–out passa está provado na matriz unitária exaustiva (UNIT-INGEST-01)
+
+### MCP-PBTC-03 — 25.000 kg bloqueia BR-319
+- Data/ambiente: 30/11/2026 19:06, mesma janela
+- Esperado: bloqueio independente da janela | Obtido: rota-1 NAO_VIAVEL com blocker
+- Veredito: **PASS**
+
+### MCP-CONSISTENCY-01 — proxy fiel à API Vercel
+- Data/ambiente: 30/11/2026 19:07, Cloudflare vs Vercel direto
+- Comando: mesma query (25.000 kg, 01/12) via MCP e via POST direto na Vercel
+- Esperado: respostas idênticas | Obtido: byte-a-byte idênticas — 183.934 bytes, `identical: True`
+- Veredito: **PASS**
+
+### MCP-RATE-01 — 429 no estouro de 60/min
+- Data/ambiente: 30/11/2026 19:10, Cloudflare URL pública
+- Comando: 71 requests `ping` sequenciais na mesma chave
+- Esperado: 429 a partir da 61ª na janela | Obtido: 59× HTTP 200 + sanity 1×200 = 60 na janela, depois 11× HTTP 429 com `retry-after`
+- Veredito: **PASS** (histórico: FAIL → PASS — primeira versão em memória por isolado retornou 70×200; corrigido com Durable Object de contagem global no deploy `33091e97`, reexecutado com PASS)
+
+### MCP-INSPECTOR-01 — MCP Inspector oficial na URL pública
+- Data/ambiente: 30/11/2026 19:13, inspector CLI (@modelcontextprotocol/inspector) contra a URL pública
+- Comando: `--cli <url> --transport http --header "Authorization: Bearer sk_tester_osboitata2911" --method tools/list` e `--method tools/call`
+- Esperado: handshake + schema + snapshot real
+- Obtido: `tools/list` retornou consultar_viabilidade com schema completo; `tools/call` retornou snapshot real com 2 rotas, evidências de notícias reais datadas e frescor. Evidências: `docs/assets/mcp-inspector-tools-list.json` e `docs/assets/mcp-inspector-tools-call.json`
+- Veredito: **PASS** (histórico: primeira tentativa recebeu 429 do rate limit da bateria anterior — evidência incidental de que o limiter funciona; reexecutado após a janela com PASS)

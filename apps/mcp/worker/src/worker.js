@@ -38,19 +38,38 @@ const TOOLS = [
   },
 ];
 
-const rateWindows = new Map();
+// Strongly consistent fixed-window rate limiting: one Durable Object instance
+// per key, so the 60/min budget is global and not per isolate.
+export class RateLimiter {
+  constructor(state) {
+    this.state = state;
+  }
 
-function checkRateLimit(key, now = Date.now()) {
-  let entry = rateWindows.get(key);
-  if (!entry || now >= entry.resetAt) {
-    entry = { resetAt: now + RATE_WINDOW_MS, count: 0 };
-    rateWindows.set(key, entry);
+  async fetch() {
+    const now = Date.now();
+    const stored = (await this.state.storage.get('window')) ?? { resetAt: now + RATE_WINDOW_MS, count: 0 };
+    let entry = stored;
+    if (now >= entry.resetAt) {
+      entry = { resetAt: now + RATE_WINDOW_MS, count: 0 };
+    }
+    if (entry.count + 1 > DEFAULT_RATE_LIMIT) {
+      return Response.json({
+        allowed: false,
+        retryAfterSeconds: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)),
+      });
+    }
+    entry.count += 1;
+    await this.state.storage.put('window', entry);
+    return Response.json({ allowed: true });
   }
-  if (entry.count + 1 > DEFAULT_RATE_LIMIT) {
-    return { allowed: false, retryAfterSeconds: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)) };
-  }
-  entry.count += 1;
-  return { allowed: true };
+}
+
+async function checkRateLimit(env, key) {
+  const keyDigest = Array.from(await sha256Bytes(key)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  const id = env.RATE_LIMITER.idFromName(keyDigest);
+  const stub = env.RATE_LIMITER.get(id);
+  const response = await stub.fetch('https://rate-limiter.internal/check');
+  return response.json();
 }
 
 async function sha256Bytes(value) {
@@ -249,7 +268,7 @@ export default {
       return jsonResponse(401, { error: { code: 'UNAUTHORIZED', message: 'API key ausente ou inválida' } }, { 'www-authenticate': 'Bearer' });
     }
 
-    const verdict = checkRateLimit(bearerKey);
+    const verdict = await checkRateLimit(env, bearerKey);
     if (!verdict.allowed) {
       return jsonResponse(
         429,
