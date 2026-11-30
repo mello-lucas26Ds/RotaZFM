@@ -61,19 +61,20 @@ test('api: POST /v1/viabilidade retorna DecisionSnapshot para query válida', as
     const snapshot = await response.json();
     assert.equal(typeof snapshot.rule_version, 'string');
     assert.equal(typeof snapshot.scope_warning, 'string');
-    assert.equal(snapshot.catalog_version, '2026-11-23');
+    assert.match(snapshot.catalog_version, /^\d{4}-\d{2}-\d{2}$/);
     assert.equal(snapshot.routes.length, 2);
     assert.ok(Array.isArray(snapshot.missing_data));
     assert.ok(Array.isArray(snapshot.blockers));
     assert.ok(Array.isArray(snapshot.evidences));
     assert.ok(Array.isArray(snapshot.related_news));
 
+    const statuses = new Set(['VIAVEL', 'VIAVEL_COM_RESSALVAS', 'NAO_VIAVEL', 'NAO_AVALIAVEL']);
     for (const route of snapshot.routes) {
-      assert.equal(route.status, 'NAO_AVALIAVEL');
-      assert.equal(route.iav, null);
+      assert.ok(statuses.has(route.status), `status inesperado: ${route.status}`);
+      assert.ok(route.iav === null || (route.iav >= 0 && route.iav <= 100));
       for (const segment of route.segments) {
         for (const dimension of Object.values(segment.dimensions)) {
-          assert.equal(dimension.score, null);
+          assert.ok(dimension.score === null || (dimension.score >= 0 && dimension.score <= 100));
         }
       }
     }

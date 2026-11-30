@@ -426,6 +426,13 @@ function evaluateDimension(facts, shippingDate) {
 
   const activeFacts = facts.filter((fact) => factCoversShippingDate(fact, shippingDate));
   if (activeFacts.length === 0) {
+    // Boletim ANA é publicado seg–sex: a leitura de sexta expira no domingo (+2 dias) e
+    // segunda/data futura cairia em FORA_DE_VIGENCIA mesmo havendo boletim válido no histórico.
+    // Para o nível do rio, cai-se para o último boletim disponível com ressalva de frescor;
+    // FORA_DE_VIGENCIA só quando não existe boletim algum no histórico.
+    if (facts[0]?.dimension === 'nivel') {
+      return { ...evaluateActiveDimension(facts), vigencia_fallback: true };
+    }
     return { ok: false, reason: 'FORA_DE_VIGENCIA', facts };
   }
 
@@ -456,6 +463,7 @@ function dimensionResult(dimension, evaluation, weight = IAV_WEIGHTS[dimension])
       result.effective_until = regulatoryFact.effective_until;
       if (regulatoryFact.baseline === true) result.baseline = true;
     }
+    if (evaluation.vigencia_fallback === true) result.vigencia_fallback = true;
     return result;
   }
 
@@ -478,6 +486,7 @@ function dimensionResult(dimension, evaluation, weight = IAV_WEIGHTS[dimension])
 
   if (fact.pbtc_kg !== undefined) result.pbtc_kg = fact.pbtc_kg;
   if (fact.baseline === true) result.baseline = true;
+  if (evaluation.vigencia_fallback === true) result.vigencia_fallback = true;
 
   return result;
 }

@@ -86,6 +86,25 @@ export function buildDecisionInput({
     }
   }
 
+  // Regra de peso: até o limite da janela sazonal passa sem efeito; acima, o excedente
+  // pondera na dimensão restrição (o bloqueio duro PESO_BRUTO_TOTAL_EXCEDE_PBTC é aplicado à parte).
+  const weightKg = query?.carga?.peso_bruto_total_kg;
+  if (Number.isInteger(weightKg)) {
+    for (const fact of facts) {
+      if (
+        fact.dimension === 'restricao' &&
+        Number.isFinite(fact.score) &&
+        Number.isFinite(fact.pbtc_kg) &&
+        weightKg > fact.pbtc_kg
+      ) {
+        const excessRatio = (weightKg - fact.pbtc_kg) / fact.pbtc_kg;
+        const penalty = Math.min(80, Math.round(excessRatio * 100));
+        fact.score = Math.max(0, Math.round((fact.score - penalty) * 100) / 100);
+        fact.weight_excess_penalty = penalty;
+      }
+    }
+  }
+
   return {
     catalog,
     rawPayloads,
