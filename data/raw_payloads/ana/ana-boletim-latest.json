@@ -5,16 +5,16 @@
     "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario?b_start:int=2100"
   ],
   "listagem_url": "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario",
-  "boletim_url": "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario/boletim_01_amazonas_publica2711-1.pdf/view",
-  "pdf_url": "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario/boletim_01_amazonas_publica2711-1.pdf/@@download/file",
-  "data_boletim": "2026-11-27",
+  "boletim_url": "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario/boletim_01_amazonas_publica0112-1.pdf/view",
+  "pdf_url": "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario/boletim_01_amazonas_publica0112-1.pdf/@@download/file",
+  "data_boletim": "2026-12-01",
   "selecao": "fallback_data_mais_recente_disponivel",
   "metadados": {
-    "published_at": "2026-11-27T00:00:00-04:00",
-    "updated_at": "2026-11-27T15:29:00-04:00"
+    "published_at": "2026-12-01T00:00:00-04:00",
+    "updated_at": "2026-12-01T15:32:00-04:00"
   },
   "metodo_extracao": "PyMuPDF get_text('words') + bounding boxes/colunas",
-  "hash_pdf_sha256": "sha256:8785b8d5d072b3a0c6b0c7bcdfcf2240a51984576056935cfe8f4995c3fc1dd7",
+  "hash_pdf_sha256": "sha256:a919f5c3b8a042c2d7823688ed9bfaa616f7d641a51c26edd0cff0cec9775417",
   "estações": [
     {
       "codigo": "14990000",
@@ -32,46 +32,6 @@
       ],
       "linhas": [
         {
-          "data": "2026-11-23",
-          "nivel_cm": 1586,
-          "referencia": "Estiagem",
-          "limite_cm": 1738,
-          "diferenca_cm": -152,
-          "nivel_m": 15.86,
-          "limite_m": 17.38,
-          "diferenca_m": -1.52
-        },
-        {
-          "data": "2026-11-24",
-          "nivel_cm": 1587,
-          "referencia": "Estiagem",
-          "limite_cm": 1738,
-          "diferenca_cm": -151,
-          "nivel_m": 15.87,
-          "limite_m": 17.38,
-          "diferenca_m": -1.51
-        },
-        {
-          "data": "2026-11-25",
-          "nivel_cm": 1586,
-          "referencia": "Estiagem",
-          "limite_cm": 1738,
-          "diferenca_cm": -152,
-          "nivel_m": 15.86,
-          "limite_m": 17.38,
-          "diferenca_m": -1.52
-        },
-        {
-          "data": "2026-11-26",
-          "nivel_cm": 1586,
-          "referencia": "Estiagem",
-          "limite_cm": 1738,
-          "diferenca_cm": -152,
-          "nivel_m": 15.86,
-          "limite_m": 17.38,
-          "diferenca_m": -1.52
-        },
-        {
           "data": "2026-11-27",
           "nivel_cm": 1586,
           "referencia": "Estiagem",
@@ -80,17 +40,57 @@
           "nivel_m": 15.86,
           "limite_m": 17.38,
           "diferenca_m": -1.52
+        },
+        {
+          "data": "2026-11-28",
+          "nivel_cm": 1585,
+          "referencia": "Estiagem",
+          "limite_cm": 1738,
+          "diferenca_cm": -153,
+          "nivel_m": 15.85,
+          "limite_m": 17.38,
+          "diferenca_m": -1.53
+        },
+        {
+          "data": "2026-11-29",
+          "nivel_cm": 1585,
+          "referencia": "Estiagem",
+          "limite_cm": 1738,
+          "diferenca_cm": -153,
+          "nivel_m": 15.85,
+          "limite_m": 17.38,
+          "diferenca_m": -1.53
+        },
+        {
+          "data": "2026-11-30",
+          "nivel_cm": 1584,
+          "referencia": "Estiagem",
+          "limite_cm": 1738,
+          "diferenca_cm": -154,
+          "nivel_m": 15.84,
+          "limite_m": 17.38,
+          "diferenca_m": -1.54
+        },
+        {
+          "data": "2026-12-01",
+          "nivel_cm": 1584,
+          "referencia": "Estiagem",
+          "limite_cm": 1738,
+          "diferenca_cm": -154,
+          "nivel_m": 15.84,
+          "limite_m": 17.38,
+          "diferenca_m": -1.54
         }
       ],
       "ultima_leitura": {
-        "data": "2026-11-27",
-        "nivel_cm": 1586,
+        "data": "2026-12-01",
+        "nivel_cm": 1584,
         "referencia": "Estiagem",
         "limite_cm": 1738,
-        "diferenca_cm": -152,
-        "nivel_m": 15.86,
+        "diferenca_cm": -154,
+        "nivel_m": 15.84,
         "limite_m": 17.38,
-        "diferenca_m": -1.52
+        "diferenca_m": -1.54
       },
       "sinal_navegabilidade": "ABAIXO_DO_LIMITE_BOLETIM"
     },
@@ -106,65 +106,65 @@
       ],
       "linhas": [
         {
-          "data": "2026-11-23",
-          "nivel_cm": 294,
-          "referencia": "Estiagem",
-          "limite_cm": 377,
-          "diferenca_cm": -83,
-          "nivel_m": 2.94,
-          "limite_m": 3.77,
-          "diferenca_m": -0.83
-        },
-        {
-          "data": "2026-11-24",
-          "nivel_cm": 294,
-          "referencia": "Estiagem",
-          "limite_cm": 377,
-          "diferenca_cm": -83,
-          "nivel_m": 2.94,
-          "limite_m": 3.77,
-          "diferenca_m": -0.83
-        },
-        {
-          "data": "2026-11-25",
-          "nivel_cm": 295,
-          "referencia": "Estiagem",
-          "limite_cm": 377,
-          "diferenca_cm": -82,
-          "nivel_m": 2.95,
-          "limite_m": 3.77,
-          "diferenca_m": -0.82
-        },
-        {
-          "data": "2026-11-26",
-          "nivel_cm": 297,
-          "referencia": "Estiagem",
-          "limite_cm": 377,
-          "diferenca_cm": -80,
-          "nivel_m": 2.97,
-          "limite_m": 3.77,
-          "diferenca_m": -0.8
-        },
-        {
           "data": "2026-11-27",
-          "nivel_cm": 298,
+          "nivel_cm": 299,
           "referencia": "Estiagem",
           "limite_cm": 377,
-          "diferenca_cm": -79,
-          "nivel_m": 2.98,
+          "diferenca_cm": -78,
+          "nivel_m": 2.99,
           "limite_m": 3.77,
-          "diferenca_m": -0.79
+          "diferenca_m": -0.78
+        },
+        {
+          "data": "2026-11-28",
+          "nivel_cm": 299,
+          "referencia": "Estiagem",
+          "limite_cm": 377,
+          "diferenca_cm": -78,
+          "nivel_m": 2.99,
+          "limite_m": 3.77,
+          "diferenca_m": -0.78
+        },
+        {
+          "data": "2026-11-29",
+          "nivel_cm": 300,
+          "referencia": "Estiagem",
+          "limite_cm": 377,
+          "diferenca_cm": -77,
+          "nivel_m": 3.0,
+          "limite_m": 3.77,
+          "diferenca_m": -0.77
+        },
+        {
+          "data": "2026-11-30",
+          "nivel_cm": 300,
+          "referencia": "Estiagem",
+          "limite_cm": 377,
+          "diferenca_cm": -77,
+          "nivel_m": 3.0,
+          "limite_m": 3.77,
+          "diferenca_m": -0.77
+        },
+        {
+          "data": "2026-12-01",
+          "nivel_cm": 300,
+          "referencia": "Estiagem",
+          "limite_cm": 377,
+          "diferenca_cm": -77,
+          "nivel_m": 3.0,
+          "limite_m": 3.77,
+          "diferenca_m": -0.77
         }
       ],
       "ultima_leitura": {
-        "data": "2026-11-27",
-        "nivel_cm": 298,
+        "data": "2026-12-01",
+        "nivel_cm": 300,
         "referencia": "Estiagem",
         "limite_cm": 377,
-        "diferenca_cm": -79,
-        "nivel_m": 2.98,
+        "diferenca_cm": -77,
+        "nivel_m": 3.0,
         "limite_m": 3.77,
-        "diferenca_m": -0.79
+        "diferenca_m": -0.77
       },
       "sinal_navegabilidade": "ABAIXO_DO_LIMITE_BOLETIM"
     },
@@ -180,46 +180,6 @@
       ],
       "linhas": [
         {
-          "data": "2026-11-23",
-          "nivel_cm": 39,
-          "referencia": "Estiagem",
-          "limite_cm": 111,
-          "diferenca_cm": -72,
-          "nivel_m": 0.39,
-          "limite_m": 1.11,
-          "diferenca_m": -0.72
-        },
-        {
-          "data": "2026-11-24",
-          "nivel_cm": 41,
-          "referencia": "Estiagem",
-          "limite_cm": 111,
-          "diferenca_cm": -70,
-          "nivel_m": 0.41,
-          "limite_m": 1.11,
-          "diferenca_m": -0.7
-        },
-        {
-          "data": "2026-11-25",
-          "nivel_cm": 45,
-          "referencia": "Estiagem",
-          "limite_cm": 111,
-          "diferenca_cm": -66,
-          "nivel_m": 0.45,
-          "limite_m": 1.11,
-          "diferenca_m": -0.66
-        },
-        {
-          "data": "2026-11-26",
-          "nivel_cm": 51,
-          "referencia": "Estiagem",
-          "limite_cm": 111,
-          "diferenca_cm": -60,
-          "nivel_m": 0.51,
-          "limite_m": 1.11,
-          "diferenca_m": -0.6
-        },
-        {
           "data": "2026-11-27",
           "nivel_cm": 54,
           "referencia": "Estiagem",
@@ -228,17 +188,57 @@
           "nivel_m": 0.54,
           "limite_m": 1.11,
           "diferenca_m": -0.57
+        },
+        {
+          "data": "2026-11-28",
+          "nivel_cm": 55,
+          "referencia": "Estiagem",
+          "limite_cm": 111,
+          "diferenca_cm": -56,
+          "nivel_m": 0.55,
+          "limite_m": 1.11,
+          "diferenca_m": -0.56
+        },
+        {
+          "data": "2026-11-29",
+          "nivel_cm": 55,
+          "referencia": "Estiagem",
+          "limite_cm": 111,
+          "diferenca_cm": -56,
+          "nivel_m": 0.55,
+          "limite_m": 1.11,
+          "diferenca_m": -0.56
+        },
+        {
+          "data": "2026-11-30",
+          "nivel_cm": 55,
+          "referencia": "Estiagem",
+          "limite_cm": 111,
+          "diferenca_cm": -56,
+          "nivel_m": 0.55,
+          "limite_m": 1.11,
+          "diferenca_m": -0.56
+        },
+        {
+          "data": "2026-12-01",
+          "nivel_cm": 55,
+          "referencia": "Estiagem",
+          "limite_cm": 111,
+          "diferenca_cm": -56,
+          "nivel_m": 0.55,
+          "limite_m": 1.11,
+          "diferenca_m": -0.56
         }
       ],
       "ultima_leitura": {
-        "data": "2026-11-27",
-        "nivel_cm": 54,
+        "data": "2026-12-01",
+        "nivel_cm": 55,
         "referencia": "Estiagem",
         "limite_cm": 111,
-        "diferenca_cm": -57,
-        "nivel_m": 0.54,
+        "diferenca_cm": -56,
+        "nivel_m": 0.55,
         "limite_m": 1.11,
-        "diferenca_m": -0.57
+        "diferenca_m": -0.56
       },
       "sinal_navegabilidade": "ABAIXO_DO_LIMITE_BOLETIM"
     },
@@ -254,47 +254,27 @@
       ],
       "linhas": [
         {
-          "data": "2026-11-23",
-          "nivel_cm": 111,
-          "referencia": "Estiagem",
-          "limite_cm": 111,
-          "diferenca_cm": 0,
-          "nivel_m": 1.11,
-          "limite_m": 1.11,
-          "diferenca_m": 0.0
-        },
-        {
-          "data": "2026-11-24",
-          "nivel_cm": 116,
-          "referencia": "Estiagem",
-          "limite_cm": 111,
-          "diferenca_cm": 5,
-          "nivel_m": 1.16,
-          "limite_m": 1.11,
-          "diferenca_m": 0.05
-        },
-        {
-          "data": "2026-11-25",
-          "nivel_cm": 121,
-          "referencia": "Estiagem",
-          "limite_cm": 111,
-          "diferenca_cm": 10,
-          "nivel_m": 1.21,
-          "limite_m": 1.11,
-          "diferenca_m": 0.1
-        },
-        {
-          "data": "2026-11-26",
-          "nivel_cm": 129,
-          "referencia": "Estiagem",
-          "limite_cm": 111,
-          "diferenca_cm": 18,
-          "nivel_m": 1.29,
-          "limite_m": 1.11,
-          "diferenca_m": 0.18
-        },
-        {
           "data": "2026-11-27",
+          "nivel_cm": 132,
+          "referencia": "Estiagem",
+          "limite_cm": 111,
+          "diferenca_cm": 21,
+          "nivel_m": 1.32,
+          "limite_m": 1.11,
+          "diferenca_m": 0.21
+        },
+        {
+          "data": "2026-11-28",
+          "nivel_cm": 131,
+          "referencia": "Estiagem",
+          "limite_cm": 111,
+          "diferenca_cm": 20,
+          "nivel_m": 1.31,
+          "limite_m": 1.11,
+          "diferenca_m": 0.2
+        },
+        {
+          "data": "2026-11-29",
           "nivel_cm": 130,
           "referencia": "Estiagem",
           "limite_cm": 111,
@@ -302,17 +282,37 @@
           "nivel_m": 1.3,
           "limite_m": 1.11,
           "diferenca_m": 0.19
+        },
+        {
+          "data": "2026-11-30",
+          "nivel_cm": 130,
+          "referencia": "Estiagem",
+          "limite_cm": 111,
+          "diferenca_cm": 19,
+          "nivel_m": 1.3,
+          "limite_m": 1.11,
+          "diferenca_m": 0.19
+        },
+        {
+          "data": "2026-12-01",
+          "nivel_cm": 127,
+          "referencia": "Estiagem",
+          "limite_cm": 111,
+          "diferenca_cm": 16,
+          "nivel_m": 1.27,
+          "limite_m": 1.11,
+          "diferenca_m": 0.16
         }
       ],
       "ultima_leitura": {
-        "data": "2026-11-27",
-        "nivel_cm": 130,
+        "data": "2026-12-01",
+        "nivel_cm": 127,
         "referencia": "Estiagem",
         "limite_cm": 111,
-        "diferenca_cm": 19,
-        "nivel_m": 1.3,
+        "diferenca_cm": 16,
+        "nivel_m": 1.27,
         "limite_m": 1.11,
-        "diferenca_m": 0.19
+        "diferenca_m": 0.16
       },
       "sinal_navegabilidade": "ACIMA_DO_LIMITE_BOLETIM"
     }
