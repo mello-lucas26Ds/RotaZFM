@@ -1,7 +1,7 @@
 {
-  "fixture_version": "2026-12-03",
+  "fixture_version": "2026-12-04",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-03T09:03:20-04:00",
+  "created_at": "2026-12-04T15:33:17-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,13 +15,13 @@
   ],
   "items": [
     {
-      "id": "g1-2026-12-03-18",
-      "title": "Santarém registra nova internação e passa de 300 casos de intoxicação",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/03/santarem-registra-nova-internacao-e-passa-de-300-casos-de-intoxicacao.ghtml",
+      "id": "g1-2026-12-04-3",
+      "title": "Homem preso após ser filmado por câmeras ateando fogo em terreno em Santarém confessa crime à polícia",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/04/homem-preso-apos-ser-filmado-por-cameras-ateando-fogo-em-terreno-em-santarem-confessa-crime-a-policia.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/03/santarem-registra-nova-internacao-e-passa-de-300-casos-de-intoxicacao.ghtml",
-      "published_at": "2026-12-03T12:46:07+00:00",
-      "collected_at": "2026-12-03T09:03:20-04:00",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/04/homem-preso-apos-ser-filmado-por-cameras-ateando-fogo-em-terreno-em-santarem-confessa-crime-a-policia.ghtml",
+      "published_at": "2026-12-04T19:27:20+00:00",
+      "collected_at": "2026-12-04T15:33:17-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas",
         "r2-s2-santarem-cuiaba-br163"
@@ -31,16 +31,76 @@
       "keywords": [
         "Santarém"
       ],
-      "freshness_hours": 0.29
+      "freshness_hours": 0.1
     },
     {
-      "id": "g1-2026-12-03-40",
-      "title": "Homem é preso com mais de 30 kg de pescado irregular e duas espingardas em MT",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/03/homem-e-preso-com-mais-de-30-kg-de-pescado-irregular-e-duas-espingardas-em-mt.ghtml",
+      "id": "g1-2026-12-04-5",
+      "title": "Trabalhador sofre choque elétrico e cai de telhado ao limpar placas solares em Santarém",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/04/trabalhador-sofre-choque-eletrico-e-cai-de-telhado-ao-limpar-placas-solares-em-santarem.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/03/homem-e-preso-com-mais-de-30-kg-de-pescado-irregular-e-duas-espingardas-em-mt.ghtml",
-      "published_at": "2026-12-03T12:15:58+00:00",
-      "collected_at": "2026-12-03T09:03:20-04:00",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/04/trabalhador-sofre-choque-eletrico-e-cai-de-telhado-ao-limpar-placas-solares-em-santarem.ghtml",
+      "published_at": "2026-12-04T19:20:34+00:00",
+      "collected_at": "2026-12-04T15:33:17-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Santarém"
+      ],
+      "freshness_hours": 0.21
+    },
+    {
+      "id": "g1-2026-12-04-48",
+      "title": "Santarém tem previsão de chuva para domingo e segunda, mas fumaça ainda pode afetar qualidade do ar, diz meteorologista",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/04/santarem-tem-previsao-de-chuva-para-domingo-e-segunda-mas-fumaca-ainda-pode-afetar-qualidade-do-ar-diz-meteorologista.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/04/santarem-tem-previsao-de-chuva-para-domingo-e-segunda-mas-fumaca-ainda-pode-afetar-qualidade-do-ar-diz-meteorologista.ghtml",
+      "published_at": "2026-12-04T18:19:23+00:00",
+      "collected_at": "2026-12-04T15:33:17-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Santarém"
+      ],
+      "freshness_hours": 1.23
+    },
+    {
+      "id": "g1-2026-12-04-62",
+      "title": "Caminhoneiro morre após batida de frente entre caminhão e carreta na BR-163 em MT",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/04/caminhoneiro-morre-apos-batida-de-frente-entre-caminhao-e-carreta-na-br-163-em-mt.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/04/caminhoneiro-morre-apos-batida-de-frente-entre-caminhao-e-carreta-na-br-163-em-mt.ghtml",
+      "published_at": "2026-12-04T18:01:09+00:00",
+      "collected_at": "2026-12-04T15:33:17-04:00",
+      "matched_segments": [
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163",
+        "r2-s3-cuiaba-alto-taquari"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "BR-163",
+        "Cuiabá"
+      ],
+      "freshness_hours": 1.54
+    },
+    {
+      "id": "g1-2026-12-04-82",
+      "title": "Justiça manda soltar empresário preso em operação contra comércio ilegal de ouro em MT e SP",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/04/justica-manda-soltar-empresario-preso-em-operacao-contra-comercio-ilegal-de-ouro-em-mt-e-sp.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/04/justica-manda-soltar-empresario-preso-em-operacao-contra-comercio-ilegal-de-ouro-em-mt-e-sp.ghtml",
+      "published_at": "2026-12-04T17:32:53+00:00",
+      "collected_at": "2026-12-04T15:33:17-04:00",
       "matched_segments": [
         "r1-s4-cuiaba-alto-taquari",
         "r2-s3-cuiaba-alto-taquari"
@@ -50,47 +110,7 @@
       "keywords": [
         "Cuiabá"
       ],
-      "freshness_hours": 0.79
-    },
-    {
-      "id": "g1-2026-12-03-77",
-      "title": "Garimpo ilegal transforma Vale do Tapajós em 'laboratório' da economia do crime na Amazônia, aponta estudo",
-      "url": "https://g1.globo.com/pa/para/noticia/2026/12/03/garimpo-ilegal-transforma-vale-do-tapajos-em-laboratorio-da-economia-do-crime-na-amazonia-aponta-estudo.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/para/noticia/2026/12/03/garimpo-ilegal-transforma-vale-do-tapajos-em-laboratorio-da-economia-do-crime-na-amazonia-aponta-estudo.ghtml",
-      "published_at": "2026-12-03T11:43:14+00:00",
-      "collected_at": "2026-12-03T09:03:20-04:00",
-      "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Amazônia",
-        "BR-163",
-        "Santarém"
-      ],
-      "freshness_hours": 1.34
-    },
-    {
-      "id": "g1-2026-12-03-81",
-      "title": "Dois são presos após roubo de carga de eletrônicos avaliada em R$ 350 mil em Campinas",
-      "url": "https://g1.globo.com/sp/campinas-regiao/noticia/2026/12/03/dois-sao-presos-apos-roubo-de-carga-de-eletronicos-avaliada-em-r-350-mil-em-campinas.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/sp/campinas-regiao/noticia/2026/12/03/dois-sao-presos-apos-roubo-de-carga-de-eletronicos-avaliada-em-r-350-mil-em-campinas.ghtml",
-      "published_at": "2026-12-03T11:35:39+00:00",
-      "collected_at": "2026-12-03T09:03:20-04:00",
-      "matched_segments": [
-        "r1-s6-sp320-sp348",
-        "r2-s5-sp320-sp348"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "SP-348"
-      ],
-      "freshness_hours": 1.46
+      "freshness_hours": 2.01
     }
   ]
 }
