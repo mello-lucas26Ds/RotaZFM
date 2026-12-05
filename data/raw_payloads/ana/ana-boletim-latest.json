@@ -8,7 +8,7 @@
   "boletim_url": "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario/boletim_01_amazonas_publica0412-1.pdf/view",
   "pdf_url": "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario/boletim_01_amazonas_publica0412-1.pdf/@@download/file",
   "data_boletim": "2026-12-04",
-  "selecao": "data_atual",
+  "selecao": "fallback_data_mais_recente_disponivel",
   "metadados": {
     "published_at": "2026-12-04T00:00:00-04:00",
     "updated_at": "2026-12-04T15:53:00-04:00"

@@ -1,7 +1,7 @@
 {
-  "fixture_version": "2026-12-04",
+  "fixture_version": "2026-12-05",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-04T15:33:17-04:00",
+  "created_at": "2026-12-05T15:03:59-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,13 +15,13 @@
   ],
   "items": [
     {
-      "id": "g1-2026-12-04-3",
-      "title": "Homem preso após ser filmado por câmeras ateando fogo em terreno em Santarém confessa crime à polícia",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/04/homem-preso-apos-ser-filmado-por-cameras-ateando-fogo-em-terreno-em-santarem-confessa-crime-a-policia.ghtml",
+      "id": "g1-2026-12-05-74",
+      "title": "Feriado de Nossa Senhora da Conceição: veja o que abre e o que fecha em Belém",
+      "url": "https://g1.globo.com/pa/para/noticia/2026/12/05/feriado-de-nossa-senhora-da-conceicao-veja-o-que-abre-e-o-que-fecha-em-belem.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/04/homem-preso-apos-ser-filmado-por-cameras-ateando-fogo-em-terreno-em-santarem-confessa-crime-a-policia.ghtml",
-      "published_at": "2026-12-04T19:27:20+00:00",
-      "collected_at": "2026-12-04T15:33:17-04:00",
+      "source_url": "https://g1.globo.com/pa/para/noticia/2026/12/05/feriado-de-nossa-senhora-da-conceicao-veja-o-que-abre-e-o-que-fecha-em-belem.ghtml",
+      "published_at": "2026-12-05T16:02:15+00:00",
+      "collected_at": "2026-12-05T15:03:59-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas",
         "r2-s2-santarem-cuiaba-br163"
@@ -31,86 +31,27 @@
       "keywords": [
         "Santarém"
       ],
-      "freshness_hours": 0.1
+      "freshness_hours": 3.03
     },
     {
-      "id": "g1-2026-12-04-5",
-      "title": "Trabalhador sofre choque elétrico e cai de telhado ao limpar placas solares em Santarém",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/04/trabalhador-sofre-choque-eletrico-e-cai-de-telhado-ao-limpar-placas-solares-em-santarem.ghtml",
+      "id": "g1-2026-12-05-84",
+      "title": "Buraco no meio de ponte na BR-158 coloca motoristas em risco em Redenção, no PA",
+      "url": "https://g1.globo.com/pa/para/noticia/2026/12/05/buraco-no-meio-de-ponte-na-br-158-coloca-motoristas-em-risco-em-redencao-no-pa.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/04/trabalhador-sofre-choque-eletrico-e-cai-de-telhado-ao-limpar-placas-solares-em-santarem.ghtml",
-      "published_at": "2026-12-04T19:20:34+00:00",
-      "collected_at": "2026-12-04T15:33:17-04:00",
+      "source_url": "https://g1.globo.com/pa/para/noticia/2026/12/05/buraco-no-meio-de-ponte-na-br-158-coloca-motoristas-em-risco-em-redencao-no-pa.ghtml",
+      "published_at": "2026-12-05T15:49:57+00:00",
+      "collected_at": "2026-12-05T15:03:59-04:00",
       "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
+        "r1-s5-ms306-br158",
+        "r2-s4-ms306-br158"
       ],
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
-        "Santarém"
+        "BR-158",
+        "interdição"
       ],
-      "freshness_hours": 0.21
-    },
-    {
-      "id": "g1-2026-12-04-48",
-      "title": "Santarém tem previsão de chuva para domingo e segunda, mas fumaça ainda pode afetar qualidade do ar, diz meteorologista",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/04/santarem-tem-previsao-de-chuva-para-domingo-e-segunda-mas-fumaca-ainda-pode-afetar-qualidade-do-ar-diz-meteorologista.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/04/santarem-tem-previsao-de-chuva-para-domingo-e-segunda-mas-fumaca-ainda-pode-afetar-qualidade-do-ar-diz-meteorologista.ghtml",
-      "published_at": "2026-12-04T18:19:23+00:00",
-      "collected_at": "2026-12-04T15:33:17-04:00",
-      "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Santarém"
-      ],
-      "freshness_hours": 1.23
-    },
-    {
-      "id": "g1-2026-12-04-62",
-      "title": "Caminhoneiro morre após batida de frente entre caminhão e carreta na BR-163 em MT",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/04/caminhoneiro-morre-apos-batida-de-frente-entre-caminhao-e-carreta-na-br-163-em-mt.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/04/caminhoneiro-morre-apos-batida-de-frente-entre-caminhao-e-carreta-na-br-163-em-mt.ghtml",
-      "published_at": "2026-12-04T18:01:09+00:00",
-      "collected_at": "2026-12-04T15:33:17-04:00",
-      "matched_segments": [
-        "r1-s4-cuiaba-alto-taquari",
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163",
-        "r2-s3-cuiaba-alto-taquari"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "BR-163",
-        "Cuiabá"
-      ],
-      "freshness_hours": 1.54
-    },
-    {
-      "id": "g1-2026-12-04-82",
-      "title": "Justiça manda soltar empresário preso em operação contra comércio ilegal de ouro em MT e SP",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/04/justica-manda-soltar-empresario-preso-em-operacao-contra-comercio-ilegal-de-ouro-em-mt-e-sp.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/04/justica-manda-soltar-empresario-preso-em-operacao-contra-comercio-ilegal-de-ouro-em-mt-e-sp.ghtml",
-      "published_at": "2026-12-04T17:32:53+00:00",
-      "collected_at": "2026-12-04T15:33:17-04:00",
-      "matched_segments": [
-        "r1-s4-cuiaba-alto-taquari",
-        "r2-s3-cuiaba-alto-taquari"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Cuiabá"
-      ],
-      "freshness_hours": 2.01
+      "freshness_hours": 3.23
     }
   ]
 }
