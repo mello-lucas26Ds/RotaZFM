@@ -1,7 +1,7 @@
 {
-  "fixture_version": "2026-12-06",
+  "fixture_version": "2026-12-07",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-06T15:00:27-04:00",
+  "created_at": "2026-12-07T20:13:24-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,149 +15,13 @@
   ],
   "items": [
     {
-      "id": "g1-2026-12-06-2",
-      "title": "Após deixar presídio, homem é preso novamente suspeito de feminicídio em MT",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/06/apos-deixar-presidio-homem-e-preso-novamente-suspeito-de-feminicidio-em-mt.ghtml",
+      "id": "g1-2026-12-08-4",
+      "title": "VÍDEO: Peixes morrem em lago com água de lama na Terra Indígena Raposa Serra do Sol",
+      "url": "https://g1.globo.com/rr/roraima/noticia/2026/12/07/video-peixes-morrem-em-lago-com-agua-de-lama-na-terra-indigena-raposa-serra-do-sol.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/06/apos-deixar-presidio-homem-e-preso-novamente-suspeito-de-feminicidio-em-mt.ghtml",
-      "published_at": "2026-12-06T18:49:05+00:00",
-      "collected_at": "2026-12-06T15:00:27-04:00",
-      "matched_segments": [
-        "r1-s4-cuiaba-alto-taquari",
-        "r2-s3-cuiaba-alto-taquari"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Cuiabá"
-      ],
-      "freshness_hours": 0.19
-    },
-    {
-      "id": "g1-2026-12-06-5",
-      "title": "Bombeiros do Amazonas chegam a Juruti para reforçar combate a incêndios florestais",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/06/bombeiros-do-amazonas-chegam-a-juruti-para-reforcar-combate-a-incendios-florestais.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/06/bombeiros-do-amazonas-chegam-a-juruti-para-reforcar-combate-a-incendios-florestais.ghtml",
-      "published_at": "2026-12-06T18:42:51+00:00",
-      "collected_at": "2026-12-06T15:00:27-04:00",
-      "matched_segments": [
-        "r1-s1-balsa-inicial",
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "seca",
-        "Santarém",
-        "balsa"
-      ],
-      "freshness_hours": 0.29
-    },
-    {
-      "id": "g1-2026-12-06-10",
-      "title": "Motociclista morre e duas pessoas ficam feridas após batida frontal na MS-379",
-      "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/06/motociclista-morre-e-duas-pessoas-ficam-feridas-apos-batida-frontal-na-ms-379.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/06/motociclista-morre-e-duas-pessoas-ficam-feridas-apos-batida-frontal-na-ms-379.ghtml",
-      "published_at": "2026-12-06T18:26:55+00:00",
-      "collected_at": "2026-12-06T15:00:27-04:00",
-      "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "BR-163"
-      ],
-      "freshness_hours": 0.56
-    },
-    {
-      "id": "g1-2026-12-06-17",
-      "title": "VÍDEO: Jovem 'surfa' rio em tronco de madeira em município isolado no Acre",
-      "url": "https://g1.globo.com/ac/acre/noticia/2026/12/06/video-jovem-e-flagrado-navegando-rio-em-tronco-de-madeira-em-municipio-isolado-no-acre.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/ac/acre/noticia/2026/12/06/video-jovem-e-flagrado-navegando-rio-em-tronco-de-madeira-em-municipio-isolado-no-acre.ghtml",
-      "published_at": "2026-12-06T18:06:32+00:00",
-      "collected_at": "2026-12-06T15:00:27-04:00",
-      "matched_segments": [
-        "r2-s1-fluvial-amazonas"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "seca",
-        "Amazônia"
-      ],
-      "freshness_hours": 0.9
-    },
-    {
-      "id": "g1-2026-12-06-19",
-      "title": "Homem é preso com armas e munições durante operação contra crimes ambientais em Alenquer",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/06/homem-e-preso-com-armas-e-municoes-durante-operacao-contra-crimes-ambientais-em-alenquer.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/06/homem-e-preso-com-armas-e-municoes-durante-operacao-contra-crimes-ambientais-em-alenquer.ghtml",
-      "published_at": "2026-12-06T18:04:20+00:00",
-      "collected_at": "2026-12-06T15:00:27-04:00",
-      "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Santarém"
-      ],
-      "freshness_hours": 0.94
-    },
-    {
-      "id": "g1-2026-12-06-81",
-      "title": "Incêndio avança na APA Saubal, invade casas com fumaça e assusta moradores em Santarém",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/06/incendio-avanca-na-apa-saubal-invade-casas-com-fumaca-e-assusta-moradores-em-santarem.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/06/incendio-avanca-na-apa-saubal-invade-casas-com-fumaca-e-assusta-moradores-em-santarem.ghtml",
-      "published_at": "2026-12-06T15:28:00+00:00",
-      "collected_at": "2026-12-06T15:00:27-04:00",
-      "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Santarém"
-      ],
-      "freshness_hours": 3.54
-    },
-    {
-      "id": "g1-2026-12-06-87",
-      "title": "Mega-Sena 3095: 76 apostas de MT acertam 4 números e levam R$816,75 cada; aposta única do CE ganha mais de R$128 milhões",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/06/mega-sena-3095-76-apostas-de-mt-acertam-4-numeros-e-levam-r81675-cada-aposta-unica-do-ce-ganha-mais-de-r128-milhoes.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/06/mega-sena-3095-76-apostas-de-mt-acertam-4-numeros-e-levam-r81675-cada-aposta-unica-do-ce-ganha-mais-de-r128-milhoes.ghtml",
-      "published_at": "2026-12-06T15:16:21+00:00",
-      "collected_at": "2026-12-06T15:00:27-04:00",
-      "matched_segments": [
-        "r1-s4-cuiaba-alto-taquari",
-        "r2-s3-cuiaba-alto-taquari"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Cuiabá"
-      ],
-      "freshness_hours": 3.74
-    },
-    {
-      "id": "g1-2026-12-06-92",
-      "title": "Estiagem e queimadas reduzem safra, encarecem alimentos e deixam bancadas vazias no AP",
-      "url": "https://g1.globo.com/ap/amapa/noticia/2026/12/06/estiagem-e-queimadas-reduzem-safra-encarecem-alimentos-e-deixam-bancadas-vazias-no-ap.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/ap/amapa/noticia/2026/12/06/estiagem-e-queimadas-reduzem-safra-encarecem-alimentos-e-deixam-bancadas-vazias-no-ap.ghtml",
-      "published_at": "2026-12-06T15:06:47+00:00",
-      "collected_at": "2026-12-06T15:00:27-04:00",
+      "source_url": "https://g1.globo.com/rr/roraima/noticia/2026/12/07/video-peixes-morrem-em-lago-com-agua-de-lama-na-terra-indigena-raposa-serra-do-sol.ghtml",
+      "published_at": "2026-12-08T00:02:12+00:00",
+      "collected_at": "2026-12-07T20:13:24-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas"
       ],
@@ -166,7 +30,123 @@
       "keywords": [
         "seca"
       ],
-      "freshness_hours": 3.89
+      "freshness_hours": 0.19
+    },
+    {
+      "id": "g1-2026-12-07-14",
+      "title": "Após temporais, previsão indica mais chuva e risco de tempestades na região de Campinas",
+      "url": "https://g1.globo.com/sp/campinas-regiao/noticia/2026/12/07/apos-temporais-previsao-indica-mais-chuva-e-risco-de-tempestades-na-regiao-de-campinas.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/sp/campinas-regiao/noticia/2026/12/07/apos-temporais-previsao-indica-mais-chuva-e-risco-de-tempestades-na-regiao-de-campinas.ghtml",
+      "published_at": "2026-12-07T23:33:57+00:00",
+      "collected_at": "2026-12-07T20:13:24-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "nível do rio"
+      ],
+      "freshness_hours": 0.66
+    },
+    {
+      "id": "g1-2026-12-07-16",
+      "title": "Saiba o que abre e o que fecha em Santarém no feriado de Nossa Senhora da Conceição",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/07/saiba-o-que-abre-e-o-que-fecha-em-santarem-no-feriado-de-nossa-senhora-da-conceicao.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/07/saiba-o-que-abre-e-o-que-fecha-em-santarem-no-feriado-de-nossa-senhora-da-conceicao.ghtml",
+      "published_at": "2026-12-07T23:24:08+00:00",
+      "collected_at": "2026-12-07T20:13:24-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Santarém"
+      ],
+      "freshness_hours": 0.82
+    },
+    {
+      "id": "g1-2026-12-07-46",
+      "title": "Força-tarefa contra queimadas: governo federal define envio de bombeiros e ajuda humanitária para o oeste do Pará",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/07/forca-tarefa-contra-queimadas-governo-federal-define-envio-de-bombeiros-e-ajuda-humanitaria-para-o-oeste-do-para.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/07/forca-tarefa-contra-queimadas-governo-federal-define-envio-de-bombeiros-e-ajuda-humanitaria-para-o-oeste-do-para.ghtml",
+      "published_at": "2026-12-07T22:44:35+00:00",
+      "collected_at": "2026-12-07T20:13:24-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "seca",
+        "Santarém"
+      ],
+      "freshness_hours": 1.48
+    },
+    {
+      "id": "g1-2026-12-07-66",
+      "title": "Vicinal em Macatuba e trecho da SP-191 são interditados após danos causados pela chuva",
+      "url": "https://g1.globo.com/sp/bauru-marilia/noticia/2026/12/07/vicinal-que-liga-macatuba-a-igaracu-do-itete-e-totalmente-interditada-apos-danos-causados-pela-chuva.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/sp/bauru-marilia/noticia/2026/12/07/vicinal-que-liga-macatuba-a-igaracu-do-itete-e-totalmente-interditada-apos-danos-causados-pela-chuva.ghtml",
+      "published_at": "2026-12-07T22:27:19+00:00",
+      "collected_at": "2026-12-07T20:13:24-04:00",
+      "matched_segments": [
+        "r1-s6-sp320-sp348",
+        "r2-s5-sp320-sp348"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "SP-310",
+        "interdição"
+      ],
+      "freshness_hours": 1.77
+    },
+    {
+      "id": "g1-2026-12-07-73",
+      "title": "Força Nacional do SUS chega ao oeste do Pará para socorrer indígenas afetados por seca e fumaça",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/07/forca-nacional-do-sus-chega-ao-oeste-do-para-para-socorrer-indigenas-afetados-por-seca-e-fumaca.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/07/forca-nacional-do-sus-chega-ao-oeste-do-para-para-socorrer-indigenas-afetados-por-seca-e-fumaca.ghtml",
+      "published_at": "2026-12-07T22:19:28+00:00",
+      "collected_at": "2026-12-07T20:13:24-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "seca",
+        "Santarém"
+      ],
+      "freshness_hours": 1.9
+    },
+    {
+      "id": "g1-2026-12-07-90",
+      "title": "Doadores de sangue podem ganhar inscrição gratuita para a Corrida de Reis 2027; entenda",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/07/doadores-de-sangue-ganham-inscricao-gratuita-para-a-corrida-de-reis-2027-entenda.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/07/doadores-de-sangue-ganham-inscricao-gratuita-para-a-corrida-de-reis-2027-entenda.ghtml",
+      "published_at": "2026-12-07T21:48:06+00:00",
+      "collected_at": "2026-12-07T20:13:24-04:00",
+      "matched_segments": [
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Cuiabá"
+      ],
+      "freshness_hours": 2.42
     }
   ]
 }
