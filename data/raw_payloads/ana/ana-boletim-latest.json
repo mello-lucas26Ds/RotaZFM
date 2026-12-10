@@ -2,19 +2,19 @@
   "fonte": "ANA Sala de Situação — Boletins diários Rio Amazonas",
   "pagina": [
     "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario",
-    "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario?b_start:int=2100"
+    "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario?b_start:int=2120"
   ],
   "listagem_url": "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario",
-  "boletim_url": "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario/boletim_01_amazonas_publica0812-1.pdf/view",
-  "pdf_url": "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario/boletim_01_amazonas_publica0812-1.pdf/@@download/file",
-  "data_boletim": "2026-12-08",
+  "boletim_url": "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario/boletim_01_amazonas_publica0912-1.pdf/view",
+  "pdf_url": "https://www.gov.br/ana/pt-br/sala-de-situacao/rio-amazonas/boletins/diario/boletim_01_amazonas_publica0912-1.pdf/@@download/file",
+  "data_boletim": "2026-12-09",
   "selecao": "data_atual",
   "metadados": {
-    "published_at": "2026-12-08T00:00:00-04:00",
-    "updated_at": "2026-12-08T15:51:00-04:00"
+    "published_at": "2026-12-09T00:00:00-04:00",
+    "updated_at": "2026-12-09T16:06:00-04:00"
   },
   "metodo_extracao": "PyMuPDF get_text('words') + bounding boxes/colunas",
-  "hash_pdf_sha256": "sha256:aae593d261d3a1dd77fd70371b0291c6187d19d87a308e36bd08dfa17e567e86",
+  "hash_pdf_sha256": "sha256:5290a596a19636b42afbf658ee8862263a632a1456cbc37c29f9866e222bc218",
   "estações": [
     {
       "codigo": "14990000",
@@ -31,16 +31,6 @@
         }
       ],
       "linhas": [
-        {
-          "data": "2026-12-04",
-          "nivel_cm": 1581,
-          "referencia": "Estiagem",
-          "limite_cm": 1738,
-          "diferenca_cm": -157,
-          "nivel_m": 15.81,
-          "limite_m": 17.38,
-          "diferenca_m": -1.57
-        },
         {
           "data": "2026-12-05",
           "nivel_cm": 1580,
@@ -73,24 +63,34 @@
         },
         {
           "data": "2026-12-08",
-          "nivel_cm": 1587,
+          "nivel_cm": 1588,
           "referencia": "Estiagem",
           "limite_cm": 1738,
-          "diferenca_cm": -151,
-          "nivel_m": 15.87,
+          "diferenca_cm": -150,
+          "nivel_m": 15.88,
           "limite_m": 17.38,
-          "diferenca_m": -1.51
+          "diferenca_m": -1.5
+        },
+        {
+          "data": "2026-12-09",
+          "nivel_cm": 1591,
+          "referencia": "Estiagem",
+          "limite_cm": 1738,
+          "diferenca_cm": -147,
+          "nivel_m": 15.91,
+          "limite_m": 17.38,
+          "diferenca_m": -1.47
         }
       ],
       "ultima_leitura": {
-        "data": "2026-12-08",
-        "nivel_cm": 1587,
+        "data": "2026-12-09",
+        "nivel_cm": 1591,
         "referencia": "Estiagem",
         "limite_cm": 1738,
-        "diferenca_cm": -151,
-        "nivel_m": 15.87,
+        "diferenca_cm": -147,
+        "nivel_m": 15.91,
         "limite_m": 17.38,
-        "diferenca_m": -1.51
+        "diferenca_m": -1.47
       },
       "sinal_navegabilidade": "ABAIXO_DO_LIMITE_BOLETIM"
     },
@@ -105,16 +105,6 @@
         }
       ],
       "linhas": [
-        {
-          "data": "2026-12-04",
-          "nivel_cm": 296,
-          "referencia": "Estiagem",
-          "limite_cm": 377,
-          "diferenca_cm": -81,
-          "nivel_m": 2.96,
-          "limite_m": 3.77,
-          "diferenca_m": -0.81
-        },
         {
           "data": "2026-12-05",
           "nivel_cm": 295,
@@ -147,24 +137,34 @@
         },
         {
           "data": "2026-12-08",
-          "nivel_cm": 298,
+          "nivel_cm": 299,
           "referencia": "Estiagem",
           "limite_cm": 377,
-          "diferenca_cm": -79,
-          "nivel_m": 2.98,
+          "diferenca_cm": -78,
+          "nivel_m": 2.99,
           "limite_m": 3.77,
-          "diferenca_m": -0.79
+          "diferenca_m": -0.78
+        },
+        {
+          "data": "2026-12-09",
+          "nivel_cm": 301,
+          "referencia": "Estiagem",
+          "limite_cm": 377,
+          "diferenca_cm": -76,
+          "nivel_m": 3.01,
+          "limite_m": 3.77,
+          "diferenca_m": -0.76
         }
       ],
       "ultima_leitura": {
-        "data": "2026-12-08",
-        "nivel_cm": 298,
+        "data": "2026-12-09",
+        "nivel_cm": 301,
         "referencia": "Estiagem",
         "limite_cm": 377,
-        "diferenca_cm": -79,
-        "nivel_m": 2.98,
+        "diferenca_cm": -76,
+        "nivel_m": 3.01,
         "limite_m": 3.77,
-        "diferenca_m": -0.79
+        "diferenca_m": -0.76
       },
       "sinal_navegabilidade": "ABAIXO_DO_LIMITE_BOLETIM"
     },
@@ -179,16 +179,6 @@
         }
       ],
       "linhas": [
-        {
-          "data": "2026-12-04",
-          "nivel_cm": 46,
-          "referencia": "Estiagem",
-          "limite_cm": 111,
-          "diferenca_cm": -65,
-          "nivel_m": 0.46,
-          "limite_m": 1.11,
-          "diferenca_m": -0.65
-        },
         {
           "data": "2026-12-05",
           "nivel_cm": 44,
@@ -228,10 +218,20 @@
           "nivel_m": 0.45,
           "limite_m": 1.11,
           "diferenca_m": -0.66
+        },
+        {
+          "data": "2026-12-09",
+          "nivel_cm": 45,
+          "referencia": "Estiagem",
+          "limite_cm": 111,
+          "diferenca_cm": -66,
+          "nivel_m": 0.45,
+          "limite_m": 1.11,
+          "diferenca_m": -0.66
         }
       ],
       "ultima_leitura": {
-        "data": "2026-12-08",
+        "data": "2026-12-09",
         "nivel_cm": 45,
         "referencia": "Estiagem",
         "limite_cm": 111,
@@ -253,16 +253,6 @@
         }
       ],
       "linhas": [
-        {
-          "data": "2026-12-04",
-          "nivel_cm": 118,
-          "referencia": "Estiagem",
-          "limite_cm": 111,
-          "diferenca_cm": 7,
-          "nivel_m": 1.18,
-          "limite_m": 1.11,
-          "diferenca_m": 0.07
-        },
         {
           "data": "2026-12-05",
           "nivel_cm": 115,
@@ -295,6 +285,16 @@
         },
         {
           "data": "2026-12-08",
+          "nivel_cm": 120,
+          "referencia": "Estiagem",
+          "limite_cm": 111,
+          "diferenca_cm": 9,
+          "nivel_m": 1.2,
+          "limite_m": 1.11,
+          "diferenca_m": 0.09
+        },
+        {
+          "data": "2026-12-09",
           "nivel_cm": 121,
           "referencia": "Estiagem",
           "limite_cm": 111,
@@ -305,7 +305,7 @@
         }
       ],
       "ultima_leitura": {
-        "data": "2026-12-08",
+        "data": "2026-12-09",
         "nivel_cm": 121,
         "referencia": "Estiagem",
         "limite_cm": 111,
