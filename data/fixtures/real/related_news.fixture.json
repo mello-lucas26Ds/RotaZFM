@@ -1,10 +1,10 @@
 {
-  "fixture_version": "2026-12-11",
+  "fixture_version": "2026-12-12",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-11T23:52:38-04:00",
+  "created_at": "2026-12-12T22:32:25-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
-  "source_status": "PARCIAL",
+  "source_status": "CONFIRMADO",
   "sources": [
     {
       "name": "G1 RSS geral",
@@ -13,5 +13,44 @@
       "notes": "RSS estadual Amazonas respondeu vazio; RSS geral usado como fallback gratuito."
     }
   ],
-  "items": []
+  "items": [
+    {
+      "id": "g1-2026-12-12-41",
+      "title": "Ciclista de 65 anos morre em batida com moto na Estrada 8 em Belterra",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/12/ciclista-de-65-anos-morre-em-batida-com-moto-na-estrada-8-em-belterra.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/12/ciclista-de-65-anos-morre-em-batida-com-moto-na-estrada-8-em-belterra.ghtml",
+      "published_at": "2026-12-12T22:27:58+00:00",
+      "collected_at": "2026-12-12T22:32:25-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Santarém"
+      ],
+      "freshness_hours": 4.07
+    },
+    {
+      "id": "g1-2026-12-12-90",
+      "title": "'Como vamos comprar alimentos?': moradores de aldeia indígena ficam isolados após rodovia ceder em MS",
+      "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/12/como-vamos-comprar-alimentos-moradores-de-aldeia-indigena-ficam-isolados-apos-estrada-ceder-em-ms.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/12/como-vamos-comprar-alimentos-moradores-de-aldeia-indigena-ficam-isolados-apos-estrada-ceder-em-ms.ghtml",
+      "published_at": "2026-12-12T20:45:47+00:00",
+      "collected_at": "2026-12-12T22:32:25-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "BR-163"
+      ],
+      "freshness_hours": 5.78
+    }
+  ]
 }
