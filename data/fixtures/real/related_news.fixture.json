@@ -1,7 +1,7 @@
 {
-  "fixture_version": "2026-12-12",
+  "fixture_version": "2026-12-13",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-12T22:32:25-04:00",
+  "created_at": "2026-12-13T22:18:06-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,13 +15,13 @@
   ],
   "items": [
     {
-      "id": "g1-2026-12-12-41",
-      "title": "Ciclista de 65 anos morre em batida com moto na Estrada 8 em Belterra",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/12/ciclista-de-65-anos-morre-em-batida-com-moto-na-estrada-8-em-belterra.ghtml",
+      "id": "g1-2026-12-14-8",
+      "title": "Enxurrada arrasta carro e família \nfica presa em correnteza no meio da BR-163; veja vídeo",
+      "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/13/enxurrada-arrasta-carro-e-familia-fica-presa-em-correnteza-na-br-163-veja-video.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/12/ciclista-de-65-anos-morre-em-batida-com-moto-na-estrada-8-em-belterra.ghtml",
-      "published_at": "2026-12-12T22:27:58+00:00",
-      "collected_at": "2026-12-12T22:32:25-04:00",
+      "source_url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/13/enxurrada-arrasta-carro-e-familia-fica-presa-em-correnteza-na-br-163-veja-video.ghtml",
+      "published_at": "2026-12-14T00:30:33+00:00",
+      "collected_at": "2026-12-13T22:18:06-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas",
         "r2-s2-santarem-cuiaba-br163"
@@ -29,28 +29,29 @@
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
-        "Santarém"
+        "BR-163",
+        "interdição"
       ],
-      "freshness_hours": 4.07
+      "freshness_hours": 1.79
     },
     {
-      "id": "g1-2026-12-12-90",
-      "title": "'Como vamos comprar alimentos?': moradores de aldeia indígena ficam isolados após rodovia ceder em MS",
-      "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/12/como-vamos-comprar-alimentos-moradores-de-aldeia-indigena-ficam-isolados-apos-estrada-ceder-em-ms.ghtml",
+      "id": "g1-2026-12-13-70",
+      "title": "Mulher morre e três pessoas ficam feridas em batida entre carro e carreta em MT",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/13/mulher-morre-e-tres-pessoas-ficam-feridas-em-batida-entre-carro-e-carreta-em-mt.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/12/como-vamos-comprar-alimentos-moradores-de-aldeia-indigena-ficam-isolados-apos-estrada-ceder-em-ms.ghtml",
-      "published_at": "2026-12-12T20:45:47+00:00",
-      "collected_at": "2026-12-12T22:32:25-04:00",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/13/mulher-morre-e-tres-pessoas-ficam-feridas-em-batida-entre-carro-e-carreta-em-mt.ghtml",
+      "published_at": "2026-12-13T20:08:24+00:00",
+      "collected_at": "2026-12-13T22:18:06-04:00",
       "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
       ],
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
-        "BR-163"
+        "Cuiabá"
       ],
-      "freshness_hours": 5.78
+      "freshness_hours": 6.16
     }
   ]
 }
