@@ -1,7 +1,7 @@
 {
-  "fixture_version": "2026-12-13",
+  "fixture_version": "2026-12-15",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-13T22:18:06-04:00",
+  "created_at": "2026-12-15T04:09:55-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,33 +15,13 @@
   ],
   "items": [
     {
-      "id": "g1-2026-12-14-8",
-      "title": "Enxurrada arrasta carro e família \nfica presa em correnteza no meio da BR-163; veja vídeo",
-      "url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/13/enxurrada-arrasta-carro-e-familia-fica-presa-em-correnteza-na-br-163-veja-video.ghtml",
+      "id": "g1-2026-12-15-83",
+      "title": "Sting lamenta morte do cacique Raoni e presta homenagem: 'Jamais será esquecido'",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/14/sting-lamenta-morte-do-cacique-raoni-e-presta-homenagem-jamais-sera-esquecido.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/ms/mato-grosso-do-sul/noticia/2026/12/13/enxurrada-arrasta-carro-e-familia-fica-presa-em-correnteza-na-br-163-veja-video.ghtml",
-      "published_at": "2026-12-14T00:30:33+00:00",
-      "collected_at": "2026-12-13T22:18:06-04:00",
-      "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "BR-163",
-        "interdição"
-      ],
-      "freshness_hours": 1.79
-    },
-    {
-      "id": "g1-2026-12-13-70",
-      "title": "Mulher morre e três pessoas ficam feridas em batida entre carro e carreta em MT",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/13/mulher-morre-e-tres-pessoas-ficam-feridas-em-batida-entre-carro-e-carreta-em-mt.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/13/mulher-morre-e-tres-pessoas-ficam-feridas-em-batida-entre-carro-e-carreta-em-mt.ghtml",
-      "published_at": "2026-12-13T20:08:24+00:00",
-      "collected_at": "2026-12-13T22:18:06-04:00",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/14/sting-lamenta-morte-do-cacique-raoni-e-presta-homenagem-jamais-sera-esquecido.ghtml",
+      "published_at": "2026-12-15T01:43:48+00:00",
+      "collected_at": "2026-12-15T04:09:55-04:00",
       "matched_segments": [
         "r1-s4-cuiaba-alto-taquari",
         "r2-s3-cuiaba-alto-taquari"
@@ -49,9 +29,10 @@
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
+        "Amazônia",
         "Cuiabá"
       ],
-      "freshness_hours": 6.16
+      "freshness_hours": 6.44
     }
   ]
 }
