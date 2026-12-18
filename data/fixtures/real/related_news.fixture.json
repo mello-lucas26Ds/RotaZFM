@@ -1,10 +1,10 @@
 {
-  "fixture_version": "2026-12-17",
+  "fixture_version": "2026-12-18",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-17T13:02:52-04:00",
+  "created_at": "2026-12-18T12:35:42-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
-  "source_status": "PARCIAL",
+  "source_status": "CONFIRMADO",
   "sources": [
     {
       "name": "G1 RSS geral",
@@ -13,5 +13,64 @@
       "notes": "RSS estadual Amazonas respondeu vazio; RSS geral usado como fallback gratuito."
     }
   ],
-  "items": []
+  "items": [
+    {
+      "id": "g1-2026-12-18-9",
+      "title": "Colisão entre caminhões e incêndio em carreta interditam rodovias da região de Sorocaba e Jundiaí",
+      "url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2026/12/18/colisao-entre-caminhoes-e-incendio-em-carreta-interditam-rodovias-da-regiao-de-sorocaba-e-jundiai.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2026/12/18/colisao-entre-caminhoes-e-incendio-em-carreta-interditam-rodovias-da-regiao-de-sorocaba-e-jundiai.ghtml",
+      "published_at": "2026-12-18T16:23:36+00:00",
+      "collected_at": "2026-12-18T12:35:42-04:00",
+      "matched_segments": [
+        "r1-s6-sp320-sp348",
+        "r2-s5-sp320-sp348"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "SP-348",
+        "interdição"
+      ],
+      "freshness_hours": 0.2
+    },
+    {
+      "id": "g1-2026-12-18-79",
+      "title": "Monte Alegre investiga duas mortes por suspeita de inalação de fumaça",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/18/monte-alegre-investiga-duas-mortes-por-suspeita-de-inalacao-de-fumaca.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/18/monte-alegre-investiga-duas-mortes-por-suspeita-de-inalacao-de-fumaca.ghtml",
+      "published_at": "2026-12-18T15:10:50+00:00",
+      "collected_at": "2026-12-18T12:35:42-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Santarém"
+      ],
+      "freshness_hours": 1.41
+    },
+    {
+      "id": "g1-2026-12-18-84",
+      "title": "Homem vai à delegacia de MT registrar perda de documentos e acaba preso por fraude em SP",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/18/homem-vai-a-delegacia-de-mt-registrar-perda-de-documentos-e-acaba-preso-por-fraude-em-sp.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/18/homem-vai-a-delegacia-de-mt-registrar-perda-de-documentos-e-acaba-preso-por-fraude-em-sp.ghtml",
+      "published_at": "2026-12-18T15:05:23+00:00",
+      "collected_at": "2026-12-18T12:35:42-04:00",
+      "matched_segments": [
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Cuiabá"
+      ],
+      "freshness_hours": 1.51
+    }
+  ]
 }
