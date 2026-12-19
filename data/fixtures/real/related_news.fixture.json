@@ -1,7 +1,7 @@
 {
-  "fixture_version": "2026-12-18",
+  "fixture_version": "2026-12-19",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-18T12:35:42-04:00",
+  "created_at": "2026-12-19T11:48:10-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,52 +15,13 @@
   ],
   "items": [
     {
-      "id": "g1-2026-12-18-9",
-      "title": "Colisão entre caminhões e incêndio em carreta interditam rodovias da região de Sorocaba e Jundiaí",
-      "url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2026/12/18/colisao-entre-caminhoes-e-incendio-em-carreta-interditam-rodovias-da-regiao-de-sorocaba-e-jundiai.ghtml",
+      "id": "g1-2026-12-19-0",
+      "title": "Ônibus com 31 passageiros bate em carreta parada após incêndio na BR-364 em MT e deixa duas pessoas feridas",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/19/onibus-com-31-passageiros-bate-em-carreta-parada-apos-incendio-na-br-364-em-mt-e-deixa-duas-pessoas-feridas.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/sp/sorocaba-jundiai/noticia/2026/12/18/colisao-entre-caminhoes-e-incendio-em-carreta-interditam-rodovias-da-regiao-de-sorocaba-e-jundiai.ghtml",
-      "published_at": "2026-12-18T16:23:36+00:00",
-      "collected_at": "2026-12-18T12:35:42-04:00",
-      "matched_segments": [
-        "r1-s6-sp320-sp348",
-        "r2-s5-sp320-sp348"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "SP-348",
-        "interdição"
-      ],
-      "freshness_hours": 0.2
-    },
-    {
-      "id": "g1-2026-12-18-79",
-      "title": "Monte Alegre investiga duas mortes por suspeita de inalação de fumaça",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/18/monte-alegre-investiga-duas-mortes-por-suspeita-de-inalacao-de-fumaca.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/18/monte-alegre-investiga-duas-mortes-por-suspeita-de-inalacao-de-fumaca.ghtml",
-      "published_at": "2026-12-18T15:10:50+00:00",
-      "collected_at": "2026-12-18T12:35:42-04:00",
-      "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Santarém"
-      ],
-      "freshness_hours": 1.41
-    },
-    {
-      "id": "g1-2026-12-18-84",
-      "title": "Homem vai à delegacia de MT registrar perda de documentos e acaba preso por fraude em SP",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/18/homem-vai-a-delegacia-de-mt-registrar-perda-de-documentos-e-acaba-preso-por-fraude-em-sp.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/18/homem-vai-a-delegacia-de-mt-registrar-perda-de-documentos-e-acaba-preso-por-fraude-em-sp.ghtml",
-      "published_at": "2026-12-18T15:05:23+00:00",
-      "collected_at": "2026-12-18T12:35:42-04:00",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/19/onibus-com-31-passageiros-bate-em-carreta-parada-apos-incendio-na-br-364-em-mt-e-deixa-duas-pessoas-feridas.ghtml",
+      "published_at": "2026-12-19T15:40:49+00:00",
+      "collected_at": "2026-12-19T11:48:10-04:00",
       "matched_segments": [
         "r1-s4-cuiaba-alto-taquari",
         "r2-s3-cuiaba-alto-taquari"
@@ -70,7 +31,67 @@
       "keywords": [
         "Cuiabá"
       ],
-      "freshness_hours": 1.51
+      "freshness_hours": 0.12
+    },
+    {
+      "id": "g1-2026-12-19-38",
+      "title": "Plantação de mandioca revela sítio arqueológico com cerâmica rara no oeste do Pará",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/19/plantacao-de-mandioca-revela-sitio-arqueologico-com-ceramica-rara-no-oeste-do-para.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/19/plantacao-de-mandioca-revela-sitio-arqueologico-com-ceramica-rara-no-oeste-do-para.ghtml",
+      "published_at": "2026-12-19T14:49:44+00:00",
+      "collected_at": "2026-12-19T11:48:10-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Amazônia",
+        "Santarém"
+      ],
+      "freshness_hours": 0.97
+    },
+    {
+      "id": "g1-2026-12-19-46",
+      "title": "Glicose desregulada traz riscos à saúde; veja sinais e saiba como agir",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/19/glicose-desregulada-traz-riscos-a-saude-veja-sinais-e-saiba-como-agir.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/19/glicose-desregulada-traz-riscos-a-saude-veja-sinais-e-saiba-como-agir.ghtml",
+      "published_at": "2026-12-19T14:42:25+00:00",
+      "collected_at": "2026-12-19T11:48:10-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "seca",
+        "Santarém"
+      ],
+      "freshness_hours": 1.1
+    },
+    {
+      "id": "g1-2026-12-19-59",
+      "title": "BR-070 terá interdição total e Pare e Siga neste fim de semana (19 e 20) em MT",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/19/br-070-tera-interdicao-total-e-pare-e-siga-neste-fim-de-semana-19-e-20-em-mt.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/19/br-070-tera-interdicao-total-e-pare-e-siga-neste-fim-de-semana-19-e-20-em-mt.ghtml",
+      "published_at": "2026-12-19T14:23:57+00:00",
+      "collected_at": "2026-12-19T11:48:10-04:00",
+      "matched_segments": [
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Cuiabá",
+        "interdição"
+      ],
+      "freshness_hours": 1.4
     }
   ]
 }
