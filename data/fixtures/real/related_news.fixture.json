@@ -1,7 +1,7 @@
 {
-  "fixture_version": "2026-12-19",
+  "fixture_version": "2026-12-20",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-19T11:48:10-04:00",
+  "created_at": "2026-12-20T11:56:46-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,32 +15,32 @@
   ],
   "items": [
     {
-      "id": "g1-2026-12-19-0",
-      "title": "Ônibus com 31 passageiros bate em carreta parada após incêndio na BR-364 em MT e deixa duas pessoas feridas",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/19/onibus-com-31-passageiros-bate-em-carreta-parada-apos-incendio-na-br-364-em-mt-e-deixa-duas-pessoas-feridas.ghtml",
+      "id": "g1-2026-12-20-52",
+      "title": "Caminhonetes são furtadas no bairro Fátima e no Centro de Santarém em intervalo de seis dias",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/20/caminhonetes-sao-furtadas-no-fatima-e-no-centro-de-santarem-em-intervalo-de-seis-dias.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/19/onibus-com-31-passageiros-bate-em-carreta-parada-apos-incendio-na-br-364-em-mt-e-deixa-duas-pessoas-feridas.ghtml",
-      "published_at": "2026-12-19T15:40:49+00:00",
-      "collected_at": "2026-12-19T11:48:10-04:00",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/20/caminhonetes-sao-furtadas-no-fatima-e-no-centro-de-santarem-em-intervalo-de-seis-dias.ghtml",
+      "published_at": "2026-12-20T13:39:27+00:00",
+      "collected_at": "2026-12-20T11:56:46-04:00",
       "matched_segments": [
-        "r1-s4-cuiaba-alto-taquari",
-        "r2-s3-cuiaba-alto-taquari"
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
       ],
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
-        "Cuiabá"
+        "Santarém"
       ],
-      "freshness_hours": 0.12
+      "freshness_hours": 2.29
     },
     {
-      "id": "g1-2026-12-19-38",
-      "title": "Plantação de mandioca revela sítio arqueológico com cerâmica rara no oeste do Pará",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/19/plantacao-de-mandioca-revela-sitio-arqueologico-com-ceramica-rara-no-oeste-do-para.ghtml",
+      "id": "g1-2026-12-20-76",
+      "title": "Brigadistas de Santarém celebram aprovação de PL que regulamenta a profissão: 'Foi uma luta muito árdua'",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/20/brigadistas-de-santarem-celebram-aprovacao-de-pl-que-regulamenta-a-profissao-foi-uma-luta-muito-ardua.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/19/plantacao-de-mandioca-revela-sitio-arqueologico-com-ceramica-rara-no-oeste-do-para.ghtml",
-      "published_at": "2026-12-19T14:49:44+00:00",
-      "collected_at": "2026-12-19T11:48:10-04:00",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/20/brigadistas-de-santarem-celebram-aprovacao-de-pl-que-regulamenta-a-profissao-foi-uma-luta-muito-ardua.ghtml",
+      "published_at": "2026-12-20T12:51:42+00:00",
+      "collected_at": "2026-12-20T11:56:46-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas",
         "r2-s2-santarem-cuiaba-br163"
@@ -51,16 +51,16 @@
         "Amazônia",
         "Santarém"
       ],
-      "freshness_hours": 0.97
+      "freshness_hours": 3.08
     },
     {
-      "id": "g1-2026-12-19-46",
-      "title": "Glicose desregulada traz riscos à saúde; veja sinais e saiba como agir",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/19/glicose-desregulada-traz-riscos-a-saude-veja-sinais-e-saiba-como-agir.ghtml",
+      "id": "g1-2026-12-20-90",
+      "title": "Reunião discute doação de terras da União para moradores do Eixo Forte em Santarém",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/20/reuniao-discute-doacao-de-terras-da-uniao-para-moradores-do-eixo-forte-em-santarem.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/19/glicose-desregulada-traz-riscos-a-saude-veja-sinais-e-saiba-como-agir.ghtml",
-      "published_at": "2026-12-19T14:42:25+00:00",
-      "collected_at": "2026-12-19T11:48:10-04:00",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/20/reuniao-discute-doacao-de-terras-da-uniao-para-moradores-do-eixo-forte-em-santarem.ghtml",
+      "published_at": "2026-12-20T12:19:29+00:00",
+      "collected_at": "2026-12-20T11:56:46-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas",
         "r2-s2-santarem-cuiaba-br163"
@@ -68,30 +68,10 @@
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
-        "seca",
+        "BR-163",
         "Santarém"
       ],
-      "freshness_hours": 1.1
-    },
-    {
-      "id": "g1-2026-12-19-59",
-      "title": "BR-070 terá interdição total e Pare e Siga neste fim de semana (19 e 20) em MT",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/19/br-070-tera-interdicao-total-e-pare-e-siga-neste-fim-de-semana-19-e-20-em-mt.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/19/br-070-tera-interdicao-total-e-pare-e-siga-neste-fim-de-semana-19-e-20-em-mt.ghtml",
-      "published_at": "2026-12-19T14:23:57+00:00",
-      "collected_at": "2026-12-19T11:48:10-04:00",
-      "matched_segments": [
-        "r1-s4-cuiaba-alto-taquari",
-        "r2-s3-cuiaba-alto-taquari"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Cuiabá",
-        "interdição"
-      ],
-      "freshness_hours": 1.4
+      "freshness_hours": 3.62
     }
   ]
 }
