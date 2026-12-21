@@ -1,7 +1,7 @@
 {
-  "fixture_version": "2026-12-20",
+  "fixture_version": "2026-12-21",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-20T11:56:46-04:00",
+  "created_at": "2026-12-21T16:02:19-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,13 +15,13 @@
   ],
   "items": [
     {
-      "id": "g1-2026-12-20-52",
-      "title": "Caminhonetes são furtadas no bairro Fátima e no Centro de Santarém em intervalo de seis dias",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/20/caminhonetes-sao-furtadas-no-fatima-e-no-centro-de-santarem-em-intervalo-de-seis-dias.ghtml",
+      "id": "g1-2026-12-21-68",
+      "title": "Indígenas afetados por seca e queimadas no oeste do Pará recebem mais de 5 mil cestas de alimentos",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/21/indigenas-afetados-por-seca-e-queimadas-no-oeste-do-para-recebem-mais-de-5-mil-cestas-de-alimentos.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/20/caminhonetes-sao-furtadas-no-fatima-e-no-centro-de-santarem-em-intervalo-de-seis-dias.ghtml",
-      "published_at": "2026-12-20T13:39:27+00:00",
-      "collected_at": "2026-12-20T11:56:46-04:00",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/21/indigenas-afetados-por-seca-e-queimadas-no-oeste-do-para-recebem-mais-de-5-mil-cestas-de-alimentos.ghtml",
+      "published_at": "2026-12-21T18:30:36+00:00",
+      "collected_at": "2026-12-21T16:02:19-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas",
         "r2-s2-santarem-cuiaba-br163"
@@ -29,49 +29,11 @@
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
-        "Santarém"
-      ],
-      "freshness_hours": 2.29
-    },
-    {
-      "id": "g1-2026-12-20-76",
-      "title": "Brigadistas de Santarém celebram aprovação de PL que regulamenta a profissão: 'Foi uma luta muito árdua'",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/20/brigadistas-de-santarem-celebram-aprovacao-de-pl-que-regulamenta-a-profissao-foi-uma-luta-muito-ardua.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/20/brigadistas-de-santarem-celebram-aprovacao-de-pl-que-regulamenta-a-profissao-foi-uma-luta-muito-ardua.ghtml",
-      "published_at": "2026-12-20T12:51:42+00:00",
-      "collected_at": "2026-12-20T11:56:46-04:00",
-      "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
+        "seca",
         "Amazônia",
         "Santarém"
       ],
-      "freshness_hours": 3.08
-    },
-    {
-      "id": "g1-2026-12-20-90",
-      "title": "Reunião discute doação de terras da União para moradores do Eixo Forte em Santarém",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/20/reuniao-discute-doacao-de-terras-da-uniao-para-moradores-do-eixo-forte-em-santarem.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/20/reuniao-discute-doacao-de-terras-da-uniao-para-moradores-do-eixo-forte-em-santarem.ghtml",
-      "published_at": "2026-12-20T12:19:29+00:00",
-      "collected_at": "2026-12-20T11:56:46-04:00",
-      "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "BR-163",
-        "Santarém"
-      ],
-      "freshness_hours": 3.62
+      "freshness_hours": 1.53
     }
   ]
 }
