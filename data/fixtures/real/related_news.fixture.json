@@ -1,7 +1,7 @@
 {
-  "fixture_version": "2026-12-21",
+  "fixture_version": "2026-12-22",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-21T16:02:19-04:00",
+  "created_at": "2026-12-22T13:49:21-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,13 +15,13 @@
   ],
   "items": [
     {
-      "id": "g1-2026-12-21-68",
-      "title": "Indígenas afetados por seca e queimadas no oeste do Pará recebem mais de 5 mil cestas de alimentos",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/21/indigenas-afetados-por-seca-e-queimadas-no-oeste-do-para-recebem-mais-de-5-mil-cestas-de-alimentos.ghtml",
+      "id": "g1-2026-12-22-11",
+      "title": "CNPJ técnico é obrigatório para autônomos e profissionais liberais",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/22/cnpj-tecnico-e-obrigatorio-para-autonomos-e-profissionais-liberais.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/21/indigenas-afetados-por-seca-e-queimadas-no-oeste-do-para-recebem-mais-de-5-mil-cestas-de-alimentos.ghtml",
-      "published_at": "2026-12-21T18:30:36+00:00",
-      "collected_at": "2026-12-21T16:02:19-04:00",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/22/cnpj-tecnico-e-obrigatorio-para-autonomos-e-profissionais-liberais.ghtml",
+      "published_at": "2026-12-22T17:32:01+00:00",
+      "collected_at": "2026-12-22T13:49:21-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas",
         "r2-s2-santarem-cuiaba-br163"
@@ -29,11 +29,28 @@
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
-        "seca",
-        "Amazônia",
         "Santarém"
       ],
-      "freshness_hours": 1.53
+      "freshness_hours": 0.29
+    },
+    {
+      "id": "g1-2026-12-22-85",
+      "title": "Homem e cachorro morrem após serem atingidos por raio em zona rural de MT",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/22/homem-e-cachorro-morrem-apos-serem-atingidos-por-raio-em-zona-rural-de-mt.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/22/homem-e-cachorro-morrem-apos-serem-atingidos-por-raio-em-zona-rural-de-mt.ghtml",
+      "published_at": "2026-12-22T15:48:27+00:00",
+      "collected_at": "2026-12-22T13:49:21-04:00",
+      "matched_segments": [
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Cuiabá"
+      ],
+      "freshness_hours": 2.02
     }
   ]
 }
