@@ -1,7 +1,7 @@
 {
-  "fixture_version": "2026-12-23",
+  "fixture_version": "2026-12-24",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-23T13:42:39-04:00",
+  "created_at": "2026-12-24T13:32:29-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,60 +15,42 @@
   ],
   "items": [
     {
-      "id": "g1-2026-12-23-18",
-      "title": "Homem investigado por tentativa de latrocínio é preso dormindo com espingarda no Rio Tapajós",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/23/homem-investigado-por-tentativa-de-latrocinio-e-preso-dormindo-com-espingarda-no-rio-tapajos.ghtml",
+      "id": "g1-2026-12-24-38",
+      "title": "Voo é cancelado em Porto Velho, e passageiros podem perder ceia de Natal: 'Só vou chegar amanhã'",
+      "url": "https://g1.globo.com/ro/rondonia/noticia/2026/12/24/passageiros-podem-perder-ceia-de-natal-apos-voo-ser-remarcado-em-porto-velho.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/23/homem-investigado-por-tentativa-de-latrocinio-e-preso-dormindo-com-espingarda-no-rio-tapajos.ghtml",
-      "published_at": "2026-12-23T17:02:51+00:00",
-      "collected_at": "2026-12-23T13:42:39-04:00",
+      "source_url": "https://g1.globo.com/ro/rondonia/noticia/2026/12/24/passageiros-podem-perder-ceia-de-natal-apos-voo-ser-remarcado-em-porto-velho.ghtml",
+      "published_at": "2026-12-24T16:13:07+00:00",
+      "collected_at": "2026-12-24T13:32:29-04:00",
       "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
       ],
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
-        "Santarém"
+        "Cuiabá"
       ],
-      "freshness_hours": 0.66
+      "freshness_hours": 1.32
     },
     {
-      "id": "g1-2026-12-23-55",
-      "title": "Verão brasileiro deve ter calor até 3°C acima da média e menos chuva no Acre, aponta Inmet",
-      "url": "https://g1.globo.com/ac/acre/noticia/2026/12/23/verao-brasileiro-deve-ter-calor-ate-3c-acima-da-media-e-menos-chuva-no-acre-aponta-inmet.ghtml",
+      "id": "g1-2026-12-24-86",
+      "title": "Irmãos são presos com 84 porções de maconha e R$ 3,8 mil em Cuiabá",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/24/irmaos-sao-presos-com-84-porcoes-de-maconha-e-r-38-mil-em-cuiaba.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/ac/acre/noticia/2026/12/23/verao-brasileiro-deve-ter-calor-ate-3c-acima-da-media-e-menos-chuva-no-acre-aponta-inmet.ghtml",
-      "published_at": "2026-12-23T16:05:12+00:00",
-      "collected_at": "2026-12-23T13:42:39-04:00",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/24/irmaos-sao-presos-com-84-porcoes-de-maconha-e-r-38-mil-em-cuiaba.ghtml",
+      "published_at": "2026-12-24T15:26:38+00:00",
+      "collected_at": "2026-12-24T13:32:29-04:00",
       "matched_segments": [
-        "r2-s1-fluvial-amazonas"
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
       ],
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
-        "seca"
+        "Cuiabá"
       ],
-      "freshness_hours": 1.62
-    },
-    {
-      "id": "g1-2026-12-23-71",
-      "title": "Motorista de app pula de carro em movimento para escapar de assalto no interior de SP",
-      "url": "https://g1.globo.com/sp/sao-carlos-regiao/noticia/2026/12/23/motorista-de-app-pula-de-carro-em-movimento-para-escapar-de-assalto-no-interior-de-sp.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/sp/sao-carlos-regiao/noticia/2026/12/23/motorista-de-app-pula-de-carro-em-movimento-para-escapar-de-assalto-no-interior-de-sp.ghtml",
-      "published_at": "2026-12-23T15:56:48+00:00",
-      "collected_at": "2026-12-23T13:42:39-04:00",
-      "matched_segments": [
-        "r1-s6-sp320-sp348",
-        "r2-s5-sp320-sp348"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "SP-310"
-      ],
-      "freshness_hours": 1.76
+      "freshness_hours": 2.1
     }
   ]
 }
