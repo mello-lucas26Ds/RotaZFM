@@ -1,7 +1,7 @@
 {
-  "fixture_version": "2026-12-25",
+  "fixture_version": "2026-12-26",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-25T13:37:21-04:00",
+  "created_at": "2026-12-26T12:46:02-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,31 +15,13 @@
   ],
   "items": [
     {
-      "id": "g1-2026-12-25-49",
-      "title": "Com estimativa de 25 mm de chuva, Rio Branco entra na lista de capitais com risco de temporais no Natal",
-      "url": "https://g1.globo.com/ac/acre/noticia/2026/12/25/com-estimativa-de-25-mm-de-chuva-rio-branco-entra-na-lista-de-capitais-com-risco-de-temporais-no-natal.ghtml",
+      "id": "g1-2026-12-26-0",
+      "title": "Idoso de 82 anos que estava sem cinto de segurança morre após caminhonete sair da pista e capotar na BR-163, no Paraná",
+      "url": "https://g1.globo.com/pr/oeste-sudoeste/noticia/2026/12/26/idoso-de-82-anos-morre-apos-caminhonete-sair-da-pista.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/ac/acre/noticia/2026/12/25/com-estimativa-de-25-mm-de-chuva-rio-branco-entra-na-lista-de-capitais-com-risco-de-temporais-no-natal.ghtml",
-      "published_at": "2026-12-25T15:52:23+00:00",
-      "collected_at": "2026-12-25T13:37:21-04:00",
-      "matched_segments": [
-        "r2-s1-fluvial-amazonas"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "nível do rio"
-      ],
-      "freshness_hours": 1.75
-    },
-    {
-      "id": "g1-2026-12-25-75",
-      "title": "Homem de 46 anos morre após ser esfaqueado em Oriximiná; cunhado é suspeito do crime",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/25/homem-de-46-anos-morre-apos-ser-esfaqueado-em-oriximina-cunhado-e-suspeito-do-crime.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/25/homem-de-46-anos-morre-apos-ser-esfaqueado-em-oriximina-cunhado-e-suspeito-do-crime.ghtml",
-      "published_at": "2026-12-25T15:14:58+00:00",
-      "collected_at": "2026-12-25T13:37:21-04:00",
+      "source_url": "https://g1.globo.com/pr/oeste-sudoeste/noticia/2026/12/26/idoso-de-82-anos-morre-apos-caminhonete-sair-da-pista.ghtml",
+      "published_at": "2026-12-26T16:43:36+00:00",
+      "collected_at": "2026-12-26T12:46:02-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas",
         "r2-s2-santarem-cuiaba-br163"
@@ -47,9 +29,48 @@
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
+        "BR-163"
+      ],
+      "freshness_hours": 0.04
+    },
+    {
+      "id": "g1-2026-12-26-68",
+      "title": "Oficinas gratuitas de biojoias e aromatizadores reúnem mulheres em Belterra; programação segue até domingo",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/26/oficinas-gratuitas-de-biojoias-e-aromatizadores-reunem-mulheres-em-belterra-programacao-segue-ate-domingo.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/26/oficinas-gratuitas-de-biojoias-e-aromatizadores-reunem-mulheres-em-belterra-programacao-segue-ate-domingo.ghtml",
+      "published_at": "2026-12-26T15:07:50+00:00",
+      "collected_at": "2026-12-26T12:46:02-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Amazônia",
         "Santarém"
       ],
-      "freshness_hours": 2.37
+      "freshness_hours": 1.64
+    },
+    {
+      "id": "g1-2026-12-26-89",
+      "title": "Onda de calor: sensação térmica pode chegar a 44°C em Cuiabá",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/26/onda-de-calor-sensacao-termica-pode-chegar-a-44c-em-cuiaba.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/26/onda-de-calor-sensacao-termica-pode-chegar-a-44c-em-cuiaba.ghtml",
+      "published_at": "2026-12-26T14:34:55+00:00",
+      "collected_at": "2026-12-26T12:46:02-04:00",
+      "matched_segments": [
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Cuiabá"
+      ],
+      "freshness_hours": 2.19
     }
   ]
 }
