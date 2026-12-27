@@ -1,7 +1,7 @@
 {
-  "fixture_version": "2026-12-26",
+  "fixture_version": "2026-12-27",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-26T12:46:02-04:00",
+  "created_at": "2026-12-27T13:13:24-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,52 +15,13 @@
   ],
   "items": [
     {
-      "id": "g1-2026-12-26-0",
-      "title": "Idoso de 82 anos que estava sem cinto de segurança morre após caminhonete sair da pista e capotar na BR-163, no Paraná",
-      "url": "https://g1.globo.com/pr/oeste-sudoeste/noticia/2026/12/26/idoso-de-82-anos-morre-apos-caminhonete-sair-da-pista.ghtml",
+      "id": "g1-2026-12-27-63",
+      "title": "Retrospectiva 2026: relembre registros impressionantes da vida selvagem em MT",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/27/retrospectiva-2026-relembre-registros-impressionantes-da-vida-selvagem-em-mt.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pr/oeste-sudoeste/noticia/2026/12/26/idoso-de-82-anos-morre-apos-caminhonete-sair-da-pista.ghtml",
-      "published_at": "2026-12-26T16:43:36+00:00",
-      "collected_at": "2026-12-26T12:46:02-04:00",
-      "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "BR-163"
-      ],
-      "freshness_hours": 0.04
-    },
-    {
-      "id": "g1-2026-12-26-68",
-      "title": "Oficinas gratuitas de biojoias e aromatizadores reúnem mulheres em Belterra; programação segue até domingo",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/26/oficinas-gratuitas-de-biojoias-e-aromatizadores-reunem-mulheres-em-belterra-programacao-segue-ate-domingo.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/26/oficinas-gratuitas-de-biojoias-e-aromatizadores-reunem-mulheres-em-belterra-programacao-segue-ate-domingo.ghtml",
-      "published_at": "2026-12-26T15:07:50+00:00",
-      "collected_at": "2026-12-26T12:46:02-04:00",
-      "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Amazônia",
-        "Santarém"
-      ],
-      "freshness_hours": 1.64
-    },
-    {
-      "id": "g1-2026-12-26-89",
-      "title": "Onda de calor: sensação térmica pode chegar a 44°C em Cuiabá",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/26/onda-de-calor-sensacao-termica-pode-chegar-a-44c-em-cuiaba.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/26/onda-de-calor-sensacao-termica-pode-chegar-a-44c-em-cuiaba.ghtml",
-      "published_at": "2026-12-26T14:34:55+00:00",
-      "collected_at": "2026-12-26T12:46:02-04:00",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/27/retrospectiva-2026-relembre-registros-impressionantes-da-vida-selvagem-em-mt.ghtml",
+      "published_at": "2026-12-27T14:51:29+00:00",
+      "collected_at": "2026-12-27T13:13:24-04:00",
       "matched_segments": [
         "r1-s4-cuiaba-alto-taquari",
         "r2-s3-cuiaba-alto-taquari"
@@ -70,7 +31,64 @@
       "keywords": [
         "Cuiabá"
       ],
-      "freshness_hours": 2.19
+      "freshness_hours": 2.37
+    },
+    {
+      "id": "g1-2026-12-27-66",
+      "title": "Qualidade do ar piora no oeste do Pará e atinge níveis 'muito ruim' e 'péssimo' neste domingo, 27",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/27/qualidade-do-ar-piora-no-oeste-do-para-e-atinge-niveis-muito-ruim-e-pessimo-neste-domingo-27.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/27/qualidade-do-ar-piora-no-oeste-do-para-e-atinge-niveis-muito-ruim-e-pessimo-neste-domingo-27.ghtml",
+      "published_at": "2026-12-27T14:47:38+00:00",
+      "collected_at": "2026-12-27T13:13:24-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Santarém"
+      ],
+      "freshness_hours": 2.43
+    },
+    {
+      "id": "g1-2026-12-27-84",
+      "title": "Motociclista morre após batida com picape na Rodovia dos Bandeirantes, em Sumaré",
+      "url": "https://g1.globo.com/sp/campinas-regiao/noticia/2026/12/27/motociclista-morre-batida-picape-rodovia-bandeirantes-sumare.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/sp/campinas-regiao/noticia/2026/12/27/motociclista-morre-batida-picape-rodovia-bandeirantes-sumare.ghtml",
+      "published_at": "2026-12-27T14:27:41+00:00",
+      "collected_at": "2026-12-27T13:13:24-04:00",
+      "matched_segments": [
+        "r1-s6-sp320-sp348",
+        "r2-s5-sp320-sp348"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "SP-348"
+      ],
+      "freshness_hours": 2.76
+    },
+    {
+      "id": "g1-2026-12-27-89",
+      "title": "Menina de 1 ano morre após ser atropelada por carro de aplicativo em MT",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/27/menina-de-1-ano-morre-apos-ser-atropelada-por-carro-de-aplicativo-em-chapada-dos-guimaraes-mt.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/27/menina-de-1-ano-morre-apos-ser-atropelada-por-carro-de-aplicativo-em-chapada-dos-guimaraes-mt.ghtml",
+      "published_at": "2026-12-27T14:14:35+00:00",
+      "collected_at": "2026-12-27T13:13:24-04:00",
+      "matched_segments": [
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Cuiabá"
+      ],
+      "freshness_hours": 2.98
     }
   ]
 }
