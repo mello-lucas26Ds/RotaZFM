@@ -1,7 +1,7 @@
 {
-  "fixture_version": "2026-12-27",
+  "fixture_version": "2026-12-28",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-27T13:13:24-04:00",
+  "created_at": "2026-12-28T17:18:07-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,13 +15,13 @@
   ],
   "items": [
     {
-      "id": "g1-2026-12-27-63",
-      "title": "Retrospectiva 2026: relembre registros impressionantes da vida selvagem em MT",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/27/retrospectiva-2026-relembre-registros-impressionantes-da-vida-selvagem-em-mt.ghtml",
+      "id": "g1-2026-12-28-22",
+      "title": "Erro em prova faz cidade de MT revisar notas de processo seletivo; salários chegam a R$ 9,6 mil",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/28/erro-em-prova-faz-cidade-de-mt-revisar-notas-de-selecao-salarios-chegam-a-r-96-mil.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/27/retrospectiva-2026-relembre-registros-impressionantes-da-vida-selvagem-em-mt.ghtml",
-      "published_at": "2026-12-27T14:51:29+00:00",
-      "collected_at": "2026-12-27T13:13:24-04:00",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/28/erro-em-prova-faz-cidade-de-mt-revisar-notas-de-selecao-salarios-chegam-a-r-96-mil.ghtml",
+      "published_at": "2026-12-28T20:33:11+00:00",
+      "collected_at": "2026-12-28T17:18:07-04:00",
       "matched_segments": [
         "r1-s4-cuiaba-alto-taquari",
         "r2-s3-cuiaba-alto-taquari"
@@ -31,16 +31,35 @@
       "keywords": [
         "Cuiabá"
       ],
-      "freshness_hours": 2.37
+      "freshness_hours": 0.75
     },
     {
-      "id": "g1-2026-12-27-66",
-      "title": "Qualidade do ar piora no oeste do Pará e atinge níveis 'muito ruim' e 'péssimo' neste domingo, 27",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/27/qualidade-do-ar-piora-no-oeste-do-para-e-atinge-niveis-muito-ruim-e-pessimo-neste-domingo-27.ghtml",
+      "id": "g1-2026-12-28-26",
+      "title": "Cidade de MT lidera ranking nacional de volume de chuva em 24 horas",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/28/cidade-de-mt-lidera-ranking-nacional-de-volume-de-chuva-em-24-horas.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/27/qualidade-do-ar-piora-no-oeste-do-para-e-atinge-niveis-muito-ruim-e-pessimo-neste-domingo-27.ghtml",
-      "published_at": "2026-12-27T14:47:38+00:00",
-      "collected_at": "2026-12-27T13:13:24-04:00",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/28/cidade-de-mt-lidera-ranking-nacional-de-volume-de-chuva-em-24-horas.ghtml",
+      "published_at": "2026-12-28T20:26:52+00:00",
+      "collected_at": "2026-12-28T17:18:07-04:00",
+      "matched_segments": [
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Cuiabá"
+      ],
+      "freshness_hours": 0.85
+    },
+    {
+      "id": "g1-2026-12-28-60",
+      "title": "Santarém proíbe atividades físicas e lazer em áreas públicas devido à fumaça de queimadas",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/28/santarem-proibe-atividades-fisicas-e-lazer-em-areas-publicas-devido-a-fumaca-de-queimadas.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/28/santarem-proibe-atividades-fisicas-e-lazer-em-areas-publicas-devido-a-fumaca-de-queimadas.ghtml",
+      "published_at": "2026-12-28T19:42:03+00:00",
+      "collected_at": "2026-12-28T17:18:07-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas",
         "r2-s2-santarem-cuiaba-br163"
@@ -50,35 +69,35 @@
       "keywords": [
         "Santarém"
       ],
-      "freshness_hours": 2.43
+      "freshness_hours": 1.6
     },
     {
-      "id": "g1-2026-12-27-84",
-      "title": "Motociclista morre após batida com picape na Rodovia dos Bandeirantes, em Sumaré",
-      "url": "https://g1.globo.com/sp/campinas-regiao/noticia/2026/12/27/motociclista-morre-batida-picape-rodovia-bandeirantes-sumare.ghtml",
+      "id": "g1-2026-12-28-82",
+      "title": "Mais de 12 kg de drogas são apreendidos em caixa de som e aspirador de pó em barco no Pará",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/28/mais-de-12-kg-de-drogas-sao-apreendidos-em-caixa-de-som-e-aspirador-em-embarcacao-no-para.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/sp/campinas-regiao/noticia/2026/12/27/motociclista-morre-batida-picape-rodovia-bandeirantes-sumare.ghtml",
-      "published_at": "2026-12-27T14:27:41+00:00",
-      "collected_at": "2026-12-27T13:13:24-04:00",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/28/mais-de-12-kg-de-drogas-sao-apreendidos-em-caixa-de-som-e-aspirador-em-embarcacao-no-para.ghtml",
+      "published_at": "2026-12-28T19:10:42+00:00",
+      "collected_at": "2026-12-28T17:18:07-04:00",
       "matched_segments": [
-        "r1-s6-sp320-sp348",
-        "r2-s5-sp320-sp348"
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
       ],
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
-        "SP-348"
+        "Santarém"
       ],
-      "freshness_hours": 2.76
+      "freshness_hours": 2.12
     },
     {
-      "id": "g1-2026-12-27-89",
-      "title": "Menina de 1 ano morre após ser atropelada por carro de aplicativo em MT",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/27/menina-de-1-ano-morre-apos-ser-atropelada-por-carro-de-aplicativo-em-chapada-dos-guimaraes-mt.ghtml",
+      "id": "g1-2026-12-28-84",
+      "title": "Cigarros eletrônicos: médico da Unimed Cuiabá alerta sobre riscos à saúde",
+      "url": "https://g1.globo.com/mt/mato-grosso/especial-publicitario/unimed-cuiaba-unimed-cuiaba-ha-50-anos-cuidando-de-geracoes/noticia/2026/12/28/cigarros-eletronicos-medico-da-unimed-cuiaba-alerta-sobre-riscos-a-saude.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/27/menina-de-1-ano-morre-apos-ser-atropelada-por-carro-de-aplicativo-em-chapada-dos-guimaraes-mt.ghtml",
-      "published_at": "2026-12-27T14:14:35+00:00",
-      "collected_at": "2026-12-27T13:13:24-04:00",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/especial-publicitario/unimed-cuiaba-unimed-cuiaba-ha-50-anos-cuidando-de-geracoes/noticia/2026/12/28/cigarros-eletronicos-medico-da-unimed-cuiaba-alerta-sobre-riscos-a-saude.ghtml",
+      "published_at": "2026-12-28T19:08:01+00:00",
+      "collected_at": "2026-12-28T17:18:07-04:00",
       "matched_segments": [
         "r1-s4-cuiaba-alto-taquari",
         "r2-s3-cuiaba-alto-taquari"
@@ -88,7 +107,27 @@
       "keywords": [
         "Cuiabá"
       ],
-      "freshness_hours": 2.98
+      "freshness_hours": 2.17
+    },
+    {
+      "id": "g1-2026-12-28-91",
+      "title": "Temperaturas vão voltar a subir em SP nesta terça, e Sul pode ter temporais; onda de calor segue até 2027",
+      "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/28/temperaturas-vao-voltar-a-subir-em-sp-nesta-terca-e-sul-pode-ter-temporais-onda-de-calor-segue-ate-2027.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/28/temperaturas-vao-voltar-a-subir-em-sp-nesta-terca-e-sul-pode-ter-temporais-onda-de-calor-segue-ate-2027.ghtml",
+      "published_at": "2026-12-28T19:00:01+00:00",
+      "collected_at": "2026-12-28T17:18:07-04:00",
+      "matched_segments": [
+        "r2-s1-fluvial-amazonas",
+        "r2-s2-santarem-cuiaba-br163"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Amazônia",
+        "Santarém"
+      ],
+      "freshness_hours": 2.3
     }
   ]
 }
