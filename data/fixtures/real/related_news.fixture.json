@@ -1,7 +1,7 @@
 {
-  "fixture_version": "2026-12-28",
+  "fixture_version": "2026-12-29",
   "fixture_kind": "related_news",
-  "created_at": "2026-12-28T17:18:07-04:00",
+  "created_at": "2026-12-29T14:27:56-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,51 +15,13 @@
   ],
   "items": [
     {
-      "id": "g1-2026-12-28-22",
-      "title": "Erro em prova faz cidade de MT revisar notas de processo seletivo; salários chegam a R$ 9,6 mil",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/28/erro-em-prova-faz-cidade-de-mt-revisar-notas-de-selecao-salarios-chegam-a-r-96-mil.ghtml",
+      "id": "g1-2026-12-29-1",
+      "title": "Operação conjunta da PM prende suspeito e apreende quase 3 kg de crack no bairro Salvação, em Santarém",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/29/operacao-conjunta-da-pm-prende-suspeito-e-apreende-quase-3-kg-de-crack-no-bairro-salvacao-em-santarem.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/28/erro-em-prova-faz-cidade-de-mt-revisar-notas-de-selecao-salarios-chegam-a-r-96-mil.ghtml",
-      "published_at": "2026-12-28T20:33:11+00:00",
-      "collected_at": "2026-12-28T17:18:07-04:00",
-      "matched_segments": [
-        "r1-s4-cuiaba-alto-taquari",
-        "r2-s3-cuiaba-alto-taquari"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Cuiabá"
-      ],
-      "freshness_hours": 0.75
-    },
-    {
-      "id": "g1-2026-12-28-26",
-      "title": "Cidade de MT lidera ranking nacional de volume de chuva em 24 horas",
-      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/28/cidade-de-mt-lidera-ranking-nacional-de-volume-de-chuva-em-24-horas.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/28/cidade-de-mt-lidera-ranking-nacional-de-volume-de-chuva-em-24-horas.ghtml",
-      "published_at": "2026-12-28T20:26:52+00:00",
-      "collected_at": "2026-12-28T17:18:07-04:00",
-      "matched_segments": [
-        "r1-s4-cuiaba-alto-taquari",
-        "r2-s3-cuiaba-alto-taquari"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Cuiabá"
-      ],
-      "freshness_hours": 0.85
-    },
-    {
-      "id": "g1-2026-12-28-60",
-      "title": "Santarém proíbe atividades físicas e lazer em áreas públicas devido à fumaça de queimadas",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/28/santarem-proibe-atividades-fisicas-e-lazer-em-areas-publicas-devido-a-fumaca-de-queimadas.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/28/santarem-proibe-atividades-fisicas-e-lazer-em-areas-publicas-devido-a-fumaca-de-queimadas.ghtml",
-      "published_at": "2026-12-28T19:42:03+00:00",
-      "collected_at": "2026-12-28T17:18:07-04:00",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/29/operacao-conjunta-da-pm-prende-suspeito-e-apreende-quase-3-kg-de-crack-no-bairro-salvacao-em-santarem.ghtml",
+      "published_at": "2026-12-29T18:21:53+00:00",
+      "collected_at": "2026-12-29T14:27:56-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas",
         "r2-s2-santarem-cuiaba-br163"
@@ -69,16 +31,16 @@
       "keywords": [
         "Santarém"
       ],
-      "freshness_hours": 1.6
+      "freshness_hours": 0.1
     },
     {
-      "id": "g1-2026-12-28-82",
-      "title": "Mais de 12 kg de drogas são apreendidos em caixa de som e aspirador de pó em barco no Pará",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/28/mais-de-12-kg-de-drogas-sao-apreendidos-em-caixa-de-som-e-aspirador-em-embarcacao-no-para.ghtml",
+      "id": "g1-2026-12-29-19",
+      "title": "Queimadas no oeste do Pará passam de 1,4 mil e poluição dá sinal de recuo",
+      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/29/queimadas-no-oeste-do-para-passam-de-14-mil-e-poluicao-da-sinal-de-recuo.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/28/mais-de-12-kg-de-drogas-sao-apreendidos-em-caixa-de-som-e-aspirador-em-embarcacao-no-para.ghtml",
-      "published_at": "2026-12-28T19:10:42+00:00",
-      "collected_at": "2026-12-28T17:18:07-04:00",
+      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2026/12/29/queimadas-no-oeste-do-para-passam-de-14-mil-e-poluicao-da-sinal-de-recuo.ghtml",
+      "published_at": "2026-12-29T18:00:35+00:00",
+      "collected_at": "2026-12-29T14:27:56-04:00",
       "matched_segments": [
         "r2-s1-fluvial-amazonas",
         "r2-s2-santarem-cuiaba-br163"
@@ -86,48 +48,86 @@
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
+        "seca",
         "Santarém"
       ],
-      "freshness_hours": 2.12
+      "freshness_hours": 0.46
     },
     {
-      "id": "g1-2026-12-28-84",
-      "title": "Cigarros eletrônicos: médico da Unimed Cuiabá alerta sobre riscos à saúde",
-      "url": "https://g1.globo.com/mt/mato-grosso/especial-publicitario/unimed-cuiaba-unimed-cuiaba-ha-50-anos-cuidando-de-geracoes/noticia/2026/12/28/cigarros-eletronicos-medico-da-unimed-cuiaba-alerta-sobre-riscos-a-saude.ghtml",
+      "id": "g1-2026-12-29-33",
+      "title": "De Raça Negra a Simaria: Ponta Negra espera 120 mil pessoas para a virada com esquema especial de segurança e transporte em Manaus",
+      "url": "https://g1.globo.com/am/amazonas/noticia/2026/12/29/reveillon-na-ponta-negra-deve-reunir-mais-de-120-mil-pessoas-em-manaus-veja-atracoes.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/mt/mato-grosso/especial-publicitario/unimed-cuiaba-unimed-cuiaba-ha-50-anos-cuidando-de-geracoes/noticia/2026/12/28/cigarros-eletronicos-medico-da-unimed-cuiaba-alerta-sobre-riscos-a-saude.ghtml",
-      "published_at": "2026-12-28T19:08:01+00:00",
-      "collected_at": "2026-12-28T17:18:07-04:00",
+      "source_url": "https://g1.globo.com/am/amazonas/noticia/2026/12/29/reveillon-na-ponta-negra-deve-reunir-mais-de-120-mil-pessoas-em-manaus-veja-atracoes.ghtml",
+      "published_at": "2026-12-29T17:44:13+00:00",
+      "collected_at": "2026-12-29T14:27:56-04:00",
       "matched_segments": [
-        "r1-s4-cuiaba-alto-taquari",
-        "r2-s3-cuiaba-alto-taquari"
-      ],
-      "confirmation_status": "NAO_CONFIRMADO",
-      "relevance": "contexto_noticia_real_keyword_filter",
-      "keywords": [
-        "Cuiabá"
-      ],
-      "freshness_hours": 2.17
-    },
-    {
-      "id": "g1-2026-12-28-91",
-      "title": "Temperaturas vão voltar a subir em SP nesta terça, e Sul pode ter temporais; onda de calor segue até 2027",
-      "url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/28/temperaturas-vao-voltar-a-subir-em-sp-nesta-terca-e-sul-pode-ter-temporais-onda-de-calor-segue-ate-2027.ghtml",
-      "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/meio-ambiente/noticia/2026/12/28/temperaturas-vao-voltar-a-subir-em-sp-nesta-terca-e-sul-pode-ter-temporais-onda-de-calor-segue-ate-2027.ghtml",
-      "published_at": "2026-12-28T19:00:01+00:00",
-      "collected_at": "2026-12-28T17:18:07-04:00",
-      "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
+        "r1-s2-floresta-br319"
       ],
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
         "Amazônia",
-        "Santarém"
+        "interdição"
       ],
-      "freshness_hours": 2.3
+      "freshness_hours": 0.73
+    },
+    {
+      "id": "g1-2026-12-29-38",
+      "title": "Parque das Águas é declarado patrimônio de Cuiabá 10 anos após criação",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/29/parque-das-aguas-e-declarado-patrimonio-de-cuiaba-10-anos-apos-criacao.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/29/parque-das-aguas-e-declarado-patrimonio-de-cuiaba-10-anos-apos-criacao.ghtml",
+      "published_at": "2026-12-29T17:37:21+00:00",
+      "collected_at": "2026-12-29T14:27:56-04:00",
+      "matched_segments": [
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Cuiabá"
+      ],
+      "freshness_hours": 0.84
+    },
+    {
+      "id": "g1-2026-12-29-45",
+      "title": "Após sonhar por 17 anos, cuiabana se casou na igreja São Gonçalo três meses antes de torre desabar em Cuiabá",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/29/apos-sonhar-por-17-anos-cuiabana-se-casou-na-igreja-sao-goncalo-tres-meses-antes-de-torre-desabar-em-cuiaba.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/29/apos-sonhar-por-17-anos-cuiabana-se-casou-na-igreja-sao-goncalo-tres-meses-antes-de-torre-desabar-em-cuiaba.ghtml",
+      "published_at": "2026-12-29T17:27:46+00:00",
+      "collected_at": "2026-12-29T14:27:56-04:00",
+      "matched_segments": [
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Cuiabá"
+      ],
+      "freshness_hours": 1.0
+    },
+    {
+      "id": "g1-2026-12-29-76",
+      "title": "Homem é preso com 36 kg de pescado durante período de pesca proibida em MT",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/29/homem-e-preso-com-36-kg-de-pescado-durante-periodo-de-pesca-proibida-em-mt.ghtml",
+      "source": "G1 RSS",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/29/homem-e-preso-com-36-kg-de-pescado-durante-periodo-de-pesca-proibida-em-mt.ghtml",
+      "published_at": "2026-12-29T16:43:00+00:00",
+      "collected_at": "2026-12-29T14:27:56-04:00",
+      "matched_segments": [
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
+      ],
+      "confirmation_status": "NAO_CONFIRMADO",
+      "relevance": "contexto_noticia_real_keyword_filter",
+      "keywords": [
+        "Cuiabá"
+      ],
+      "freshness_hours": 1.75
     }
   ]
 }
