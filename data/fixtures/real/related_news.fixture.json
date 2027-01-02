@@ -1,7 +1,7 @@
 {
-  "fixture_version": "2027-01-01",
+  "fixture_version": "2027-01-02",
   "fixture_kind": "related_news",
-  "created_at": "2027-01-01T14:41:48-04:00",
+  "created_at": "2027-01-02T13:15:22-04:00",
   "created_by": "scripts/build-real-fixtures.py",
   "mock": false,
   "source_status": "CONFIRMADO",
@@ -15,42 +15,42 @@
   ],
   "items": [
     {
-      "id": "g1-2027-01-01-31",
-      "title": "Mega da Virada: aposta de Oriximiná acerta a quina e 245 jogos da região faturam a quadra",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2027/01/01/mega-da-virada-aposta-de-oriximina-acerta-a-quina-e-245-jogos-da-regiao-faturam-a-quadra.ghtml",
+      "id": "g1-2027-01-02-10",
+      "title": "Ataques em Israel levam caravana religiosa com 24 mato-grossenses a se abrigar em bunker",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2027/01/02/ataques-em-israel-levam-caravana-religiosa-com-24-mato-grossenses-a-se-abrigar-em-bunker.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2027/01/01/mega-da-virada-aposta-de-oriximina-acerta-a-quina-e-245-jogos-da-regiao-faturam-a-quadra.ghtml",
-      "published_at": "2027-01-01T17:49:00+00:00",
-      "collected_at": "2027-01-01T14:41:48-04:00",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2027/01/02/ataques-em-israel-levam-caravana-religiosa-com-24-mato-grossenses-a-se-abrigar-em-bunker.ghtml",
+      "published_at": "2027-01-02T16:58:13+00:00",
+      "collected_at": "2027-01-02T13:15:22-04:00",
       "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
       ],
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
-        "Santarém"
+        "Cuiabá"
       ],
-      "freshness_hours": 0.88
+      "freshness_hours": 0.29
     },
     {
-      "id": "g1-2027-01-01-66",
-      "title": "Marinha localiza corpos de três desaparecidos após colisão de lanchas em Santarém",
-      "url": "https://g1.globo.com/pa/santarem-regiao/noticia/2027/01/01/marinha-localiza-corpos-de-tres-desaparecidos-apos-colisao-de-lanchas-em-santarem.ghtml",
+      "id": "g1-2027-01-02-48",
+      "title": "'Maior caos do mundo': de férias no Japão, estudantes de MT ficam sem ter onde dormir após voo cancelado",
+      "url": "https://g1.globo.com/mt/mato-grosso/noticia/2027/01/02/maior-caos-do-mundo-de-ferias-no-japao-estudantes-de-mt-ficam-sem-ter-onde-dormir-apos-voo-cancelado.ghtml",
       "source": "G1 RSS",
-      "source_url": "https://g1.globo.com/pa/santarem-regiao/noticia/2027/01/01/marinha-localiza-corpos-de-tres-desaparecidos-apos-colisao-de-lanchas-em-santarem.ghtml",
-      "published_at": "2027-01-01T16:43:54+00:00",
-      "collected_at": "2027-01-01T14:41:48-04:00",
+      "source_url": "https://g1.globo.com/mt/mato-grosso/noticia/2027/01/02/maior-caos-do-mundo-de-ferias-no-japao-estudantes-de-mt-ficam-sem-ter-onde-dormir-apos-voo-cancelado.ghtml",
+      "published_at": "2027-01-02T15:34:16+00:00",
+      "collected_at": "2027-01-02T13:15:22-04:00",
       "matched_segments": [
-        "r2-s1-fluvial-amazonas",
-        "r2-s2-santarem-cuiaba-br163"
+        "r1-s4-cuiaba-alto-taquari",
+        "r2-s3-cuiaba-alto-taquari"
       ],
       "confirmation_status": "NAO_CONFIRMADO",
       "relevance": "contexto_noticia_real_keyword_filter",
       "keywords": [
-        "Santarém"
+        "Cuiabá"
       ],
-      "freshness_hours": 1.97
+      "freshness_hours": 1.69
     }
   ]
 }
